@@ -1,0 +1,10 @@
+name = "es_verified_checker"
+version = "1.0.0"
+defaultTargets = ["es_verified_checker"]
+
+[[lean_lib]]
+name = "VerifiedChecker"
+
+[[lean_exe]]
+name = "es_verified_checker"
+root = "Main"

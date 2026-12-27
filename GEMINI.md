@@ -15,8 +15,8 @@
 - `reports/`：完整研究报告 `erdos_straus_research_report.md`（Stages 1–19）。
 - `archive_runtime/`：大体积本地运行产物（`wheels/*.bin`、`bin/*.exe`、`campaign_shards/`），已通过 `.gitignore` 排除在 Git 版本库之外。
 
-## 2. 当前已验证基线（截至 Stage 19）
-- **Lean 4**：`43 / 43` 定理通过内核校验（`passed: true`, 零 `sorry`, 仅 `{propext, Classical.choice, Quot.sound}` 白名单；含 7 条 `[propext]` 与 1 条零公理 `[]` `sieve_partition_soundness`）。
+## 2. 当前已验证基线（截至 Stage 20）
+- **Lean 4 形式化总库（`54 / 54`）**：`lean4/erdos_straus_lemmas.lean`（`43 / 43`，Mathlib 4）+ `lean4/verified_checker/`（`11 / 11` 零 Mathlib 纯 `Init` 构造式可执行 soundness 定理，直编原生 `es_verified_checker.exe`）；`34 ms` 核验 `9,859/9,859` 条无穷剩余类定理、`3.56 s` 核验全量 `522,782/522,782` 条 `10^19` `G_9(31)` 见证（`0` 失败，负例篡改双双 `exit=1` 拒绝）。
 - **全量 `10^19` 验证**：`G_9(47)` 与 `G_9(31)` 双轮独立全量无反例完成（`squares_skipped = 298,983,494` 逐位一致，`9,859/9,859` 合数模反向证书零误杀，`522,782/522,782` 见证经 Python 任意精度独立核验）。
 - **理论与统计**：Coppersmith/LLL 反坍缩窗口与 `ρ = 1` 相变悬崖；`C_q^{M24} / sqrt(ln M_q)` 零参数拟合 `10^14`（`0.9836–1.0407`）；双轨加法规避统一模型拟合 `10^11`（`0.9795–1.0913`），含 `q = 7` 零加法规避定理（Lean `#43`）、`ℓ_1 < ℓ_min(q)` 100% 确定性锁死与 `r ≡ 1 (mod q)` 平凡 QR 高尾塌缩。
 

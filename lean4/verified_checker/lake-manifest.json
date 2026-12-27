@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "es_verified_checker",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

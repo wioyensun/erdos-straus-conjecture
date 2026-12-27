@@ -91,7 +91,7 @@ Obstructions for the Erd\H{o}s--Straus Conjecture}}
 \maketitle
 
 \begin{abstract}
-We report a four-part computational, formal, and structural investigation of the open Erd\H{o}s--Straus conjecture, $4/n = 1/x + 1/y + 1/z$ in positive integers for all $n \ge 2$. First, we construct a self-contained Lean~4.36.0 + Mathlib~4 library of $43$ zero-\texttt{sorry} theorems (strictly within the standard axiom whitelist $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, including $7$ \texttt{propext}-only theorems and $1$ zero-axiom theorem) formalizing the full reduction of $n \in [2,N]$ to primes $p \equiv 1 \pmod{24}$, soundness of all $7/7$ Salez~(2014) modular equations, Bradford's~\cite{bradford2024} divisor-counting maps, engine invariants, the $2$--$3$ quadratic-residue conspiracy, and a modulus-$7$ zero additive-avoidance theorem. Second, using heterogeneous ninth-level Chinese Remainder Theorem progression wheels $G_9(47)$ and $G_9(31)$ with $4$-way fused Word-OR AVX2 sieving on a single $16$-core CPU, we verify that the conjecture holds with zero counterexamples for all $2 \le n \le 10^{19}$ twice independently ($3.27\,\mathrm{h}$ and $3.24\,\mathrm{h}$, $8.49\text{--}8.59 \times 10^{14}$ integers/s). The two runs skip an identical count of $298{,}983{,}494$ perfect squares; we audit $9{,}859/9{,}859$ composite-modulus reverse certificates with zero false kills and independently verify all $522{,}782/522{,}782$ ($100.000\%$) surviving witnesses from the $G_9(31)$ run in arbitrary-precision Python. Third, in the Coppersmith/LLL formulation of Type~II factors, we identify the trivial short-vector collapse $4cd(y+cp)-N = 4cdy-1$ and confirm that an anti-collapse scaling window recovers $11/12$ of $a=1$ instances and exhibits a sharp $\rho=1$ cliff ($9/10$ for $\rho<1$ vs.\ $0/10$ for $\rho\ge 1$). Fourth, we formulate a zero-parameter Landau--Ramanujan density incorporating the $2$--$3$ QR conspiracy (matching $10^{14}$ observations across ten moduli $q\equiv 3\pmod 4$ to ratios $0.9836\text{--}1.0407$) and extend it to a unified two-track model combining pure-QR collapse and non-QR additive avoidance (matching $10^{11}$ total failure rates to $0.9795\text{--}1.0913$ across $800{,}000$ prime--modulus pairs), uncovering deterministic small-prime lock-in below $\ell_{\min}(q)$ and trivial-QR ($r \equiv 1 \pmod q$) fat-tail collapse. Throughout, we strictly separate unconditional Lean-proved theorems, audited computation, and conditional heuristics, documenting the three open analytic walls beyond $10^{18}$.
+We report a four-part computational, formal, and structural investigation of the open Erd\H{o}s--Straus conjecture, $4/n = 1/x + 1/y + 1/z$ in positive integers for all $n \ge 2$. First, we construct $54$ zero-\texttt{sorry} Lean~4.36.0 theorems strictly within the standard axiom whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$: a Mathlib~4 library of $43$ theorems (including $7$ \texttt{propext}-only and $1$ zero-axiom theorem) formalizing Mordell-24 prime reduction, soundness of all $7/7$ Salez~(2014) modular equations, Bradford's~\cite{bradford2024} divisor-counting maps, engine invariants, the $2$--$3$ quadratic-residue conspiracy, and a modulus-$7$ zero additive-avoidance theorem, together with a zero-Mathlib constructive kernel of $11$ executable soundness theorems compiled directly to a native binary (\texttt{es\_verified\_checker.exe}). Second, using heterogeneous ninth-level CRT progression wheels $G_9(47)$ and $G_9(31)$ with $4$-way fused Word-OR AVX2 sieving on a single $16$-core CPU, we verify that the conjecture holds with zero counterexamples for all $2 \le n \le 10^{19}$ twice independently ($3.27\,\mathrm{h}$ and $3.24\,\mathrm{h}$, $8.49\text{--}8.59 \times 10^{14}$ ints/s), skipping an identical count of $298{,}983{,}494$ perfect squares. Our Lean-compiled native checker certifies all $9{,}859/9{,}859$ composite-modulus certificates as universal infinite residue-class theorems ($34\,\mathrm{ms}$) and independently verifies all $522{,}782/522{,}782$ ($100.000\%$) surviving $G_9(31)$ witnesses ($3.56\,\mathrm{s}$), matching Python/\texttt{gmpy2} cross-checks. Third, in the Coppersmith/LLL formulation of Type~II factors, we identify the trivial collapse $4cd(y+cp)-N = 4cdy-1$ and confirm an anti-collapse window recovering $11/12$ of $a=1$ instances with a sharp $\rho=1$ cliff ($9/10$ vs.\ $0/10$). Fourth, we formulate a zero-parameter Landau--Ramanujan density incorporating the $2$--$3$ QR conspiracy ($0.9836\text{--}1.0407$ at $10^{14}$) and extend it to a unified two-track model combining pure-QR collapse and non-QR additive avoidance ($0.9795\text{--}1.0913$ at $10^{11}$ across $800{,}000$ pairs), uncovering deterministic small-prime lock-in below $\ell_{\min}(q)$ and trivial-QR ($r \equiv 1 \pmod q$) fat-tail collapse. Throughout, we separate unconditional Lean-proved theorems, audited computation, and conditional heuristics, documenting the three open analytic walls beyond $10^{18}$.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 11D68, 11Y55, 11N36, 11Y16, 68V20.\\
@@ -127,9 +127,9 @@ This paper distills four interconnected contributions produced during a systemat
 \toprule
 \textbf{Pillar} & \textbf{Key Result} & \textbf{Status} \\
 \midrule
-Lean~4 library & $43/43$ zero-\texttt{sorry} theorems covering Mordell-24 reduction, all $7/7$ Salez equations, engine invariants, $2$--$3$ QR conspiracy, and $q=7$ zero additive avoidance & Unconditional (machine-checked) \\
+Lean~4 verification & $54/54$ zero-\texttt{sorry} theorems: $43$ Mathlib~4 lemmas (Mordell-24, all $7/7$ Salez equations, $2$--$3$ QR conspiracy, $q=7$) + $11$ zero-Mathlib executable soundness theorems compiled to native \texttt{es\_verified\_checker.exe} & Unconditional (machine-checked) \\
 \addlinespace[2pt]
-$10^{19}$ verification & Independent full runs on $G_9(47)$ and $G_9(31)$ ($0$ unresolved, $298{,}983{,}494$ identical squares skipped, $9{,}859/9{,}859$ composite certs, $522{,}782/522{,}782$ witnesses verified) & Audited computation (non-ECC host) \\
+$10^{19}$ verification & Independent full runs on $G_9(47)$ and $G_9(31)$ ($0$ unresolved, $298{,}983{,}494$ identical squares skipped; $9{,}859/9{,}859$ infinite-class certs \& $522{,}782/522{,}782$ witnesses verified by Lean-compiled exe and Python) & Audited computation (non-ECC host) \\
 \addlinespace[2pt]
 Coppersmith/LLL & Trivial collapse identity, anti-collapse window ($11/12$ at $a=1$), and sharp $\rho=1$ phase cliff ($9/10$ vs.\ $0/10$) & Theorem + empirical ($n=32$) \\
 \addlinespace[2pt]
@@ -138,7 +138,7 @@ QR \& two-track model & Zero-parameter $C_q^{\mathrm{M24}}/\sqrt{\ln M_q}$ ($0.9
 \end{tabular}
 \end{table}
 
-\section{Complete Lean~4.36.0 Formalization (43 Theorems)}
+\section{Complete Lean~4.36.0 Formalization (54 Theorems)}
 
 The companion module \texttt{artifacts/erdos\_straus\_lemmas.lean} ($1{,}250+$ lines) is verified under Lean~4.36.0 with Mathlib~4 via automated static auditing and kernel checking; the formal receipt is stored in \texttt{artifacts/lean4\_receipt.json} (\texttt{passed: true}, \texttt{trials: 43}, elapsed $22.15\,\mathrm{s}$). It contains zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{unsafe}, \texttt{native\_decide}, or custom axioms. Every theorem depends exclusively on a subset of the standard whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$; seven theorems depend only on $[\texttt{propext}]$, and \texttt{sieve\_partition\_soundness} uses zero axioms ($[\,]$).
 
@@ -202,6 +202,15 @@ By Theorem~\ref{thm:conspiracy}, $2 \mid M_7$. Since $\leg{2}{7} = +1$ and $7 \n
 \end{proof}
 
 In addition, \texttt{salez\_eq1a\_sound}, \texttt{salez\_eq1b\_sound}, \texttt{salez\_eq1c\_sound}, \texttt{salez\_eq2a\_sound}, \texttt{salez\_eq2b\_sound}, \texttt{salez\_eq2c\_sound}, and \texttt{salez\_eq2d\_sound} close the soundness proof for all seven Salez~(2014) modular equations over $\N$.
+
+\subsection*{Executable Verified Checker (\texttt{VerifiedChecker.Kernel}, 11 Theorems)}
+
+To move witness and composite-certificate auditing directly inside the Lean~4 trust base, the zero-Mathlib package \texttt{artifacts/\allowbreak verified\_checker/} implements a constructive \texttt{Init}-only kernel (\texttt{Kernel.lean}) that compiles via \texttt{lake build} to the native binary \texttt{es\_verified\_checker.exe} ($5.15\,\mathrm{MB}$). It contains zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{unsafe}, \texttt{native\_decide}, or custom axioms. All $11$ exported soundness theorems—for Type~I, Type~II, raw $\ES$, each of the seven Salez equations (\texttt{1a}--\texttt{2d}), and the unified dispatcher \texttt{checkCert\_sound}—depend strictly on the standard whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$ (\texttt{verified\_checker\_receipt.json}). Crucially, by factoring every divisor $k = k_1 k_2$ with $k_1 \mid 24$, $k_2 \mid d$, and $\gcd(k_1,k_2)=1$, the checker certifies entire \emph{infinite} residue classes:
+\[
+  \texttt{checkCert}\;\mathit{eq}\;d\;\mathit{rem}\;p_1\;p_2\;p_3\;p_4 = \texttt{true}
+  \;\Longrightarrow\;
+  \forall p > 0,\; (p \bmod 24 = 1 \wedge p \bmod d = \mathit{rem}) \to \ES(p).
+\]
 
 \section{Audited Double-Checked Verification to $10^{19}$}
 
@@ -276,10 +285,18 @@ To eliminate silent false kills in the $G_9$ wheel generators, we instrumented t
 (2b) $1{,}902/1{,}902$,\quad (2c) $1{,}854/1{,}854$,\quad (2d) $1{,}646/1{,}646$
 \quad\textbf{(Total: $9{,}859/9{,}859$, $0$ failures, $2.07\,\mathrm{s}$)}.
 \end{center}
-Furthermore, the hardened Stage~18 engine compiled cleanly under \texttt{-Wall -Wextra -Werror}, passed a \texttt{-ftrapv} signed-overflow trap build on a $10^{19}$ shard ($118/118$ witnesses), reproduced Stage~14 bit-for-bit on full $10^{16}$ (\texttt{raw} $=499{,}045{,}211$, \texttt{sq} $=9{,}195{,}937$, \texttt{primes} $=7{,}763$), and dumped all $522{,}782$ witnesses of the $G_9(31)$ $10^{19}$ run for independent arbitrary-precision verification ($9.7\,\mathrm{s}$, $0$ failures). Note that Miller--Rabin has strictly one-sided error (zero false negatives on genuine primes), so its determinism threshold affects efficiency rather than counterexample soundness.
+Furthermore, the hardened Stage~18 engine compiled cleanly under \texttt{-Wall -Wextra -Werror}, passed a \texttt{-ftrapv} signed-overflow trap build on a $10^{19}$ shard ($118/118$ witnesses), reproduced Stage~14 bit-for-bit on full $10^{16}$ (\texttt{raw} $=499{,}045{,}211$, \texttt{sq} $=9{,}195{,}937$, \texttt{primes} $=7{,}763$), and dumped all $522{,}782$ witnesses of the $G_9(31)$ $10^{19}$ run for independent arbitrary-precision verification in Python/\texttt{gmpy2} ($9.7\,\mathrm{s}$, $0$ failures).
+
+In Stage~20, we additionally executed the \emph{Lean-compiled native binary} \texttt{es\_verified\_checker.exe} across both full audit sets (\texttt{artifacts/stage20\_lean\_native\_audit.json}):
+\begin{itemize}
+  \item \textbf{All $9{,}859/9{,}859$ composite Salez-7 certificates ($38$ divisors):} passed with $0$ failures in $\mathbf{34\,\mathrm{ms}}$, upgrading each certificate from a single-prime check ($p > 10^{12}$) to a machine-checked theorem covering all infinitely many $p \equiv 1 \pmod{24},\, p \equiv \mathit{rem} \pmod d$.
+  \item \textbf{All $522{,}782/522{,}782$ surviving $G_9(31)$ $10^{19}$ witnesses ($200$ TSV shards):} passed with $0$ failures in $\mathbf{3{,}558\,\mathrm{ms}}$ ($\text{I}=197{,}037$, $\text{II}=325{,}745$, $\max e = 95$, $\max p = 9{,}999{,}974{,}075{,}337{,}680{,}281$), $2.7\times$ faster than Python/\texttt{gmpy2}.
+  \item \textbf{Negative sanity checks:} tampered witness ($d \mapsto d-1$) and tampered certificate ($\mathit{rem} \mapsto \mathit{rem}-1$) inputs were both rejected with exit code~$1$.
+\end{itemize}
+Note that Miller--Rabin has strictly one-sided error (zero false negatives on genuine primes), so its determinism threshold affects efficiency rather than counterexample soundness.
 
 \begin{remark}[Honest TCB Boundary]
-Two residual trust boundaries remain outside absolute formal certainty: (1) execution took place on a single non-ECC consumer host (mitigated, though not strictly eliminated, by two heterogeneous wheels matching exact counts), and (2) the C source code is audited against Lean~4 invariants rather than directly extracted from Lean~4.
+With Stage~20, witness checking, composite-certificate validation, and infinite residue-class soundness all execute inside Lean~4.36.0-compiled code. The remaining trust boundary outside formal extraction consists of: (1)~completeness of the front-end C $G_9$ sieve (no skipped candidates, \texttt{is\_square64()} precision), (2)~the thin \texttt{Main.lean} string-parsing I/O wrapper, and (3)~execution on a single non-ECC consumer host (mitigated by two heterogeneous wheels matching exact counts).
 \end{remark}
 
 \section{Coppersmith/LLL Trivial Collapse and the $\rho=1$ Phase Cliff}
@@ -433,6 +450,9 @@ This standalone preprint bundle reproduces all PDF figures, Lean~4 proofs, and l
 \midrule
 \texttt{artifacts/erdos\_straus\_lemmas.lean} & $61{,}663$ & \texttt{60324100d0f163e3} \\
 \texttt{artifacts/lean4\_receipt.json} & $6{,}600$ & \texttt{f27b91047f478a73} \\
+\texttt{artifacts/verified\_checker/.../Kernel.lean} & $33{,}497$ & \texttt{366a8ddb886f5824} \\
+\texttt{artifacts/verified\_checker\_receipt.json} & $2{,}362$ & \texttt{0d01ed6d0f7b2037} \\
+\texttt{artifacts/stage20\_lean\_native\_audit.json} & $1{,}284$ & \texttt{4faf3e6158c2c9a0} \\
 \texttt{verify\_1e19\_sample.py} & $10{,}516$ & \texttt{7616d30dd9eedbdd} \\
 \texttt{stage15\_1e19\_full\_summary.json}$^{(\dagger)}$ & $7{,}960$ & \texttt{8c70b4ebd23825d3} \\
 \texttt{stage18\_1e19\_doublecheck\_summary.json}$^{(\dagger)}$ & $4{,}835$ & \texttt{2ca386b8b3810a27} \\

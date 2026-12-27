@@ -733,3 +733,26 @@ $$P(M_q \in \mathcal{Q}_q) \approx \frac{C_q^{\text{M24}}}{\sqrt{\ln M_q}}, \qua
 | `71` | `0.3318 / 0.3198` | `0.1136 / 0.0883` | `0.4454 / 0.4081` (**`1.0913`**) | `74.5% / 78.4%` | `0.8647` | `0.8765` | `-0.26%` |
 
 > **尺度分离的诚实观察**：`P_tot` 在全部 10 个模数上的拟合比值落在 **`0.9795–1.0913`**，`QR_share` 误差仅 `0.0%–3.9%`。而在 `10^8 → 10^11` 区间内，`q=7` 恒为 `0`，`q=23, 47`（因 $2,3 \mid M_q$ 提前耗尽自由度）已明确呈现 `dec_add (0.806) < dec_QR (0.865)` 的渐近快衰；其余 7 个模数则因 $t = \ln\ln X \in [2.91, 3.23]$ 尚低于瞬态交叉峰 $2k \approx 2\log_3(2q)$，呈现小幅 `ΔQR_share = -0.26% ~ -2.38%` 的预峰暂态，仅在更大天文尺度（$t \gg 2k$）上才会完全进入纯 QR 主导的渐近区。
+
+---
+
+## 23. 阶段 20：Lean 4 形式化可验证原生校验器（`es_verified_checker.exe`）
+
+工程：[lean4/verified_checker/](file:///D:/GEMINI/埃尔德什-施特劳斯猜想/lean4/verified_checker/) | 内核源码：[Kernel.lean](file:///D:/GEMINI/埃尔德什-施特劳斯猜想/lean4/verified_checker/VerifiedChecker/Kernel.lean) | 公理凭证：[verified_checker_receipt.json](file:///D:/GEMINI/埃尔德什-施特劳斯猜想/lean4/verified_checker_receipt.json) | 审计汇总：[stage20_lean_native_audit.json](file:///D:/GEMINI/埃尔德什-施特劳斯猜想/data/stage20_lean_native_audit.json)。
+
+### 23.1 设计突破：零 Mathlib 构造式内核直编原生二进制
+此前阶段 18 的 `9,859` 条合数模审计与 `522,782` 条幸存见证核验依赖 Python/`gmpy2` 脚本，且每条合数证书仅抽检 1 个具体素数 $p > 10^{12}$。阶段 20 将**整个校验逻辑直接用纯 Lean 4.36.0 `Init`（零 Mathlib、零 `sorry`、零 `native_decide`、零 `unsafe`）实现并完成构造性 soundness 证明**，通过 `lake build` 原生编译为 `5.15 MB` 可执行程序 `es_verified_checker.exe`（SHA-256 前缀 `9262cb7fb3ad94e9`）。
+
+- **11 条可执行 soundness 定理**（全部严格落在 `{propext, Classical.choice, Quot.sound}` 标准公理白名单内，合计项目形式化定理库升至 **`43 + 11 = 54` 条**）：
+  - 见证校验：`checkTypeI_sound`、`checkTypeII_sound`、`checkRawES_sound`；
+  - 全部 `7 / 7` 条通用 `(mod 24, mod d)` Salez-7 无限剩余类证书校验：`checkCert_1a_sound`、`checkCert_1b_sound`、`checkCert_1c_sound`、`checkCert_2a_sound`、`checkCert_2b_sound`、`checkCert_2c_sound`、`checkCert_2d_sound` 及统一调度定理 `checkCert_sound`——每条通过即机器证明 **`∀ p > 0, p % 24 = 1 ∧ p % d = rem → ES p`（覆盖该剩余类全部无穷多个正整数，而非单个抽样素数）**。
+
+### 23.2 原生执行全量审计结果与负例拦截测试
+
+| 审计任务 | 输入规模 | 结果 | 耗时 | 相对 Stage 18 理论跃升 |
+| :--- | :--- | :---: | :---: | :--- |
+| **合数模 Salez-7 反向证书** | `38` 合数因子、`9,859` 条（`1a:597, 1b:983, 1c:1894, 2a:983, 2b:1902, 2c:1854, 2d:1646`） | **`9,859 / 9,859 PASS`（`0` 失败）** | **`34 ms`** | 单素数抽检 → **无穷剩余类形式化定理**（快 `60×`） |
+| **全量 `10^19` `G_9(31)` 见证** | `200` 份 TSV、`522,782` 条（`I: 197,037`, `II: 325,745`, `max_e=95`, `max_p=9,999,974,075,337,680,281`） | **`522,782 / 522,782 PASS`（`0` 失败）** | **`3,558 ms`** | Python 复核 → **Lean 4 编译原生二进制**（快 `2.7×`） |
+| **篡改负例拦截 sanity** | 篡改 `d` 末尾 `-1` 的见证 + 篡改 `rem` 的证书 | **双双 `exit=1` 拒绝** | `< 5 ms` | 排除恒真假阳性 |
+
+> **收窄后的诚实 TCB 边界**：至此，**见证核验、合数证书判定与无限剩余类 soundness** 已全部纳入 Lean 4.36.0 编译器与内核信任基；唯一仍位于 Lean 形式化提取之外的仅剩**前端 `G_9` 筛的完备性（无遗漏枚举与 `is_square64` / `Main.lean` 字符串解析 I/O 层）与单台非 ECC 物理主机**。

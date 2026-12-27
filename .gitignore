@@ -23,6 +23,9 @@ __pycache__/
 *.synctex.gz
 _qa_pages/
 
+# Lean build artifacts
+**/.lake/
+
 # OS files
 Thumbs.db
 Desktop.ini
