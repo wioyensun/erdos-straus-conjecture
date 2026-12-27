@@ -1,0 +1,28 @@
+{
+  "base_wheel": "wheel_G8_29.bin",
+  "G_8": 25878772920,
+  "R_8": 2101609,
+  "g8_mean_gap": 12313.790491,
+  "m9": 31,
+  "G_9": 802241960520,
+  "S_m9_killed": 8,
+  "R_9_initial": 48337007,
+  "R_9_final": 31626086,
+  "composite_killed": 16710921,
+  "composite_kill_pct": 34.5717,
+  "max_kill_d": 50000000,
+  "composite_divs_applied": 214,
+  "mean_gap": 25366.463638,
+  "gain_vs_g8": 2.060004,
+  "wheel_file": "wheel_G9_31.bin",
+  "wheel_bytes": 253008712,
+  "build_wall_s": 14.9093,
+  "checkpoints": [
+    {"d_le": 31, "divs": 0, "R_9": 48337007, "cum_killed": 0, "mean_gap": 16596.8481, "gain_vs_g8": 1.347826, "elapsed_s": 0.255},
+    {"d_le": 10000, "divs": 29, "R_9": 32437514, "cum_killed": 15899493, "mean_gap": 24731.9187, "gain_vs_g8": 2.008473, "elapsed_s": 0.821},
+    {"d_le": 100000, "divs": 70, "R_9": 31925210, "cum_killed": 16411797, "mean_gap": 25128.7920, "gain_vs_g8": 2.040703, "elapsed_s": 1.482},
+    {"d_le": 1000000, "divs": 127, "R_9": 31694157, "cum_killed": 16642850, "mean_gap": 25311.9829, "gain_vs_g8": 2.055580, "elapsed_s": 3.119},
+    {"d_le": 10000000, "divs": 182, "R_9": 31634546, "cum_killed": 16702461, "mean_gap": 25359.6799, "gain_vs_g8": 2.059454, "elapsed_s": 4.772},
+    {"d_le": 50000000, "divs": 214, "R_9": 31626086, "cum_killed": 16710921, "mean_gap": 25366.4636, "gain_vs_g8": 2.060004, "elapsed_s": 6.464}
+  ]
+}

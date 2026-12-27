@@ -1,0 +1,11 @@
+{
+  "n_max": 10000000000000,
+  "mordell_cands": 71428571430,
+  "raw_cands_surviving": 2685578,
+  "elim_pct_before_mr": 99.996240,
+  "surviving_primes": 651592,
+  "unresolved": 0,
+  "elapsed_s": 57.8511,
+  "ints_per_s": 172857511480.72,
+  "projected_1e15_min": 96.42
+}

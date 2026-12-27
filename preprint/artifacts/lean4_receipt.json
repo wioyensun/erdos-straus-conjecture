@@ -1,0 +1,257 @@
+﻿{
+  "passed": true,
+  "available": true,
+  "skipped": false,
+  "trials": 43,
+  "max_error": 0.0,
+  "theorem_names": [
+    "ErdosStraus.typeI_valid_nat",
+    "ErdosStraus.typeI_valid_rat",
+    "ErdosStraus.typeII_valid_nat",
+    "ErdosStraus.typeII_valid_rat",
+    "ErdosStraus.typeII_factorization_identity",
+    "ErdosStraus.coppersmith_linear_root",
+    "ErdosStraus.trivial_collapse_identity",
+    "ErdosStraus.coppersmith_phase_boundary",
+    "ErdosStraus.coppersmith_a1_strict_in_bound",
+    "ErdosStraus.legendre_repulsion_d1",
+    "ErdosStraus.class_R_no_d1_solution",
+    "ErdosStraus.salez_l1_filter_sound",
+    "ErdosStraus.salez_l2_type2_sound",
+    "ErdosStraus.salez_l2_type1_sound",
+    "ErdosStraus.typeI_no_d1_mod4_eq3",
+    "ErdosStraus.typeI_legendre_d_parity",
+    "ErdosStraus.typeII_legendre_d_parity",
+    "ErdosStraus.qr_subgroup_sum_obstruction",
+    "ErdosStraus.typeI_Mq_always_square",
+    "ErdosStraus.qr_reciprocity_lockin",
+    "ErdosStraus.composite_e_qr_obstruction",
+    "ErdosStraus.rosati_typeI_valid_nat",
+    "ErdosStraus.salez_eq1c_sound",
+    "ErdosStraus.salez_eq2b_sound",
+    "ErdosStraus.salez_eq2c_sound",
+    "ErdosStraus.salez_eq2d_sound",
+    "ErdosStraus.bradford_typeI_sound",
+    "ErdosStraus.bradford_typeII_sound",
+    "ErdosStraus.es_mul_reduction_nat",
+    "ErdosStraus.es_square_reduction_nat",
+    "ErdosStraus.word_or_shift_identity",
+    "ErdosStraus.sieve_partition_soundness",
+    "ErdosStraus.barrett_mod_exact",
+    "ErdosStraus.two_qr_conspiracy",
+    "ErdosStraus.three_qr_conspiracy",
+    "ErdosStraus.pure_qr_complete_obstruction",
+    "ErdosStraus.es_reduces_to_primes",
+    "ErdosStraus.es_not_1mod24",
+    "ErdosStraus.erdos_straus_reduces_to_primes_1mod24",
+    "ErdosStraus.salez_eq1a_sound",
+    "ErdosStraus.salez_eq1b_sound",
+    "ErdosStraus.salez_eq2a_sound",
+    "ErdosStraus.q7_zero_additive_avoidance"
+  ],
+  "axioms": {
+    "ErdosStraus.typeI_valid_nat": [
+      "propext"
+    ],
+    "ErdosStraus.typeI_valid_rat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.typeII_valid_nat": [
+      "propext"
+    ],
+    "ErdosStraus.typeII_valid_rat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.typeII_factorization_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.coppersmith_linear_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.trivial_collapse_identity": [
+      "propext"
+    ],
+    "ErdosStraus.coppersmith_phase_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.coppersmith_a1_strict_in_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.legendre_repulsion_d1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.class_R_no_d1_solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_l1_filter_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_l2_type2_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_l2_type1_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.typeI_no_d1_mod4_eq3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.typeI_legendre_d_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.typeII_legendre_d_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.qr_subgroup_sum_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.typeI_Mq_always_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.qr_reciprocity_lockin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.composite_e_qr_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.rosati_typeI_valid_nat": [
+      "propext"
+    ],
+    "ErdosStraus.salez_eq1c_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_eq2b_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_eq2c_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_eq2d_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.bradford_typeI_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.bradford_typeII_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.es_mul_reduction_nat": [
+      "propext"
+    ],
+    "ErdosStraus.es_square_reduction_nat": [
+      "propext"
+    ],
+    "ErdosStraus.word_or_shift_identity": [
+      "propext"
+    ],
+    "ErdosStraus.barrett_mod_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.two_qr_conspiracy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.three_qr_conspiracy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.pure_qr_complete_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.es_reduces_to_primes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.es_not_1mod24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.erdos_straus_reduces_to_primes_1mod24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_eq1a_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_eq1b_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.salez_eq2a_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.q7_zero_additive_avoidance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.sieve_partition_soundness": []
+  },
+  "backend": "lean4_subprocess",
+  "warm_hit": false,
+  "mathlib_ready": true,
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "elapsed_ms": 22152.8,
+  "receipt_type": "lean4_formal"
+}

@@ -1,0 +1,619 @@
+/* Stage 4B: Native C (-O3, 16-thread) Filter-First Bitset Sieve to 10^12 (ONE TRILLION).
+ *
+ * Uses a 256 KB L2-cache-friendly bitset (CHUNK_K = 2,097,152 bits) per Mordell-840 class.
+ * Applies:
+ *   - Small-prime composite filter (11 <= q <= 97, skipping p == q)
+ *   - Layer 1: Type II prime filters (u <= 3000, u % 4 == 3, prod | (u+1)/4, c | prod)
+ *   - Layer 2: e in {3, 7, 11, 15} Type I & II prime filters (q <= 3000, q % e == e-1)
+ *
+ * Mandatory 300-rule self-test executes before sieving.
+ * Every surviving 0-bit candidate is tested by deterministic 64-bit Miller-Rabin,
+ * and every surviving prime is solved & verified with exact 128-bit reduced equations.
+ *
+ * Usage: stage4_sieve_1e12.exe [N_max]   (default 1000000000000 = 1e12)
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <pthread.h>
+#include <time.h>
+
+#define DEFAULT_N_MAX 1000000000000ULL
+#define FILTER_PRIME_LIMIT 3000U
+#define CHUNK_K 2097152ULL
+#define CHUNK_WORDS (CHUNK_K / 64ULL)
+#define NUM_THREADS 16
+#define E_MAX 2000
+#define MAX_FACTORS 32
+#define MAX_DIVS 65536
+#define TOP_K 15
+
+static const uint32_t MORDELL_840[6] = {1, 121, 169, 289, 361, 529};
+static uint32_t fprimes[1000];
+static int n_fprimes = 0;
+
+typedef struct {
+    uint32_t mod;
+    uint32_t rem;      /* p ≡ rem (mod mod) */
+    uint64_t min_p;    /* guaranteed valid for p >= min_p */
+    uint32_t inv840_m; /* 840^(-1) mod mod */
+    uint8_t  kind;     /* 1=L1 Type II, 2=L2 Type II (e_val), 3=L2 Type I (e_val) */
+    uint8_t  e_val;
+    uint32_t c, d;
+} FilterRule;
+
+static FilterRule *all_rules = NULL;
+static int n_rules = 0;
+static int n_l1_raw = 0, n_l2_raw = 0;
+
+static uint32_t comp_primes[32];
+static uint32_t comp_inv840[32];
+static int n_comp_primes = 0;
+
+static void init_primes(void) {
+    uint8_t is_c[FILTER_PRIME_LIMIT + 1];
+    memset(is_c, 0, sizeof(is_c));
+    for (uint32_t i = 2; i <= FILTER_PRIME_LIMIT; i++) {
+        if (!is_c[i]) {
+            fprimes[n_fprimes++] = i;
+            if (i * i <= FILTER_PRIME_LIMIT) {
+                for (uint32_t j = i * i; j <= FILTER_PRIME_LIMIT; j += i) is_c[j] = 1;
+            }
+        }
+    }
+}
+
+static inline uint64_t mulmod64(uint64_t a, uint64_t b, uint64_t mod) {
+    return (uint64_t)(((__uint128_t)a * b) % mod);
+}
+
+static uint64_t powmod64(uint64_t base, uint64_t exp, uint64_t mod) {
+    uint64_t res = 1;
+    base %= mod;
+    while (exp > 0) {
+        if (exp & 1) res = mulmod64(res, base, mod);
+        base = mulmod64(base, base, mod);
+        exp >>= 1;
+    }
+    return res;
+}
+
+static uint32_t modinv32(uint32_t a, uint32_t p) {
+    return (uint32_t)powmod64(a % p, p - 2, p);
+}
+
+static uint64_t gcd64(uint64_t a, uint64_t b) {
+    while (b) { uint64_t t = a % b; a = b; b = t; }
+    return a;
+}
+
+static int is_prime64(uint64_t n) {
+    if (n < 2) return 0;
+    static const uint64_t bases[] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};
+    for (int i = 0; i < 12; i++) {
+        if (n == bases[i]) return 1;
+        if (n % bases[i] == 0) return 0;
+    }
+    uint64_t d = n - 1;
+    int s = 0;
+    while ((d & 1) == 0) { d >>= 1; s++; }
+    for (int i = 0; i < 12; i++) {
+        uint64_t a = bases[i];
+        if (a >= n) break;
+        uint64_t x = powmod64(a, d, n);
+        if (x == 1 || x == n - 1) continue;
+        int comp = 1;
+        for (int r = 1; r < s; r++) {
+            x = mulmod64(x, x, n);
+            if (x == n - 1) { comp = 0; break; }
+        }
+        if (comp) return 0;
+    }
+    return 1;
+}
+
+static uint64_t pollard_brent(uint64_t n, uint64_t c_seed) {
+    if ((n & 1) == 0) return 2;
+    uint64_t c = c_seed % (n - 1);
+    if (c == 0) c = 1;
+    uint64_t y = 2 % n, r = 1, q = 1, g = 1, x = 0, ys = 0;
+    while (g == 1) {
+        x = y;
+        for (uint64_t i = 0; i < r; i++) y = (mulmod64(y, y, n) + c) % n;
+        uint64_t k = 0;
+        while (k < r && g == 1) {
+            ys = y;
+            uint64_t lim = (r - k < 128) ? (r - k) : 128;
+            for (uint64_t i = 0; i < lim; i++) {
+                y = (mulmod64(y, y, n) + c) % n;
+                uint64_t diff = (x > y) ? (x - y) : (y - x);
+                q = mulmod64(q, diff, n);
+            }
+            g = gcd64(q, n);
+            k += lim;
+        }
+        r <<= 1;
+    }
+    if (g == n) {
+        do {
+            ys = (mulmod64(ys, ys, n) + c) % n;
+            uint64_t diff = (x > ys) ? (x - ys) : (ys - x);
+            g = gcd64(diff, n);
+        } while (g == 1);
+    }
+    return g;
+}
+
+typedef struct { uint64_t p; int e; } Factor;
+
+static void factor_rec(uint64_t n, uint64_t *out, int *cnt) {
+    if (n <= 1) return;
+    if (is_prime64(n)) { out[(*cnt)++] = n; return; }
+    uint64_t d = n;
+    for (uint64_t c = 1; d == n; c++) d = pollard_brent(n, c);
+    factor_rec(d, out, cnt);
+    factor_rec(n / d, out, cnt);
+}
+
+static int cmp_u64(const void *a, const void *b) {
+    uint64_t va = *(const uint64_t *)a, vb = *(const uint64_t *)b;
+    return (va > vb) - (va < vb);
+}
+
+static int factor64(uint64_t n, Factor *facs) {
+    uint64_t raw[64];
+    int rcnt = 0;
+    for (int i = 0; i < n_fprimes && fprimes[i] <= 1000; i++) {
+        uint64_t sp = fprimes[i];
+        if (sp * sp > n) break;
+        while (n % sp == 0) { raw[rcnt++] = sp; n /= sp; }
+    }
+    if (n > 1) {
+        if (n < 1000000ULL) raw[rcnt++] = n;
+        else factor_rec(n, raw, &rcnt);
+    }
+    if (rcnt == 0) return 0;
+    qsort(raw, (size_t)rcnt, sizeof(uint64_t), cmp_u64);
+    int nfac = 0;
+    for (int i = 0; i < rcnt; i++) {
+        if (nfac > 0 && facs[nfac - 1].p == raw[i]) facs[nfac - 1].e++;
+        else { facs[nfac].p = raw[i]; facs[nfac].e = 1; nfac++; }
+    }
+    return nfac;
+}
+
+static int cmp_rule(const void *a, const void *b) {
+    const FilterRule *ra = (const FilterRule *)a;
+    const FilterRule *rb = (const FilterRule *)b;
+    if (ra->mod != rb->mod) return (ra->mod > rb->mod) - (ra->mod < rb->mod);
+    if (ra->rem != rb->rem) return (ra->rem > rb->rem) - (ra->rem < rb->rem);
+    return (ra->min_p > rb->min_p) - (ra->min_p < rb->min_p);
+}
+
+static int cmp_rule_by_mod(const void *a, const void *b) {
+    const FilterRule *ra = (const FilterRule *)a;
+    const FilterRule *rb = (const FilterRule *)b;
+    return (ra->mod > rb->mod) - (ra->mod < rb->mod);
+}
+
+static void build_filters(void) {
+    int cap = 32768;
+    FilterRule *raw = (FilterRule *)malloc((size_t)cap * sizeof(FilterRule));
+    int cnt = 0;
+    static const uint8_t ES[4] = {3, 7, 11, 15};
+
+    for (int i = 4; i < n_fprimes; i++) { /* skip 2,3,5,7 */
+        uint32_t p = fprimes[i];
+        uint32_t i840 = modinv32(840U % p, p);
+        if (p <= 97) {
+            comp_primes[n_comp_primes] = p;
+            comp_inv840[n_comp_primes] = i840;
+            n_comp_primes++;
+        }
+
+        /* Layer 1: Type II prime filters for u ≡ 3 (mod 4) */
+        if (p % 4 == 3) {
+            uint32_t u = p;
+            uint32_t m = (u + 1) / 4;
+            for (uint32_t prod = 1; prod <= m; prod++) {
+                if (m % prod != 0) continue;
+                for (uint32_t c = 1; c <= prod; c++) {
+                    if (prod % c != 0) continue;
+                    uint32_t d = prod / c;
+                    uint32_t coef = (uint32_t)(((uint64_t)4 * d * c * c) % u);
+                    uint32_t rem = (u - modinv32(coef, u)) % u;
+                    uint64_t min_p = ((uint64_t)u * (4ULL * prod - 1ULL)) /
+                                     (4ULL * (uint64_t)d * c * c) + 1ULL;
+                    if (cnt >= cap) { cap *= 2; raw = (FilterRule *)realloc(raw, (size_t)cap * sizeof(FilterRule)); }
+                    raw[cnt++] = (FilterRule){u, rem, min_p, i840, 1, 0, c, d};
+                    n_l1_raw++;
+                }
+            }
+        }
+
+        /* Layer 2: e in {3, 7, 11, 15} Type I & II prime filters for q ≡ e - 1 (mod e) */
+        for (int ei = 0; ei < 4; ei++) {
+            uint8_t ev = ES[ei];
+            if (p % ev == (uint32_t)(ev - 1)) {
+                if (cnt + 2 >= cap) { cap *= 2; raw = (FilterRule *)realloc(raw, (size_t)cap * sizeof(FilterRule)); }
+                /* Type II: p ≡ -e (mod q) */
+                uint32_t rem2 = (p - (ev % p)) % p;
+                raw[cnt++] = (FilterRule){p, rem2, 4ULL * p, i840, 2, ev, 0, 0};
+                /* Type I: p ≡ -e^(-1) (mod q) */
+                uint32_t rem1 = (p - modinv32(ev, p)) % p;
+                raw[cnt++] = (FilterRule){p, rem1, 4ULL * p, i840, 3, ev, 0, 0};
+                n_l2_raw += 2;
+            }
+        }
+    }
+
+    /* Deduplicate (mod, rem) keeping smallest min_p */
+    qsort(raw, (size_t)cnt, sizeof(FilterRule), cmp_rule);
+    all_rules = (FilterRule *)malloc((size_t)cnt * sizeof(FilterRule));
+    for (int i = 0; i < cnt; i++) {
+        if (n_rules == 0 || raw[i].mod != all_rules[n_rules - 1].mod || raw[i].rem != all_rules[n_rules - 1].rem) {
+            all_rules[n_rules++] = raw[i];
+        }
+    }
+    free(raw);
+    qsort(all_rules, (size_t)n_rules, sizeof(FilterRule), cmp_rule_by_mod);
+}
+
+static int verify_single_rule(const FilterRule *rl) {
+    uint64_t p = rl->min_p;
+    uint64_t r = p % rl->mod;
+    p += (rl->rem + rl->mod - r) % rl->mod;
+    while (p % 4 != 1 || !is_prime64(p)) p += rl->mod;
+
+    if (rl->kind == 1) {
+        uint64_t c = rl->c, d = rl->d, prod = c * d, M = 4ULL * prod;
+        __uint128_t N = (__uint128_t)4 * d * c * c * p + 1;
+        uint64_t u = rl->mod;
+        if (N % u != 0 || (u + 1) % M != 0) return 0;
+        __uint128_t v = N / u;
+        if ((v + 1) % M != 0) return 0;
+        __uint128_t a = (u + 1) / M, b = (v + 1) / M;
+        if (a == 0 || b == 0) return 0;
+        __uint128_t lhs = (__uint128_t)4 * a * b * d;
+        if (lhs <= p) return 0;
+        __uint128_t e = lhs - p;
+        return ((a + b) % e == 0) && ((a + b) / e == c);
+    } else if (rl->kind == 2) {
+        uint64_t q = rl->mod, ev = rl->e_val;
+        if ((p + ev) % 4 != 0) return 0;
+        uint64_t K = (p + ev) / 4;
+        if (K % q != 0) return 0;
+        uint64_t a = 1, b = q, d = K / q;
+        return (d > 0) && ((a + b) % ev == 0) && ((__uint128_t)4 * a * b * d == (__uint128_t)p + ev);
+    } else if (rl->kind == 3) {
+        uint64_t q = rl->mod, ev = rl->e_val;
+        if ((p * ev + 1) % 4 != 0) return 0;
+        uint64_t Me = (p * ev + 1) / 4;
+        if (Me % q != 0) return 0;
+        uint64_t a = 1, b = q, d = Me / q;
+        return (d > 0) && ((a + b) % ev == 0) && ((__uint128_t)4 * a * b * d == (__uint128_t)p * ev + 1);
+    }
+    return 0;
+}
+
+static int run_filter_selftest(void) {
+    /* Sample 300 rules spanning L1 and all four e in {3,7,11,15} T1/T2 classes */
+    int checked = 0;
+    int per_kind_e[16][4];
+    memset(per_kind_e, 0, sizeof(per_kind_e));
+
+    /* First ensure at least 15 rules per (kind, e) class */
+    for (int i = 0; i < n_rules && checked < 300; i++) {
+        int k = all_rules[i].kind;
+        int ev = all_rules[i].e_val;
+        int cap = (k == 1) ? 180 : 15;
+        if (per_kind_e[ev][k] < cap) {
+            if (!verify_single_rule(&all_rules[i])) {
+                fprintf(stderr, "SELF-TEST FAILED kind=%d e=%d mod=%u rem=%u\n",
+                        k, ev, all_rules[i].mod, all_rules[i].rem);
+                return 0;
+            }
+            per_kind_e[ev][k]++;
+            checked++;
+        }
+    }
+    printf("  Filter self-test PASSED: %d/%d rules (deduped=%d, raw L1=%d, L2=%d)\n",
+           checked, checked, n_rules, n_l1_raw, n_l2_raw);
+    return 1;
+}
+
+typedef struct {
+    uint64_t divs[MAX_DIVS];
+    int head[E_MAX + 1];
+    int next_node[MAX_DIVS];
+} Scratch;
+
+typedef struct { int e; uint64_t a, b, c, d; } Witness;
+
+static int find_pair_mod_e(uint64_t M, int e, Scratch *sc, Witness *w) {
+    Factor facs[MAX_FACTORS];
+    int nfac = factor64(M, facs);
+    int nd = 1;
+    sc->divs[0] = 1;
+    for (int i = 0; i < nfac; i++) {
+        int cur = nd;
+        uint64_t pp = 1;
+        for (int k = 1; k <= facs[i].e; k++) {
+            pp *= facs[i].p;
+            for (int j = 0; j < cur; j++) {
+                if (nd >= MAX_DIVS) break;
+                sc->divs[nd++] = sc->divs[j] * pp;
+            }
+            if (nd >= MAX_DIVS) break;
+        }
+        if (nd >= MAX_DIVS) break;
+    }
+    for (int r = 0; r < e; r++) sc->head[r] = -1;
+    for (int i = 0; i < nd; i++) {
+        int r = (int)(sc->divs[i] % (uint64_t)e);
+        sc->next_node[i] = sc->head[r];
+        sc->head[r] = i;
+    }
+    for (int r = 0; r <= e / 2; r++) {
+        int ia = sc->head[r];
+        if (ia < 0) continue;
+        int comp = (r == 0) ? 0 : (e - r);
+        int ib0 = sc->head[comp];
+        if (ib0 < 0) continue;
+        for (int i = ia; i >= 0; i = sc->next_node[i]) {
+            uint64_t a = sc->divs[i], q = M / a;
+            int sj = (r == comp) ? i : ib0;
+            for (int j = sj; j >= 0; j = sc->next_node[j]) {
+                uint64_t b = sc->divs[j];
+                if (b <= q && (q % b) == 0) {
+                    uint64_t a0 = (a <= b) ? a : b, b0 = (a <= b) ? b : a;
+                    w->e = e; w->a = a0; w->b = b0;
+                    w->d = q / b; w->c = (a0 + b0) / (uint64_t)e;
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+typedef struct {
+    uint64_t p;
+    int min_e;
+    int type;
+    Witness w;
+} SurvivorRec;
+
+static void insert_top(SurvivorRec *arr, int *cnt, const SurvivorRec *rec) {
+    if (*cnt == TOP_K) {
+        if (rec->min_e < arr[TOP_K - 1].min_e ||
+            (rec->min_e == arr[TOP_K - 1].min_e && rec->p >= arr[TOP_K - 1].p)) return;
+    }
+    int pos = (*cnt < TOP_K) ? (*cnt)++ : (TOP_K - 1);
+    arr[pos] = *rec;
+    while (pos > 0) {
+        if (arr[pos].min_e > arr[pos - 1].min_e ||
+            (arr[pos].min_e == arr[pos - 1].min_e && arr[pos].p < arr[pos - 1].p)) {
+            SurvivorRec t = arr[pos]; arr[pos] = arr[pos - 1]; arr[pos - 1] = t;
+            pos--;
+        } else break;
+    }
+}
+
+typedef struct {
+    int tid;
+    uint64_t n_max;
+    uint64_t total_k;
+    uint64_t n_chunks;
+    uint64_t raw_cands;
+    uint64_t surviving_primes;
+    uint64_t unresolved;
+    SurvivorRec top[TOP_K];
+    int n_top;
+} WorkerCtx;
+
+static void *worker(void *arg) {
+    WorkerCtx *ctx = (WorkerCtx *)arg;
+    uint64_t *bits = (uint64_t *)malloc(CHUNK_WORDS * sizeof(uint64_t));
+    Scratch *sc = (Scratch *)malloc(sizeof(Scratch));
+    if (!bits || !sc) { fprintf(stderr, "OOM\n"); exit(1); }
+
+    for (uint64_t ci = (uint64_t)ctx->tid; ci < ctx->n_chunks; ci += NUM_THREADS) {
+        uint64_t k0 = ci * CHUNK_K;
+        uint64_t k_len = (k0 + CHUNK_K <= ctx->total_k) ? CHUNK_K : (ctx->total_k - k0);
+
+        for (int ri = 0; ri < 6; ri++) {
+            uint32_t r840 = MORDELL_840[ri];
+            memset(bits, 0, CHUNK_WORDS * sizeof(uint64_t));
+
+            /* Eliminate p <= 7 and p > n_max */
+            if (k0 == 0 && r840 <= 7) bits[0] |= 1ULL;
+            if (k_len < CHUNK_K) {
+                for (uint64_t j = k_len; j < CHUNK_K; j++) bits[j >> 6] |= (1ULL << (j & 63));
+            }
+            uint64_t p_end = (k0 + k_len - 1ULL) * 840ULL + r840;
+            if (p_end > ctx->n_max) {
+                for (uint64_t j = k_len; j > 0; j--) {
+                    if ((k0 + j - 1ULL) * 840ULL + r840 > ctx->n_max) bits[(j - 1) >> 6] |= (1ULL << ((j - 1) & 63));
+                    else break;
+                }
+            }
+
+            /* Small-prime composite filter (11 <= q <= 97, skipping p == q) */
+            for (int pi = 0; pi < n_comp_primes; pi++) {
+                uint32_t q = comp_primes[pi];
+                uint64_t base_mod = (k0 * 840ULL + r840) % q;
+                uint32_t diff = (q - (uint32_t)base_mod) % q;
+                uint64_t off = ((uint64_t)diff * comp_inv840[pi]) % q;
+                if ((k0 + off) * 840ULL + r840 == q) off += q;
+                for (uint64_t j = off; j < k_len; j += q) {
+                    bits[j >> 6] |= (1ULL << (j & 63));
+                }
+            }
+
+            /* Single-pass L2-cache modular reverse filter (L1 + L2) */
+            for (int i = 0; i < n_rules; i++) {
+                const FilterRule *rl = &all_rules[i];
+                uint32_t mod = rl->mod;
+                uint64_t base_mod = (k0 * 840ULL + r840) % mod;
+                uint32_t diff = (rl->rem + mod - (uint32_t)base_mod) % mod;
+                uint64_t off = ((uint64_t)diff * rl->inv840_m) % mod;
+                uint64_t p_first = (k0 + off) * 840ULL + r840;
+                if (p_first < rl->min_p) {
+                    uint64_t need = rl->min_p - p_first;
+                    uint64_t step_p = (uint64_t)mod * 840ULL;
+                    off += ((need + step_p - 1ULL) / step_p) * mod;
+                }
+                for (uint64_t j = off; j < k_len; j += mod) {
+                    bits[j >> 6] |= (1ULL << (j & 63));
+                }
+            }
+
+            /* Scan surviving 0-bits using ctzll */
+            uint64_t n_words = (k_len + 63ULL) >> 6;
+            for (uint64_t wi = 0; wi < n_words; wi++) {
+                uint64_t w = ~bits[wi];
+                while (w) {
+                    int b = __builtin_ctzll(w);
+                    w &= w - 1ULL;
+                    uint64_t j = (wi << 6) + (uint64_t)b;
+                    if (j >= k_len) break;
+                    uint64_t p = (k0 + j) * 840ULL + r840;
+                    if (p <= 7 || p > ctx->n_max) continue;
+                    ctx->raw_cands++;
+                    if (!is_prime64(p)) continue;
+                    ctx->surviving_primes++;
+
+                    int found = 0;
+                    Witness wit = {0};
+                    int wtype = 0;
+                    for (int e = 3; e <= E_MAX; e += 4) {
+                        uint64_t K_e = (p + (uint64_t)e) / 4ULL;
+                        if (find_pair_mod_e(K_e, e, sc, &wit)) {
+                            if ((__uint128_t)4 * wit.a * wit.b * wit.d != (__uint128_t)p + (uint64_t)e ||
+                                (wit.a + wit.b) % (uint64_t)e != 0) {
+                                fprintf(stderr, "FATAL T2 p=%llu e=%d\n", (unsigned long long)p, e);
+                                exit(2);
+                            }
+                            found = 1; wtype = 2; break;
+                        }
+                        uint64_t M_e = (p * (uint64_t)e + 1ULL) / 4ULL;
+                        if (find_pair_mod_e(M_e, e, sc, &wit)) {
+                            if ((__uint128_t)4 * wit.a * wit.b * wit.d != (__uint128_t)p * (uint64_t)e + 1ULL ||
+                                (wit.a + wit.b) % (uint64_t)e != 0) {
+                                fprintf(stderr, "FATAL T1 p=%llu e=%d\n", (unsigned long long)p, e);
+                                exit(2);
+                            }
+                            found = 1; wtype = 1; break;
+                        }
+                    }
+                    if (!found) {
+                        ctx->unresolved++;
+                        fprintf(stderr, "UNRESOLVED SURVIVOR p=%llu\n", (unsigned long long)p);
+                    } else {
+                        SurvivorRec rec = {p, wit.e, wtype, wit};
+                        insert_top(ctx->top, &ctx->n_top, &rec);
+                    }
+                }
+            }
+        }
+    }
+    free(bits);
+    free(sc);
+    return NULL;
+}
+
+int main(int argc, char **argv) {
+    uint64_t n_max = DEFAULT_N_MAX;
+    if (argc >= 2) n_max = strtoull(argv[1], NULL, 10);
+
+    struct timespec t0, t1;
+    clock_gettime(CLOCK_MONOTONIC, &t0);
+
+    printf("==========================================================================\n");
+    printf("STAGE 4B: FILTER-FIRST BITSET SIEVE (16-THREAD C -O3) <= %llu\n",
+           (unsigned long long)n_max);
+    printf("==========================================================================\n");
+
+    init_primes();
+    build_filters();
+    if (!run_filter_selftest()) return 1;
+
+    uint64_t total_k = (n_max / 840ULL) + 1ULL;
+    uint64_t n_chunks = (total_k + CHUNK_K - 1ULL) / CHUNK_K;
+    uint64_t mordell_cands = total_k * 6ULL;
+
+    pthread_t threads[NUM_THREADS];
+    WorkerCtx *ctxs = (WorkerCtx *)calloc(NUM_THREADS, sizeof(WorkerCtx));
+    for (int i = 0; i < NUM_THREADS; i++) {
+        ctxs[i].tid = i;
+        ctxs[i].n_max = n_max;
+        ctxs[i].total_k = total_k;
+        ctxs[i].n_chunks = n_chunks;
+        pthread_create(&threads[i], NULL, worker, &ctxs[i]);
+    }
+    for (int i = 0; i < NUM_THREADS; i++) pthread_join(threads[i], NULL);
+
+    uint64_t raw_cands = 0, surv_primes = 0, unresolved = 0;
+    SurvivorRec g_top[TOP_K];
+    int ng = 0;
+    for (int i = 0; i < NUM_THREADS; i++) {
+        raw_cands += ctxs[i].raw_cands;
+        surv_primes += ctxs[i].surviving_primes;
+        unresolved += ctxs[i].unresolved;
+        for (int j = 0; j < ctxs[i].n_top; j++) insert_top(g_top, &ng, &ctxs[i].top[j]);
+    }
+
+    clock_gettime(CLOCK_MONOTONIC, &t1);
+    double elapsed = (t1.tv_sec - t0.tv_sec) + (t1.tv_nsec - t0.tv_nsec) * 1e-9;
+    double elim_pct = 100.0 * (1.0 - (double)raw_cands / (double)mordell_cands);
+
+    printf("  Mordell-840 candidates : %llu\n", (unsigned long long)mordell_cands);
+    printf("  Raw bitset survivors   : %llu (%.5f%% eliminated BEFORE Miller-Rabin!)\n",
+           (unsigned long long)raw_cands, elim_pct);
+    printf("  Surviving primes solved: %llu\n", (unsigned long long)surv_primes);
+    printf("  Unresolved             : %llu\n", (unsigned long long)unresolved);
+    printf("  Wall-clock time        : %.3f s\n", elapsed);
+    printf("  Effective throughput   : %.2e integers/s\n", (double)n_max / elapsed);
+    printf("  Top %d Hardest Survivors (largest min_e):\n", ng);
+    for (int i = 0; i < ng; i++) {
+        printf("    #%2d p=%13llu  min_e=%3d  (Type %s, a=%llu, b=%llu, c=%llu, d=%llu)\n",
+               i + 1, (unsigned long long)g_top[i].p, g_top[i].min_e,
+               g_top[i].type == 1 ? "I " : "II",
+               (unsigned long long)g_top[i].w.a, (unsigned long long)g_top[i].w.b,
+               (unsigned long long)g_top[i].w.c, (unsigned long long)g_top[i].w.d);
+    }
+
+    FILE *fp = fopen("stage4_sieve_1e12.json", "w");
+    if (fp) {
+        fprintf(fp, "{\n");
+        fprintf(fp, "  \"n_max\": %llu,\n", (unsigned long long)n_max);
+        fprintf(fp, "  \"n_rules_dedup\": %d,\n  \"n_l1_raw\": %d,\n  \"n_l2_raw\": %d,\n",
+                n_rules, n_l1_raw, n_l2_raw);
+        fprintf(fp, "  \"mordell_cands\": %llu,\n", (unsigned long long)mordell_cands);
+        fprintf(fp, "  \"raw_cands_surviving\": %llu,\n", (unsigned long long)raw_cands);
+        fprintf(fp, "  \"elim_pct_before_mr\": %.6f,\n", elim_pct);
+        fprintf(fp, "  \"surviving_primes\": %llu,\n", (unsigned long long)surv_primes);
+        fprintf(fp, "  \"unresolved\": %llu,\n", (unsigned long long)unresolved);
+        fprintf(fp, "  \"elapsed_s\": %.4f,\n", elapsed);
+        fprintf(fp, "  \"ints_per_s\": %.2f,\n", (double)n_max / elapsed);
+        fprintf(fp, "  \"top_survivors\": [\n");
+        for (int i = 0; i < ng; i++) {
+            fprintf(fp,
+                "    {\"p\": %llu, \"min_e\": %d, \"type\": \"%s\", \"a\": %llu, \"b\": %llu, \"c\": %llu, \"d\": %llu}%s\n",
+                (unsigned long long)g_top[i].p, g_top[i].min_e,
+                g_top[i].type == 1 ? "I" : "II",
+                (unsigned long long)g_top[i].w.a, (unsigned long long)g_top[i].w.b,
+                (unsigned long long)g_top[i].w.c, (unsigned long long)g_top[i].w.d,
+                (i + 1 < ng) ? "," : "");
+        }
+        fprintf(fp, "  ]\n}\n");
+        fclose(fp);
+    }
+
+    free(all_rules);
+    free(ctxs);
+    return (unresolved == 0) ? 0 : 1;
+}

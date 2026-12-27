@@ -1,0 +1,1428 @@
+{
+  "n_monsters": 22,
+  "total_cases": 176,
+  "overall_counts": {
+    "crt_cross_blocking": 103,
+    "inherited_3mod4_pure_QR": 36,
+    "killed_by_1mod4_factor": 12,
+    "inherited_3mod4_additive": 17,
+    "prime_power_lift_obstruction": 8
+  },
+  "by_type": {
+    "I": {
+      "crt_cross_blocking": 53,
+      "inherited_3mod4_pure_QR": 16,
+      "killed_by_1mod4_factor": 5,
+      "inherited_3mod4_additive": 8,
+      "prime_power_lift_obstruction": 6
+    },
+    "II": {
+      "crt_cross_blocking": 50,
+      "inherited_3mod4_pure_QR": 20,
+      "inherited_3mod4_additive": 9,
+      "killed_by_1mod4_factor": 7,
+      "prime_power_lift_obstruction": 2
+    }
+  },
+  "by_e": {
+    "15": {
+      "crt_cross_blocking": 42
+    },
+    "27": {
+      "inherited_3mod4_pure_QR": 34,
+      "prime_power_lift_obstruction": 8
+    },
+    "35": {
+      "crt_cross_blocking": 28,
+      "inherited_3mod4_additive": 14
+    },
+    "39": {
+      "killed_by_1mod4_factor": 11,
+      "crt_cross_blocking": 31
+    },
+    "51": {
+      "killed_by_1mod4_factor": 1,
+      "crt_cross_blocking": 1,
+      "inherited_3mod4_pure_QR": 2
+    },
+    "55": {
+      "inherited_3mod4_additive": 3,
+      "crt_cross_blocking": 1
+    }
+  },
+  "by_e_type": {
+    "15_TI": {
+      "crt_cross_blocking": 21
+    },
+    "15_TII": {
+      "crt_cross_blocking": 21
+    },
+    "27_TI": {
+      "inherited_3mod4_pure_QR": 15,
+      "prime_power_lift_obstruction": 6
+    },
+    "27_TII": {
+      "inherited_3mod4_pure_QR": 19,
+      "prime_power_lift_obstruction": 2
+    },
+    "35_TI": {
+      "crt_cross_blocking": 14,
+      "inherited_3mod4_additive": 7
+    },
+    "35_TII": {
+      "crt_cross_blocking": 14,
+      "inherited_3mod4_additive": 7
+    },
+    "39_TI": {
+      "killed_by_1mod4_factor": 4,
+      "crt_cross_blocking": 17
+    },
+    "39_TII": {
+      "crt_cross_blocking": 14,
+      "killed_by_1mod4_factor": 7
+    },
+    "51_TI": {
+      "killed_by_1mod4_factor": 1,
+      "inherited_3mod4_pure_QR": 1
+    },
+    "51_TII": {
+      "crt_cross_blocking": 1,
+      "inherited_3mod4_pure_QR": 1
+    },
+    "55_TI": {
+      "inherited_3mod4_additive": 1,
+      "crt_cross_blocking": 1
+    },
+    "55_TII": {
+      "inherited_3mod4_additive": 2
+    }
+  },
+  "q1_standalone_stats": {
+    "r=5_TI": {
+      "pass": 44,
+      "fail": 0
+    },
+    "r=5_TII": {
+      "pass": 44,
+      "fail": 0
+    },
+    "r=13_TI": {
+      "pass": 17,
+      "fail": 4
+    },
+    "r=13_TII": {
+      "pass": 14,
+      "fail": 7
+    },
+    "r=17_TI": {
+      "pass": 0,
+      "fail": 2
+    },
+    "r=17_TII": {
+      "pass": 1,
+      "fail": 1
+    }
+  },
+  "featured_champions": {
+    "73595740969921": [
+      {
+        "p": "73595740969921",
+        "e": 15,
+        "type": "I",
+        "omega_M": 3,
+        "n_divs": 6,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 15,
+        "type": "II",
+        "omega_M": 4,
+        "n_divs": 12,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 27,
+        "type": "I",
+        "omega_M": 2,
+        "n_divs": 4,
+        "mechanism": "inherited_3mod4_pure_QR",
+        "q3_prime_failed": 3,
+        "mod_status": {
+          "q3=3": {
+            "pass": false,
+            "pure_QR": true,
+            "q_divides_M": false,
+            "has_qnr": false
+          }
+        },
+        "lift_detail": {
+          "pass_3": false,
+          "pass_9": false,
+          "pass_27": false
+        },
+        "q1_standalone_pass": {}
+      },
+      {
+        "p": "73595740969921",
+        "e": 27,
+        "type": "II",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "inherited_3mod4_pure_QR",
+        "q3_prime_failed": 3,
+        "mod_status": {
+          "q3=3": {
+            "pass": false,
+            "pure_QR": true,
+            "q_divides_M": false,
+            "has_qnr": false
+          }
+        },
+        "lift_detail": {
+          "pass_3": false,
+          "pass_9": false,
+          "pass_27": false
+        },
+        "q1_standalone_pass": {}
+      },
+      {
+        "p": "73595740969921",
+        "e": 35,
+        "type": "I",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=7": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 35,
+        "type": "II",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=7": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 39,
+        "type": "I",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "killed_by_1mod4_factor",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "13": false
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 39,
+        "type": "II",
+        "omega_M": 4,
+        "n_divs": 16,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "13": true
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 51,
+        "type": "I",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "killed_by_1mod4_factor",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "17": false
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 51,
+        "type": "II",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "17": true
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 55,
+        "type": "I",
+        "omega_M": 2,
+        "n_divs": 4,
+        "mechanism": "inherited_3mod4_additive",
+        "q3_prime_failed": 11,
+        "mod_status": {
+          "q3=11": {
+            "pass": false,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "73595740969921",
+        "e": 55,
+        "type": "II",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "inherited_3mod4_additive",
+        "q3_prime_failed": 11,
+        "mod_status": {
+          "q3=11": {
+            "pass": false,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      }
+    ],
+    "64359830256121": [
+      {
+        "p": "64359830256121",
+        "e": 15,
+        "type": "I",
+        "omega_M": 4,
+        "n_divs": 16,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "64359830256121",
+        "e": 15,
+        "type": "II",
+        "omega_M": 4,
+        "n_divs": 16,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "64359830256121",
+        "e": 27,
+        "type": "I",
+        "omega_M": 4,
+        "n_divs": 16,
+        "mechanism": "inherited_3mod4_pure_QR",
+        "q3_prime_failed": 3,
+        "mod_status": {
+          "q3=3": {
+            "pass": false,
+            "pure_QR": true,
+            "q_divides_M": false,
+            "has_qnr": false
+          }
+        },
+        "lift_detail": {
+          "pass_3": false,
+          "pass_9": false,
+          "pass_27": false
+        },
+        "q1_standalone_pass": {}
+      },
+      {
+        "p": "64359830256121",
+        "e": 27,
+        "type": "II",
+        "omega_M": 2,
+        "n_divs": 4,
+        "mechanism": "inherited_3mod4_pure_QR",
+        "q3_prime_failed": 3,
+        "mod_status": {
+          "q3=3": {
+            "pass": false,
+            "pure_QR": true,
+            "q_divides_M": false,
+            "has_qnr": false
+          }
+        },
+        "lift_detail": {
+          "pass_3": false,
+          "pass_9": false,
+          "pass_27": false
+        },
+        "q1_standalone_pass": {}
+      },
+      {
+        "p": "64359830256121",
+        "e": 35,
+        "type": "I",
+        "omega_M": 6,
+        "n_divs": 32,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=7": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "64359830256121",
+        "e": 35,
+        "type": "II",
+        "omega_M": 5,
+        "n_divs": 24,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=7": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "64359830256121",
+        "e": 39,
+        "type": "I",
+        "omega_M": 5,
+        "n_divs": 24,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "13": true
+        }
+      },
+      {
+        "p": "64359830256121",
+        "e": 39,
+        "type": "II",
+        "omega_M": 5,
+        "n_divs": 16,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "13": true
+        }
+      }
+    ],
+    "118801": [
+      {
+        "p": "118801",
+        "e": 15,
+        "type": "I",
+        "omega_M": 7,
+        "n_divs": 14,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "118801",
+        "e": 15,
+        "type": "II",
+        "omega_M": 5,
+        "n_divs": 16,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "118801",
+        "e": 27,
+        "type": "I",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "prime_power_lift_obstruction",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": {
+          "pass_3": true,
+          "pass_9": true,
+          "pass_27": false
+        },
+        "q1_standalone_pass": {}
+      },
+      {
+        "p": "118801",
+        "e": 27,
+        "type": "II",
+        "omega_M": 2,
+        "n_divs": 4,
+        "mechanism": "inherited_3mod4_pure_QR",
+        "q3_prime_failed": 3,
+        "mod_status": {
+          "q3=3": {
+            "pass": false,
+            "pure_QR": true,
+            "q_divides_M": false,
+            "has_qnr": false
+          }
+        },
+        "lift_detail": {
+          "pass_3": false,
+          "pass_9": false,
+          "pass_27": false
+        },
+        "q1_standalone_pass": {}
+      },
+      {
+        "p": "118801",
+        "e": 35,
+        "type": "I",
+        "omega_M": 4,
+        "n_divs": 12,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=7": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "118801",
+        "e": 35,
+        "type": "II",
+        "omega_M": 3,
+        "n_divs": 6,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=7": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "118801",
+        "e": 39,
+        "type": "I",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "killed_by_1mod4_factor",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "13": false
+        }
+      },
+      {
+        "p": "118801",
+        "e": 39,
+        "type": "II",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "killed_by_1mod4_factor",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=3": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "13": false
+        }
+      },
+      {
+        "p": "118801",
+        "e": 51,
+        "type": "I",
+        "omega_M": 1,
+        "n_divs": 2,
+        "mechanism": "inherited_3mod4_pure_QR",
+        "q3_prime_failed": 3,
+        "mod_status": {
+          "q3=3": {
+            "pass": false,
+            "pure_QR": true,
+            "q_divides_M": false,
+            "has_qnr": false
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "17": false
+        }
+      },
+      {
+        "p": "118801",
+        "e": 51,
+        "type": "II",
+        "omega_M": 2,
+        "n_divs": 4,
+        "mechanism": "inherited_3mod4_pure_QR",
+        "q3_prime_failed": 3,
+        "mod_status": {
+          "q3=3": {
+            "pass": false,
+            "pure_QR": true,
+            "q_divides_M": false,
+            "has_qnr": false
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "17": false
+        }
+      },
+      {
+        "p": "118801",
+        "e": 55,
+        "type": "I",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "crt_cross_blocking",
+        "q3_prime_failed": null,
+        "mod_status": {
+          "q3=11": {
+            "pass": true,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      },
+      {
+        "p": "118801",
+        "e": 55,
+        "type": "II",
+        "omega_M": 3,
+        "n_divs": 8,
+        "mechanism": "inherited_3mod4_additive",
+        "q3_prime_failed": 11,
+        "mod_status": {
+          "q3=11": {
+            "pass": false,
+            "pure_QR": false,
+            "q_divides_M": false,
+            "has_qnr": true
+          }
+        },
+        "lift_detail": null,
+        "q1_standalone_pass": {
+          "5": true
+        }
+      }
+    ]
+  },
+  "crt_cross_blocking_examples": [
+    {
+      "p": "73595740969921",
+      "e": 15,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 6,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "5": true
+      }
+    },
+    {
+      "p": "73595740969921",
+      "e": 15,
+      "type": "II",
+      "omega_M": 4,
+      "n_divs": 12,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "5": true
+      }
+    },
+    {
+      "p": "73595740969921",
+      "e": 35,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=7": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "5": true
+      }
+    },
+    {
+      "p": "73595740969921",
+      "e": 35,
+      "type": "II",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=7": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "5": true
+      }
+    },
+    {
+      "p": "73595740969921",
+      "e": 39,
+      "type": "II",
+      "omega_M": 4,
+      "n_divs": 16,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": true
+      }
+    },
+    {
+      "p": "73595740969921",
+      "e": 51,
+      "type": "II",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "17": true
+      }
+    },
+    {
+      "p": "64359830256121",
+      "e": 15,
+      "type": "I",
+      "omega_M": 4,
+      "n_divs": 16,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "5": true
+      }
+    },
+    {
+      "p": "64359830256121",
+      "e": 15,
+      "type": "II",
+      "omega_M": 4,
+      "n_divs": 16,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "5": true
+      }
+    },
+    {
+      "p": "64359830256121",
+      "e": 35,
+      "type": "I",
+      "omega_M": 6,
+      "n_divs": 32,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=7": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "5": true
+      }
+    },
+    {
+      "p": "64359830256121",
+      "e": 35,
+      "type": "II",
+      "omega_M": 5,
+      "n_divs": 24,
+      "mechanism": "crt_cross_blocking",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=7": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "5": true
+      }
+    }
+  ],
+  "killed_by_1mod4_examples": [
+    {
+      "p": "73595740969921",
+      "e": 39,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    },
+    {
+      "p": "73595740969921",
+      "e": 51,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "17": false
+      }
+    },
+    {
+      "p": "895762533649",
+      "e": 39,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    },
+    {
+      "p": "5224940432209",
+      "e": 39,
+      "type": "II",
+      "omega_M": 2,
+      "n_divs": 4,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    },
+    {
+      "p": "9936535686289",
+      "e": 39,
+      "type": "II",
+      "omega_M": 2,
+      "n_divs": 4,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    },
+    {
+      "p": "22743506228689",
+      "e": 39,
+      "type": "II",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    },
+    {
+      "p": "39036269842249",
+      "e": 39,
+      "type": "II",
+      "omega_M": 5,
+      "n_divs": 24,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    },
+    {
+      "p": "60674691963649",
+      "e": 39,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    },
+    {
+      "p": "74037594540001",
+      "e": 39,
+      "type": "II",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    },
+    {
+      "p": "77230450268689",
+      "e": 39,
+      "type": "II",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "killed_by_1mod4_factor",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": null,
+      "q1_standalone_pass": {
+        "13": false
+      }
+    }
+  ],
+  "prime_power_lift_examples": [
+    {
+      "p": "895762533649",
+      "e": 27,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "prime_power_lift_obstruction",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": {
+        "pass_3": true,
+        "pass_9": true,
+        "pass_27": false
+      },
+      "q1_standalone_pass": {}
+    },
+    {
+      "p": "19612653857281",
+      "e": 27,
+      "type": "I",
+      "omega_M": 2,
+      "n_divs": 4,
+      "mechanism": "prime_power_lift_obstruction",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": {
+        "pass_3": true,
+        "pass_9": true,
+        "pass_27": false
+      },
+      "q1_standalone_pass": {}
+    },
+    {
+      "p": "19612653857281",
+      "e": 27,
+      "type": "II",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "prime_power_lift_obstruction",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": {
+        "pass_3": true,
+        "pass_9": false,
+        "pass_27": false
+      },
+      "q1_standalone_pass": {}
+    },
+    {
+      "p": "47429811429001",
+      "e": 27,
+      "type": "I",
+      "omega_M": 4,
+      "n_divs": 16,
+      "mechanism": "prime_power_lift_obstruction",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": {
+        "pass_3": true,
+        "pass_9": true,
+        "pass_27": false
+      },
+      "q1_standalone_pass": {}
+    },
+    {
+      "p": "47429811429001",
+      "e": 27,
+      "type": "II",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "prime_power_lift_obstruction",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": {
+        "pass_3": true,
+        "pass_9": true,
+        "pass_27": false
+      },
+      "q1_standalone_pass": {}
+    },
+    {
+      "p": "70029175773001",
+      "e": 27,
+      "type": "I",
+      "omega_M": 2,
+      "n_divs": 4,
+      "mechanism": "prime_power_lift_obstruction",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": {
+        "pass_3": true,
+        "pass_9": true,
+        "pass_27": false
+      },
+      "q1_standalone_pass": {}
+    },
+    {
+      "p": "89213864260249",
+      "e": 27,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "prime_power_lift_obstruction",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": {
+        "pass_3": true,
+        "pass_9": true,
+        "pass_27": false
+      },
+      "q1_standalone_pass": {}
+    },
+    {
+      "p": "118801",
+      "e": 27,
+      "type": "I",
+      "omega_M": 3,
+      "n_divs": 8,
+      "mechanism": "prime_power_lift_obstruction",
+      "q3_prime_failed": null,
+      "mod_status": {
+        "q3=3": {
+          "pass": true,
+          "pure_QR": false,
+          "q_divides_M": false,
+          "has_qnr": true
+        }
+      },
+      "lift_detail": {
+        "pass_3": true,
+        "pass_9": true,
+        "pass_27": false
+      },
+      "q1_standalone_pass": {}
+    }
+  ]
+}

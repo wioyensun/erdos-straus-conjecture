@@ -1,0 +1,1280 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+
+/-!
+# Formalized Lemmas for the Erdős–Straus Experimental Investigation
+
+Ten theorem families (43 theorems) formalized in Lean 4.36.0 + Mathlib 4:
+1. Exact validity of Type I and Type II parameterizations over `ℕ` and `ℚ`.
+2. Type II algebraic factorization, Coppersmith linear root `b + c*p = a*v`,
+   and the trivial short-vector collapse identity `4*c*d*(y + c*p) - N = 4*c*d*y - 1`.
+3. Coppersmith phase boundary `ρ < 1 ↔ a < M^((1-β)/β)` and the exact
+   zero-approximation theorem that every `a = 1` Type II hit strictly satisfies `ρ < 1`.
+4. Legendre repulsion for `d = 1`: `q ∣ e` and `e ∣ (a+b)` force `IsSquare (-(p : ZMod q))`,
+   so Class R (`q ≡ 3 mod 4`, `(p|q) = 1`) admits zero `d = 1` Type II solutions.
+5. Soundness of Salez-style Layer 1 and Layer 2 (`e ∈ {3,7,11,15,19,23}`) sieve rules.
+6. Type I/II Legendre parity, QR-subgroup sum obstruction, `M_q` always-square identity,
+   quadratic reciprocity lock-in, and composite-`e` inherited QR obstruction.
+7. Complete Salez (2014) modular equations `(1c), (2b), (2c), (2d)` (arXiv:1406.6307)
+   and Bradford (2024) exact `f(p)` Type I / Type II divisor-counting soundness.
+8. Stage 14/15 engine & sieve soundness invariants:
+   multiplication & square reduction (`is_square64`), Word-OR bit-shift periodicity
+   (`build_local_pattern`), density-ranked Stage A/B partition invariance, and
+   128-bit Barrett modulo exactness (`build_g9_wheel.c`).
+9. The 2–3 QR Conspiracy & pure-QR semigroup complete obstruction:
+   for `p ≡ 1 (mod 24)` and `q ≡ 3 (mod 4)`, `2` and `3` can divide `(pq+1)/4` or `(p+q)/4`
+   only when they are quadratic residues mod `q`; and if all prime factors of `M` lie in `QR_q`,
+   no pair `(a, b)` with `a*b ∣ M` satisfies `q ∣ (a+b)`.
+10. Complete Mordell-24 prime reduction, remaining Salez (2014) modular equations & `q=7` zero additive avoidance (43 theorems total):
+   every `n ∈ [2, N]` reduces to primes `p ≡ 1 (mod 24)` (`es_reduces_to_primes`, `es_not_1mod24`,
+   `erdos_straus_reduces_to_primes_1mod24`), `salez_eq1a_sound`, `salez_eq1b_sound`,
+   `salez_eq2a_sound` complete formal soundness for all 7/7 Salez (2014) equations, and
+   `q7_zero_additive_avoidance` proves that for `p ≡ 1 (mod 8)`, any single QNR prime divisor of
+   `(7p+1)/4` forces a Type I solution mod 7.
+-/
+
+namespace ErdosStraus
+
+/-! ## Family 1: Exact Validity of Type I and Type II Parameterizations -/
+
+theorem typeI_valid_nat (p a b c d e : ℕ)
+    (h1 : 4 * a * b * d = p * e + 1) (h2 : a + b = c * e) :
+    4 * (d * c * a) * (d * c * b) * (p * a * b * d) =
+      p * ((d * c * a) * (d * c * b) +
+           (d * c * a) * (p * a * b * d) +
+           (d * c * b) * (p * a * b * d)) := by
+  have h1z : (4 * a * b * d : ℤ) = p * e + 1 := by exact_mod_cast h1
+  have h2z : (a + b : ℤ) = c * e := by exact_mod_cast h2
+  zify
+  calc
+    (4 : ℤ) * (d * c * a) * (d * c * b) * (p * a * b * d)
+        = (p * c ^ 2 * d ^ 2 * a * b) * (4 * a * b * d) := by ring
+    _   = (p * c ^ 2 * d ^ 2 * a * b) * (p * e + 1) := by rw [h1z]
+    _   = p * (d * c * a) * (d * c * b) +
+          p * (p * d ^ 2 * c * a * b) * (c * e) := by ring
+    _   = p * (d * c * a) * (d * c * b) +
+          p * (p * d ^ 2 * c * a * b) * (a + b) := by rw [← h2z]
+    _   = p * ((d * c * a) * (d * c * b) +
+               (d * c * a) * (p * a * b * d) +
+               (d * c * b) * (p * a * b * d)) := by ring
+
+theorem typeI_valid_rat (p a b c d e : ℕ)
+    (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (h1 : 4 * a * b * d = p * e + 1) (h2 : a + b = c * e) :
+    (4 : ℚ) / p =
+      1 / (d * c * a : ℚ) + 1 / (d * c * b : ℚ) + 1 / (p * a * b * d : ℚ) := by
+  have hp' : (p : ℚ) ≠ 0 := by positivity
+  have ha' : (a : ℚ) ≠ 0 := by positivity
+  have hb' : (b : ℚ) ≠ 0 := by positivity
+  have hc' : (c : ℚ) ≠ 0 := by positivity
+  have hd' : (d : ℚ) ≠ 0 := by positivity
+  have h1q : (4 : ℚ) * a * b * d = p * e + 1 := by exact_mod_cast h1
+  have h2q : (a : ℚ) + b = c * e := by exact_mod_cast h2
+  field_simp
+  linear_combination (c : ℚ) * h1q - (p : ℚ) * h2q
+
+theorem typeII_valid_nat (p a b c d e : ℕ)
+    (h1 : 4 * a * b * d = p + e) (h2 : a + b = c * e) :
+    4 * (d * a * b) * (p * d * c * a) * (p * d * c * b) =
+      p * ((d * a * b) * (p * d * c * a) +
+           (d * a * b) * (p * d * c * b) +
+           (p * d * c * a) * (p * d * c * b)) := by
+  have h1z : (4 * a * b * d : ℤ) = p + e := by exact_mod_cast h1
+  have h2z : (a + b : ℤ) = c * e := by exact_mod_cast h2
+  zify
+  calc
+    (4 : ℤ) * (d * a * b) * (p * d * c * a) * (p * d * c * b)
+        = (p ^ 2 * c ^ 2 * d ^ 2 * a * b) * (4 * a * b * d) := by ring
+    _   = (p ^ 2 * c ^ 2 * d ^ 2 * a * b) * (p + e) := by rw [h1z]
+    _   = p * ((p * d * c * a) * (p * d * c * b)) +
+          p * (p * d ^ 2 * c * a * b) * (c * e) := by ring
+    _   = p * ((p * d * c * a) * (p * d * c * b)) +
+          p * (p * d ^ 2 * c * a * b) * (a + b) := by rw [← h2z]
+    _   = p * ((d * a * b) * (p * d * c * a) +
+               (d * a * b) * (p * d * c * b) +
+               (p * d * c * a) * (p * d * c * b)) := by ring
+
+theorem typeII_valid_rat (p a b c d e : ℕ)
+    (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (h1 : 4 * a * b * d = p + e) (h2 : a + b = c * e) :
+    (4 : ℚ) / p =
+      1 / (d * a * b : ℚ) + 1 / (p * d * c * a : ℚ) + 1 / (p * d * c * b : ℚ) := by
+  have hp' : (p : ℚ) ≠ 0 := by positivity
+  have ha' : (a : ℚ) ≠ 0 := by positivity
+  have hb' : (b : ℚ) ≠ 0 := by positivity
+  have hc' : (c : ℚ) ≠ 0 := by positivity
+  have hd' : (d : ℚ) ≠ 0 := by positivity
+  have h1q : (4 : ℚ) * a * b * d = p + e := by exact_mod_cast h1
+  have h2q : (a : ℚ) + b = c * e := by exact_mod_cast h2
+  field_simp
+  linear_combination (c : ℚ) * h1q - h2q
+
+/-! ## Family 2: Type II Factorization, Coppersmith Root, and Trivial Collapse -/
+
+theorem typeII_factorization_identity (p a b c d e : ℤ)
+    (h1 : 4 * a * b * d = p + e) (h2 : a + b = c * e) :
+    (4 * c * d * a - 1) * (4 * c * d * b - 1) = 4 * d * c ^ 2 * p + 1 := by
+  linear_combination 4 * c * d * (c * h1 - h2)
+
+theorem coppersmith_linear_root (p a b c d e : ℤ)
+    (h1 : 4 * a * b * d = p + e) (h2 : a + b = c * e) :
+    b + c * p = a * (4 * c * d * b - 1) := by
+  linear_combination h2 - c * h1
+
+theorem trivial_collapse_identity (p c d y : ℤ) :
+    (4 * c * d) * (y + c * p) - (4 * d * c ^ 2 * p + 1) = (4 * c * d) * y - 1 := by
+  ring
+
+/-! ## Family 3: Coppersmith Phase Boundary & Exact `a = 1` Theorem -/
+
+theorem coppersmith_phase_boundary (M a b : ℝ)
+    (hM : 1 < M) (ha : 0 < a) (hb : 0 < b)
+    (hN : 1 < (M * a) * (M * b))
+    (hβ0 : 0 < Real.log (M * b) / Real.log ((M * a) * (M * b)))
+    (hβ1 : Real.log (M * b) / Real.log ((M * a) * (M * b)) < 1) :
+    let u := M * a
+    let v := M * b
+    let N := u * v
+    let β := Real.log v / Real.log N
+    Real.log b / (β ^ 2 * Real.log N) < 1 ↔ a < M ^ ((1 - β) / β) := by
+  dsimp only
+  set u : ℝ := M * a
+  set v : ℝ := M * b
+  set N : ℝ := u * v
+  set β : ℝ := Real.log v / Real.log N
+  have hM0 : 0 < M := by linarith
+  have hlogM : 0 < Real.log M := Real.log_pos hM
+  have hlogN : 0 < Real.log N := Real.log_pos hN
+  have hden : 0 < β ^ 2 * Real.log N := by positivity
+  have hlogv : Real.log v = β * Real.log N := by
+    dsimp only [β]
+    field_simp
+  have hlogv_split : Real.log v = Real.log M + Real.log b :=
+    Real.log_mul (ne_of_gt hM0) (ne_of_gt hb)
+  have hlogu_split : Real.log u = Real.log M + Real.log a :=
+    Real.log_mul (ne_of_gt hM0) (ne_of_gt ha)
+  have hlogN_split : Real.log N = Real.log u + Real.log v :=
+    Real.log_mul (ne_of_gt (mul_pos hM0 ha)) (ne_of_gt (mul_pos hM0 hb))
+  have hlogb : Real.log b = β * Real.log N - Real.log M := by linarith
+  have hloga : Real.log a = (1 - β) * Real.log N - Real.log M := by linarith
+  have hpow_pos : 0 < M ^ ((1 - β) / β) := Real.rpow_pos_of_pos hM0 _
+  rw [div_lt_one hden, ← Real.log_lt_log_iff ha hpow_pos, Real.log_rpow hM0]
+  constructor
+  · intro h
+    have h1 : β * Real.log a < (1 - β) * Real.log M := by nlinarith
+    rw [div_mul_eq_mul_div, lt_div_iff₀ hβ0]
+    linarith
+  · intro h
+    have h1 : β * Real.log a < (1 - β) * Real.log M := by
+      have := mul_lt_mul_of_pos_left h hβ0
+      have heq : β * ((1 - β) / β * Real.log M) = (1 - β) * Real.log M := by field_simp
+      linarith
+    nlinarith
+
+theorem coppersmith_a1_strict_in_bound (M b : ℝ)
+    (hu : 1 < M - 1) (huv : M - 1 < M * b - 1) :
+    let u := M - 1
+    let v := M * b - 1
+    let N := u * v
+    let β := Real.log v / Real.log N
+    Real.log b / (β ^ 2 * Real.log N) < 1 := by
+  dsimp only
+  set u : ℝ := M - 1
+  set v : ℝ := M * b - 1
+  set N : ℝ := u * v
+  set β : ℝ := Real.log v / Real.log N
+  have hu0 : 0 < u := by linarith
+  have hv1 : 1 < v := by linarith
+  have hv0 : 0 < v := by linarith
+  have hM0 : 0 < M := by linarith
+  have hb0 : 0 < b := by nlinarith
+  have hN1 : 1 < N := by nlinarith
+  have hlog_u : 0 < Real.log u := Real.log_pos hu
+  have hlog_v : 0 < Real.log v := Real.log_pos hv1
+  have hlog_N : 0 < Real.log N := Real.log_pos hN1
+  have hlog_uv : Real.log u < Real.log v := Real.log_lt_log hu0 huv
+  have hlog_N_eq : Real.log N = Real.log u + Real.log v :=
+    Real.log_mul (ne_of_gt hu0) (ne_of_gt hv0)
+  have hβ_pos : 0 < β := div_pos hlog_v hlog_N
+  have hβ_lt1 : β < 1 := by
+    rw [div_lt_one hlog_N]
+    linarith
+  have hβ_gt_half : (1 : ℝ) / 2 < β := by
+    dsimp only [β]
+    rw [div_lt_div_iff₀ (by norm_num : (0 : ℝ) < 2) hlog_N]
+    linarith
+  have hb_lt_vu : b < v / u := by
+    rw [lt_div_iff₀ hu0]
+    nlinarith
+  have hlog_b_lt : Real.log b < (2 * β - 1) * Real.log N := by
+    have h1 : Real.log b < Real.log (v / u) := Real.log_lt_log hb0 hb_lt_vu
+    rw [Real.log_div (ne_of_gt hv0) (ne_of_gt hu0)] at h1
+    have hlogv_eq : Real.log v = β * Real.log N := by
+      dsimp only [β]
+      field_simp
+    linarith
+  have hsq : 2 * β - 1 < β ^ 2 := by nlinarith
+  have hlog_b_lt2 : Real.log b < β ^ 2 * Real.log N := by
+    have := mul_lt_mul_of_pos_right hsq hlog_N
+    linarith
+  have hden : 0 < β ^ 2 * Real.log N := by positivity
+  exact (div_lt_one hden).mpr hlog_b_lt2
+
+/-! ## Family 4: Legendre Repulsion for `d = 1` -/
+
+theorem legendre_repulsion_d1 {q : ℕ} [Fact q.Prime] (a b p e : ℤ)
+    (h1 : 4 * a * b = p + e) (hdvd_q : (q : ℤ) ∣ e) (hdvd_e : e ∣ (a + b)) :
+    IsSquare (-(p : ZMod q)) := by
+  have hdvd_ab : (q : ℤ) ∣ (a + b) := dvd_trans hdvd_q hdvd_e
+  have h_e0 : (e : ZMod q) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd e q).mpr hdvd_q
+  have h_ab0 : (a : ZMod q) + (b : ZMod q) = 0 := by
+    have := (ZMod.intCast_zmod_eq_zero_iff_dvd (a + b) q).mpr hdvd_ab
+    simpa using this
+  have h_a : (a : ZMod q) = -(b : ZMod q) := eq_neg_of_add_eq_zero_left h_ab0
+  have h1m : (4 : ZMod q) * (a : ZMod q) * (b : ZMod q) = (p : ZMod q) + (e : ZMod q) := by
+    simpa using congrArg (Int.cast (R := ZMod q)) h1
+  rw [h_e0, h_a, add_zero] at h1m
+  refine ⟨2 * (b : ZMod q), ?_⟩
+  linear_combination h1m
+
+theorem class_R_no_d1_solution {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3)
+    (a b p e : ℤ) (hleg : legendreSym q p = 1)
+    (h1 : 4 * a * b = p + e) (hdvd_q : (q : ℤ) ∣ e) (hdvd_e : e ∣ (a + b)) :
+    False := by
+  have hq2 : q ≠ 2 := by omega
+  have hsq : IsSquare (-(p : ZMod q)) := legendre_repulsion_d1 a b p e h1 hdvd_q hdvd_e
+  have hneg1 : legendreSym q (-1) = -1 := by
+    rw [legendreSym.at_neg_one hq2]
+    exact ZMod.χ₄_nat_three_mod_four hq3
+  have hnegp : legendreSym q (-p) = -1 := by
+    calc
+      legendreSym q (-p) = legendreSym q ((-1) * p) := by ring_nf
+      _ = legendreSym q (-1) * legendreSym q p := legendreSym.mul q (-1) p
+      _ = (-1) * 1 := by rw [hneg1, hleg]
+      _ = -1 := by ring
+  have hnot_sq : ¬ IsSquare ((-p : ℤ) : ZMod q) :=
+    (legendreSym.eq_neg_one_iff q).mp hnegp
+  have hsq' : IsSquare ((-p : ℤ) : ZMod q) := by simpa using hsq
+  exact hnot_sq hsq'
+
+/-! ## Family 5: Soundness of Salez-Style Sieve Filter Rules -/
+
+theorem salez_l1_filter_sound (p c d a : ℕ)
+    (hp : 0 < p) (hc : 0 < c) (hd : 0 < d) (ha : 0 < a)
+    (hdvd_u : (4 * c * d * a - 1) ∣ (4 * d * c ^ 2 * p + 1))
+    (hv_ge : 4 * c * d - 1 ≤ (4 * d * c ^ 2 * p + 1) / (4 * c * d * a - 1)) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  set M : ℕ := 4 * c * d
+  set u : ℕ := M * a - 1
+  set N : ℕ := 4 * d * c ^ 2 * p + 1
+  set v : ℕ := N / u
+  have hM_pos : 4 ≤ M := by
+    have : 1 ≤ c * d := Nat.mul_pos hc hd
+    dsimp only [M]
+    nlinarith
+  have hu_pos : 0 < u := by
+    have : M ≤ M * a := Nat.le_mul_of_pos_right M ha
+    dsimp only [u]
+    omega
+  have hu_add : u + 1 = M * a := by
+    have : 1 ≤ M * a := Nat.mul_pos (by omega) ha
+    dsimp only [u]
+    omega
+  have huv : u * v = N := Nat.mul_div_cancel' hdvd_u
+  have h_uv1_z : (u : ℤ) * ((v : ℤ) + 1) = (M : ℤ) * ((c : ℤ) * p + a) := by
+    have h1 : (u : ℤ) * v = 4 * d * c ^ 2 * p + 1 := by exact_mod_cast huv
+    have h2 : (u : ℤ) + 1 = M * a := by exact_mod_cast hu_add
+    have hM_z : (M : ℤ) = 4 * c * d := by rfl
+    linear_combination h1 + h2 + (c * p : ℤ) * hM_z.symm
+  have hcop : Nat.Coprime u M := by
+    have h1 : Nat.gcd u M ∣ (u + 1) := by
+      rw [hu_add]
+      exact dvd_mul_of_dvd_left (Nat.gcd_dvd_right u M) a
+    have h2 : Nat.gcd u M ∣ 1 := by
+      have hg := Nat.gcd_dvd_left u M
+      exact (Nat.dvd_add_right hg).mp h1
+    exact Nat.dvd_one.mp h2
+  have hM_dvd_uv1 : M ∣ u * (v + 1) := by
+    have hz : (M : ℤ) ∣ (u : ℤ) * (v + 1) := ⟨(c : ℤ) * p + a, h_uv1_z⟩
+    exact_mod_cast hz
+  have hM_dvd_v1 : M ∣ (v + 1) := hcop.symm.dvd_of_dvd_mul_left hM_dvd_uv1
+  set b : ℕ := (v + 1) / M
+  have hb_mul : M * b = v + 1 := Nat.mul_div_cancel' hM_dvd_v1
+  have hb_pos : 0 < b := by
+    have h1 : M ≤ v + 1 := by omega
+    exact Nat.div_pos h1 (by omega)
+  have h_prod_z : (4 * c * d * a - 1 : ℤ) * (4 * c * d * b - 1) = 4 * d * c ^ 2 * p + 1 := by
+    have hM_z : (M : ℤ) = 4 * c * d := by push_cast [M]; ring
+    have hu_z : (u : ℤ) = 4 * c * d * a - 1 := by
+      have h_z : (u : ℤ) + 1 = M * a := by exact_mod_cast hu_add
+      linear_combination h_z + (a : ℤ) * hM_z
+    have hv_z : (v : ℤ) = 4 * c * d * b - 1 := by
+      have h_z : (M : ℤ) * b = v + 1 := by exact_mod_cast hb_mul
+      linear_combination -h_z + (b : ℤ) * hM_z
+    have huv_z : (u : ℤ) * v = 4 * d * c ^ 2 * p + 1 := by exact_mod_cast huv
+    rw [← hu_z, ← hv_z]
+    exact huv_z
+  have h_lin_z : (a : ℤ) + b = c * (4 * a * b * d - p) := by
+    have hdc_ne : (4 * d * c : ℤ) ≠ 0 := by positivity
+    have h4dc : (4 * d * c : ℤ) * (a + b - c * (4 * a * b * d - p)) = 0 := by
+      linear_combination -h_prod_z
+    have := mul_eq_zero.mp h4dc
+    rcases this with h0 | h0
+    · exact absurd h0 hdc_ne
+    · linarith
+  have hc_dvd_ab : c ∣ (a + b) := by
+    have hz : (c : ℤ) ∣ ((a : ℤ) + b) := ⟨4 * a * b * d - p, h_lin_z⟩
+    exact_mod_cast hz
+  set e : ℕ := (a + b) / c
+  have he_mul : c * e = a + b := Nat.mul_div_cancel' hc_dvd_ab
+  have h1_z : (4 * a * b * d : ℤ) = p + e := by
+    have he_z : (c : ℤ) * e = a + b := by exact_mod_cast he_mul
+    have hc_ne : (c : ℤ) ≠ 0 := by positivity
+    have hdiff : (c : ℤ) * (4 * a * b * d - p - e) = 0 := by
+      linear_combination -h_lin_z - he_z
+    have := mul_eq_zero.mp hdiff
+    rcases this with hc0 | h0
+    · exact absurd hc0 hc_ne
+    · linarith
+  have h1_nat : 4 * a * b * d = p + e := by exact_mod_cast h1_z
+  refine ⟨d * a * b, p * d * c * a, p * d * c * b, ?_, ?_, ?_, ?_⟩
+  · positivity
+  · positivity
+  · positivity
+  · exact typeII_valid_nat p a b c d e h1_nat he_mul.symm
+
+theorem salez_l2_type2_sound (p e q : ℕ)
+    (hp : 0 < p) (he : 0 < e) (hq : 0 < q)
+    (h4 : 4 ∣ (p + e)) (hq_dvd : q ∣ (p + e) / 4) (he_dvd : e ∣ (q + 1)) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  set K : ℕ := (p + e) / 4
+  have hK_mul : 4 * K = p + e := Nat.mul_div_cancel' h4
+  have hK_pos : 0 < K := by
+    have : 4 ≤ p + e := Nat.le_of_dvd (by omega) h4
+    exact Nat.div_pos this (by norm_num)
+  set d : ℕ := K / q
+  have hd_mul : q * d = K := Nat.mul_div_cancel' hq_dvd
+  have hd_pos : 0 < d := Nat.div_pos (Nat.le_of_dvd hK_pos hq_dvd) hq
+  set c : ℕ := (q + 1) / e
+  have hc_mul : e * c = q + 1 := Nat.mul_div_cancel' he_dvd
+  have hc_pos : 0 < c := Nat.div_pos (Nat.le_of_dvd (by omega) he_dvd) he
+  have h1 : 4 * 1 * q * d = p + e := by
+    calc 4 * 1 * q * d = 4 * (q * d) := by ring
+      _ = 4 * K := by rw [hd_mul]
+      _ = p + e := hK_mul
+  have h2 : 1 + q = c * e := by linarith
+  refine ⟨d * 1 * q, p * d * c * 1, p * d * c * q, ?_, ?_, ?_, ?_⟩
+  · positivity
+  · positivity
+  · positivity
+  · exact typeII_valid_nat p 1 q c d e h1 h2
+
+theorem salez_l2_type1_sound (p e q : ℕ)
+    (hp : 0 < p) (he : 0 < e) (hq : 0 < q)
+    (h4 : 4 ∣ (p * e + 1)) (hq_dvd : q ∣ (p * e + 1) / 4) (he_dvd : e ∣ (q + 1)) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  set M : ℕ := (p * e + 1) / 4
+  have hM_mul : 4 * M = p * e + 1 := Nat.mul_div_cancel' h4
+  have hM_pos : 0 < M := by
+    have hpe : 1 ≤ p * e := Nat.mul_pos hp he
+    have : 4 ≤ p * e + 1 := Nat.le_of_dvd (by omega) h4
+    exact Nat.div_pos this (by norm_num)
+  set d : ℕ := M / q
+  have hd_mul : q * d = M := Nat.mul_div_cancel' hq_dvd
+  have hd_pos : 0 < d := Nat.div_pos (Nat.le_of_dvd hM_pos hq_dvd) hq
+  set c : ℕ := (q + 1) / e
+  have hc_mul : e * c = q + 1 := Nat.mul_div_cancel' he_dvd
+  have hc_pos : 0 < c := Nat.div_pos (Nat.le_of_dvd (by omega) he_dvd) he
+  have h1 : 4 * 1 * q * d = p * e + 1 := by
+    calc 4 * 1 * q * d = 4 * (q * d) := by ring
+      _ = 4 * M := by rw [hd_mul]
+      _ = p * e + 1 := hM_mul
+  have h2 : 1 + q = c * e := by linarith
+  refine ⟨d * c * 1, d * c * q, p * 1 * q * d, ?_, ?_, ?_, ?_⟩
+  · positivity
+  · positivity
+  · positivity
+  · exact typeI_valid_nat p 1 q c d e h1 h2
+
+/-! ## Family 6: Type I/II Legendre Parity & QR-Subgroup Sum Obstruction -/
+
+theorem typeI_no_d1_mod4_eq3 {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3)
+    (a b p e : ℤ)
+    (h1 : 4 * a * b = p * e + 1) (hdvd_q : (q : ℤ) ∣ e) (hdvd_e : e ∣ (a + b)) :
+    False := by
+  have hdvd_ab : (q : ℤ) ∣ (a + b) := dvd_trans hdvd_q hdvd_e
+  have h_e0 : (e : ZMod q) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd e q).mpr hdvd_q
+  have h_ab0 : (a : ZMod q) + (b : ZMod q) = 0 := by
+    have := (ZMod.intCast_zmod_eq_zero_iff_dvd (a + b) q).mpr hdvd_ab
+    simpa using this
+  have h_a : (a : ZMod q) = -(b : ZMod q) := eq_neg_of_add_eq_zero_left h_ab0
+  have h1m : (4 : ZMod q) * (a : ZMod q) * (b : ZMod q) = (p : ZMod q) * (e : ZMod q) + 1 := by
+    simpa using congrArg (Int.cast (R := ZMod q)) h1
+  rw [h_e0, h_a, mul_zero, zero_add] at h1m
+  have hsq : (2 * (b : ZMod q)) ^ 2 = -1 := by
+    linear_combination -h1m
+  exact ZMod.mod_four_ne_three_of_sq_eq_neg_one hsq hq3
+
+theorem typeI_legendre_d_parity {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3)
+    (a b d p e : ℤ)
+    (h1 : 4 * a * b * d = p * e + 1) (hdvd_q : (q : ℤ) ∣ e) (hdvd_e : e ∣ (a + b)) :
+    legendreSym q d = -1 := by
+  have hq2 : q ≠ 2 := by omega
+  have hdvd_ab : (q : ℤ) ∣ (a + b) := dvd_trans hdvd_q hdvd_e
+  have h_e0 : (e : ZMod q) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd e q).mpr hdvd_q
+  have h_ab0 : (a : ZMod q) + (b : ZMod q) = 0 := by
+    have := (ZMod.intCast_zmod_eq_zero_iff_dvd (a + b) q).mpr hdvd_ab
+    simpa using this
+  have h_a : (a : ZMod q) = -(b : ZMod q) := eq_neg_of_add_eq_zero_left h_ab0
+  have h1m : (4 : ZMod q) * (a : ZMod q) * (b : ZMod q) * (d : ZMod q) =
+      (p : ZMod q) * (e : ZMod q) + 1 := by
+    simpa using congrArg (Int.cast (R := ZMod q)) h1
+  rw [h_e0, h_a, mul_zero, zero_add] at h1m
+  have hmul : (((2 * b) ^ 2 * d : ℤ) : ZMod q) = ((-1 : ℤ) : ZMod q) := by
+    push_cast
+    linear_combination -h1m
+  have h2b_ne : ((2 * b : ℤ) : ZMod q) ≠ 0 := by
+    intro hz
+    have hz' : (2 : ZMod q) * (b : ZMod q) = 0 := by simpa using hz
+    have : (0 : ZMod q) = -1 := by
+      have hsq : ((2 : ZMod q) * (b : ZMod q)) ^ 2 * (d : ZMod q) = -1 := by
+        linear_combination -h1m
+      rw [hz', zero_pow (by norm_num), zero_mul] at hsq
+      exact hsq
+    exact one_ne_zero (neg_eq_zero.mp this.symm)
+  have hsq1 : legendreSym q (2 * b) * legendreSym q (2 * b) = 1 := by
+    have := legendreSym.sq_one q h2b_ne
+    simpa [pow_two] using this
+  have hleg_eq : legendreSym q ((2 * b) * (2 * b) * d) = legendreSym q (-1) := by
+    have hmul' : (((2 * b) * (2 * b) * d : ℤ) : ZMod q) = ((-1 : ℤ) : ZMod q) := by
+      simpa [pow_two] using hmul
+    simpa [legendreSym] using congrArg (quadraticChar (ZMod q)) hmul'
+  rw [legendreSym.mul, legendreSym.mul, hsq1, one_mul] at hleg_eq
+  rw [legendreSym.at_neg_one hq2, ZMod.χ₄_nat_three_mod_four hq3] at hleg_eq
+  exact hleg_eq
+
+theorem typeII_legendre_d_parity {q : ℕ} [Fact q.Prime] (hq2 : q ≠ 2)
+    (a b d p e : ℤ) (hp0 : (p : ZMod q) ≠ 0)
+    (h1 : 4 * a * b * d = p + e) (hdvd_q : (q : ℤ) ∣ e) (hdvd_e : e ∣ (a + b)) :
+    legendreSym q d = legendreSym q (-p) := by
+  have hdvd_ab : (q : ℤ) ∣ (a + b) := dvd_trans hdvd_q hdvd_e
+  have h_e0 : (e : ZMod q) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd e q).mpr hdvd_q
+  have h_ab0 : (a : ZMod q) + (b : ZMod q) = 0 := by
+    have := (ZMod.intCast_zmod_eq_zero_iff_dvd (a + b) q).mpr hdvd_ab
+    simpa using this
+  have h_a : (a : ZMod q) = -(b : ZMod q) := eq_neg_of_add_eq_zero_left h_ab0
+  have h1m : (4 : ZMod q) * (a : ZMod q) * (b : ZMod q) * (d : ZMod q) =
+      (p : ZMod q) + (e : ZMod q) := by
+    simpa using congrArg (Int.cast (R := ZMod q)) h1
+  rw [h_e0, h_a, add_zero] at h1m
+  have hmul : (((2 * b) ^ 2 * d : ℤ) : ZMod q) = ((-p : ℤ) : ZMod q) := by
+    push_cast
+    linear_combination -h1m
+  have h2b_ne : ((2 * b : ℤ) : ZMod q) ≠ 0 := by
+    intro hz
+    have hz' : (2 : ZMod q) * (b : ZMod q) = 0 := by simpa using hz
+    have hnegp0 : -(p : ZMod q) = 0 := by
+      have hsq : ((2 : ZMod q) * (b : ZMod q)) ^ 2 * (d : ZMod q) = -(p : ZMod q) := by
+        linear_combination -h1m
+      rw [hz', zero_pow (by norm_num), zero_mul] at hsq
+      exact hsq.symm
+    exact hp0 (neg_eq_zero.mp hnegp0)
+  have hsq1 : legendreSym q (2 * b) * legendreSym q (2 * b) = 1 := by
+    have := legendreSym.sq_one q h2b_ne
+    simpa [pow_two] using this
+  have hleg_eq : legendreSym q ((2 * b) * (2 * b) * d) = legendreSym q (-p) := by
+    have hmul' : (((2 * b) * (2 * b) * d : ℤ) : ZMod q) = ((-p : ℤ) : ZMod q) := by
+      simpa [pow_two] using hmul
+    simpa [legendreSym] using congrArg (quadraticChar (ZMod q)) hmul'
+  rw [legendreSym.mul, legendreSym.mul, hsq1, one_mul] at hleg_eq
+  exact hleg_eq
+
+theorem qr_subgroup_sum_obstruction {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3)
+    (a b : ℤ) (ha0 : (a : ZMod q) ≠ 0)
+    (hsq_a : IsSquare (a : ZMod q)) (hsq_b : IsSquare (b : ZMod q)) :
+    ¬ ((q : ℤ) ∣ (a + b)) := by
+  intro hdvd
+  have h_ab0 : (a : ZMod q) + (b : ZMod q) = 0 := by
+    have := (ZMod.intCast_zmod_eq_zero_iff_dvd (a + b) q).mpr hdvd
+    simpa using this
+  have h_a : (a : ZMod q) = -(b : ZMod q) := eq_neg_of_add_eq_zero_left h_ab0
+  have hb0 : (b : ZMod q) ≠ 0 := by
+    intro hb
+    rw [hb, neg_zero] at h_a
+    exact ha0 h_a
+  rcases hsq_a with ⟨x, hx⟩
+  rcases hsq_b with ⟨y, hy⟩
+  have hy0 : y ≠ 0 := by
+    intro hyz
+    rw [hyz, mul_zero] at hy
+    exact hb0 hy
+  have hsq : (x * y⁻¹) ^ 2 = -1 := by
+    calc (x * y⁻¹) ^ 2 = (x * x) * (y * y)⁻¹ := by ring
+      _ = (a : ZMod q) * (b : ZMod q)⁻¹ := by rw [← hx, ← hy]
+      _ = (-(b : ZMod q)) * (b : ZMod q)⁻¹ := by rw [h_a]
+      _ = -((b : ZMod q) * (b : ZMod q)⁻¹) := by ring
+      _ = -1 := by rw [mul_inv_cancel₀ hb0]
+  exact ZMod.mod_four_ne_three_of_sq_eq_neg_one hsq hq3
+
+theorem typeI_Mq_always_square {q : ℕ} [Fact q.Prime] (hq2 : q ≠ 2)
+    (p M : ℤ) (hM : 4 * M = p * q + 1) :
+    IsSquare (M : ZMod q) ∧ legendreSym q M = 1 := by
+  have h2_ne : (2 : ZMod q) ≠ 0 := by
+    intro h2
+    have hdvd : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp (by simpa using h2)
+    have hq_le : q ≤ 2 := Nat.le_of_dvd (by norm_num) hdvd
+    have hq_ge : 2 ≤ q := (Fact.out : q.Prime).two_le
+    omega
+  have h_q0 : (q : ZMod q) = 0 := ZMod.natCast_self q
+  have h4M : (4 : ZMod q) * (M : ZMod q) = 1 := by
+    have := congrArg (Int.cast (R := ZMod q)) hM
+    simpa [h_q0] using this
+  have hM_eq : (M : ZMod q) = (2 : ZMod q)⁻¹ * (2 : ZMod q)⁻¹ := by
+    have h4 : (4 : ZMod q) = (2 : ZMod q) * (2 : ZMod q) := by norm_num
+    rw [h4] at h4M
+    calc (M : ZMod q)
+        = ((2 : ZMod q)⁻¹ * (2 : ZMod q)⁻¹) * ((2 : ZMod q) * (2 : ZMod q) * (M : ZMod q)) := by
+            field_simp [h2_ne]
+      _ = ((2 : ZMod q)⁻¹ * (2 : ZMod q)⁻¹) * 1 := by rw [h4M]
+      _ = (2 : ZMod q)⁻¹ * (2 : ZMod q)⁻¹ := mul_one _
+  have hsq : IsSquare (M : ZMod q) := ⟨(2 : ZMod q)⁻¹, hM_eq⟩
+  have hM_ne : (M : ZMod q) ≠ 0 := by
+    intro hz
+    rw [hz, mul_zero] at h4M
+    exact zero_ne_one h4M
+  exact ⟨hsq, (legendreSym.eq_one_iff q hM_ne).mpr hsq⟩
+
+theorem qr_reciprocity_lockin {q1 q2 : ℕ} [Fact q1.Prime] [Fact q2.Prime]
+    (hq1 : q1 % 4 = 3) (hq2 : q2 % 4 = 3)
+    (hrec : legendreSym q1 (q2 : ℤ) = -1)
+    (p : ℤ) (hp_qr : legendreSym q2 p = 1) :
+    ¬ ((q2 : ℤ) ∣ (p + (q1 : ℤ))) ∧ ¬ ((q2 : ℤ) ∣ (p * (q1 : ℤ) + 1)) := by
+  have hq2_ne2 : q2 ≠ 2 := by omega
+  have hqr : legendreSym q2 (q1 : ℤ) = -legendreSym q1 (q2 : ℤ) :=
+    legendreSym.quadratic_reciprocity_three_mod_four hq1 hq2
+  have hq1_q2 : legendreSym q2 (q1 : ℤ) = 1 := by
+    rw [hrec] at hqr
+    norm_num at hqr
+    exact hqr
+  have hneg1 : legendreSym q2 (-1) = -1 := by
+    rw [legendreSym.at_neg_one hq2_ne2]
+    exact ZMod.χ₄_nat_three_mod_four hq2
+  constructor
+  · intro hdvd
+    have h0 : ((p + (q1 : ℤ) : ℤ) : ZMod q2) = 0 :=
+      (ZMod.intCast_zmod_eq_zero_iff_dvd (p + (q1 : ℤ)) q2).mpr hdvd
+    have hp_eq : (p : ZMod q2) = ((-(q1 : ℤ) : ℤ) : ZMod q2) := by
+      push_cast at h0 ⊢
+      linear_combination h0
+    have hleg_eq : legendreSym q2 p = legendreSym q2 (-(q1 : ℤ)) := by
+      simpa [legendreSym] using congrArg (quadraticChar (ZMod q2)) hp_eq
+    rw [show (-(q1 : ℤ)) = (-1) * (q1 : ℤ) by ring, legendreSym.mul, hneg1, hq1_q2] at hleg_eq
+    linarith
+  · intro hdvd
+    have h0 : ((p * (q1 : ℤ) + 1 : ℤ) : ZMod q2) = 0 :=
+      (ZMod.intCast_zmod_eq_zero_iff_dvd (p * (q1 : ℤ) + 1) q2).mpr hdvd
+    have hmul_eq : ((p * (q1 : ℤ) : ℤ) : ZMod q2) = ((-1 : ℤ) : ZMod q2) := by
+      push_cast at h0 ⊢
+      linear_combination h0
+    have hleg_eq : legendreSym q2 (p * (q1 : ℤ)) = legendreSym q2 (-1) := by
+      simpa [legendreSym] using congrArg (quadraticChar (ZMod q2)) hmul_eq
+    rw [legendreSym.mul, hp_qr, hq1_q2, hneg1] at hleg_eq
+    norm_num at hleg_eq
+
+theorem composite_e_qr_obstruction {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3)
+    (e M a b d : ℤ) (hq_dvd : (q : ℤ) ∣ e) (hM0 : (M : ZMod q) ≠ 0)
+    (h_all_qr : ∀ x : ℤ, x ∣ M → IsSquare (x : ZMod q))
+    (h_fac : a * b * d = M) :
+    ¬ (e ∣ (a + b)) := by
+  intro he
+  have ha_dvd : a ∣ M := ⟨b * d, by linarith⟩
+  have hb_dvd : b ∣ M := ⟨a * d, by linarith⟩
+  have ha0 : (a : ZMod q) ≠ 0 := by
+    intro hz
+    apply hM0
+    have hfm : (a : ZMod q) * (b : ZMod q) * (d : ZMod q) = (M : ZMod q) := by
+      simpa using congrArg (Int.cast (R := ZMod q)) h_fac
+    rw [hz, zero_mul, zero_mul] at hfm
+    exact hfm.symm
+  exact qr_subgroup_sum_obstruction hq3 a b ha0 (h_all_qr a ha_dvd) (h_all_qr b hb_dvd)
+    (dvd_trans hq_dvd he)
+
+/-! ## Family 7: Salez (2014) Complete Modular Equations & Bradford (2024) Counting -/
+
+theorem rosati_typeI_valid_nat (p A B C D : ℕ)
+    (h : 4 * A * B * C * D = p * (A + B) + C) :
+    4 * (B * C * D) * (A * C * D) * (p * A * B * D) =
+      p * ((B * C * D) * (A * C * D) +
+           (B * C * D) * (p * A * B * D) +
+           (A * C * D) * (p * A * B * D)) := by
+  have hz : (4 * A * B * C * D : ℤ) = p * (A + B) + C := by exact_mod_cast h
+  zify
+  calc
+    (4 : ℤ) * (B * C * D) * (A * C * D) * (p * A * B * D)
+        = (p * A * B * C * D ^ 2) * (4 * A * B * C * D) := by ring
+    _   = (p * A * B * C * D ^ 2) * (p * (A + B) + C) := by rw [hz]
+    _   = p * ((B * C * D) * (A * C * D) +
+               (B * C * D) * (p * A * B * D) +
+               (A * C * D) * (p * A * B * D)) := by ring
+
+theorem salez_eq1c_sound (p B D E : ℕ)
+    (hp : 0 < p) (hB : 0 < B) (hD : 0 < D) (hE : 0 < E)
+    (hdvd : (4 * B * D * E) ∣ (p + E + 4 * B * B * D)) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  have h4bd_dvd_tot : (4 * B * D) ∣ (p + E + 4 * B * B * D) :=
+    dvd_trans ⟨E, by ring⟩ hdvd
+  have h4bd_dvd_sq : (4 * B * D) ∣ (4 * B * B * D) := ⟨B, by ring⟩
+  have h4bd_dvd : (4 * B * D) ∣ (p + E) := (Nat.dvd_add_left h4bd_dvd_sq).mp h4bd_dvd_tot
+  set A : ℕ := (p + E) / (4 * B * D)
+  set C : ℕ := (p + E + 4 * B * B * D) / (4 * B * D * E)
+  have hA_mul : (4 * B * D) * A = p + E := Nat.mul_div_cancel' h4bd_dvd
+  have hC_mul : (4 * B * D * E) * C = p + E + 4 * B * B * D := Nat.mul_div_cancel' hdvd
+  have hA_pos : 0 < A := Nat.div_pos (Nat.le_of_dvd (by positivity) h4bd_dvd) (by positivity)
+  have hC_pos : 0 < C := Nat.div_pos (Nat.le_of_dvd (by positivity) hdvd) (by positivity)
+  have h1 : 4 * A * B * D = p + E := by linarith
+  have h2_z : (A : ℤ) + B = C * E := by
+    have hA_z : (4 * B * D : ℤ) * A = p + E := by exact_mod_cast hA_mul
+    have hC_z : (4 * B * D * E : ℤ) * C = p + E + 4 * B * B * D := by exact_mod_cast hC_mul
+    have h4bd_ne : (4 * B * D : ℤ) ≠ 0 := by positivity
+    have hdiff : (4 * B * D : ℤ) * ((A : ℤ) + B - C * E) = 0 := by
+      linear_combination hA_z - hC_z
+    rcases mul_eq_zero.mp hdiff with h0 | h0
+    · exact absurd h0 h4bd_ne
+    · linarith
+  have h2 : A + B = C * E := by exact_mod_cast h2_z
+  refine ⟨D * A * B, p * D * C * A, p * D * C * B, by positivity, by positivity, by positivity, ?_⟩
+  exact typeII_valid_nat p A B C D E h1 h2
+
+theorem salez_eq2b_sound (p B C F : ℕ)
+    (hp : 0 < p) (hB : 0 < B) (hC : 0 < C) (hF : 0 < F)
+    (h1 : (4 * B * C) ∣ (p + F)) (h2 : F ∣ (p * B + C)) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  set D : ℕ := (p + F) / (4 * B * C)
+  set A : ℕ := (p * B + C) / F
+  have hD_mul : (4 * B * C) * D = p + F := Nat.mul_div_cancel' h1
+  have hA_mul : F * A = p * B + C := Nat.mul_div_cancel' h2
+  have hD_pos : 0 < D := Nat.div_pos (Nat.le_of_dvd (by positivity) h1) (by positivity)
+  have hA_pos : 0 < A := Nat.div_pos (Nat.le_of_dvd (by positivity) h2) (by positivity)
+  have hros_z : (4 * A * B * C * D : ℤ) = p * (A + B) + C := by
+    have hD_z : (4 * B * C : ℤ) * D = p + F := by exact_mod_cast hD_mul
+    have hA_z : (F : ℤ) * A = p * B + C := by exact_mod_cast hA_mul
+    calc (4 : ℤ) * A * B * C * D
+        = A * ((4 * B * C) * D) := by ring
+      _ = A * (p + F) := by rw [hD_z]
+      _ = p * A + F * A := by ring
+      _ = p * A + (p * B + C) := by rw [hA_z]
+      _ = p * (A + B) + C := by ring
+  have hros : 4 * A * B * C * D = p * (A + B) + C := by exact_mod_cast hros_z
+  refine ⟨B * C * D, A * C * D, p * A * B * D, by positivity, by positivity, by positivity, ?_⟩
+  exact rosati_typeI_valid_nat p A B C D hros
+
+theorem salez_eq2c_sound (p B D F : ℕ)
+    (hp : 0 < p) (hB : 0 < B) (hD : 0 < D) (hF : 0 < F)
+    (h1 : (4 * B * D) ∣ (p + F)) (h2 : F ∣ (4 * B * B * D + 1)) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  set C : ℕ := (p + F) / (4 * B * D)
+  set E : ℕ := (4 * B * B * D + 1) / F
+  have hC_mul : (4 * B * D) * C = p + F := Nat.mul_div_cancel' h1
+  have hE_mul : F * E = 4 * B * B * D + 1 := Nat.mul_div_cancel' h2
+  have hC_pos : 0 < C := Nat.div_pos (Nat.le_of_dvd (by positivity) h1) (by positivity)
+  have hE_pos : 0 < E := Nat.div_pos (Nat.le_of_dvd (by positivity) h2) (by positivity)
+  have hB_lt_CE : B < C * E := by
+    have hmul_lt : (4 * B * D * F) * B < (4 * B * D * F) * (C * E) := by
+      calc (4 * B * D * F) * B
+          = F * (4 * B * B * D) := by ring
+        _ < (p + F) * (4 * B * B * D + 1) := by
+          have : F * (4 * B * B * D) < F * (4 * B * B * D + 1) := Nat.mul_lt_mul_of_pos_left (by omega) hF
+          have : F * (4 * B * B * D + 1) ≤ (p + F) * (4 * B * B * D + 1) := Nat.mul_le_mul_right _ (by omega)
+          omega
+        _ = ((4 * B * D) * C) * (F * E) := by rw [hC_mul, hE_mul]
+        _ = (4 * B * D * F) * (C * E) := by ring
+    exact Nat.lt_of_mul_lt_mul_left hmul_lt
+  set A : ℕ := C * E - B
+  have hA_pos : 0 < A := by omega
+  have hAB : A + B = C * E := by omega
+  have hros_z : (4 * A * B * C * D : ℤ) = p * (A + B) + C := by
+    have hC_z : (4 * B * D : ℤ) * C = p + F := by exact_mod_cast hC_mul
+    have hE_z : (F : ℤ) * E = 4 * B * B * D + 1 := by exact_mod_cast hE_mul
+    have hA_z : (A : ℤ) = C * E - B := by
+      have : (A : ℤ) + B = C * E := by exact_mod_cast hAB
+      linarith
+    calc (4 : ℤ) * A * B * C * D
+        = A * ((4 * B * D) * C) := by ring
+      _ = A * (p + F) := by rw [hC_z]
+      _ = p * A + F * A := by ring
+      _ = p * A + F * (C * E - B) := by rw [hA_z]
+      _ = p * A + C * (F * E) - B * F := by ring
+      _ = p * A + C * (4 * B * B * D + 1) - B * F := by rw [hE_z]
+      _ = p * A + C + B * ((4 * B * D) * C - F) := by ring
+      _ = p * A + C + B * p := by rw [hC_z]; ring
+      _ = p * (A + B) + C := by ring
+  have hros : 4 * A * B * C * D = p * (A + B) + C := by exact_mod_cast hros_z
+  refine ⟨B * C * D, A * C * D, p * A * B * D, by positivity, by positivity, by positivity, ?_⟩
+  exact rosati_typeI_valid_nat p A B C D hros
+
+theorem salez_eq2d_sound (p C D F : ℕ)
+    (hp : 0 < p) (hC : 0 < C) (hD : 0 < D) (hF : 0 < F)
+    (h1 : (4 * C * D) ∣ (p + F)) (h2 : F ∣ (p * p + 4 * C * C * D))
+    (hcop : Nat.Coprime (4 * C * D) F) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  set B : ℕ := (p + F) / (4 * C * D)
+  have hB_mul : (4 * C * D) * B = p + F := Nat.mul_div_cancel' h1
+  have hB_pos : 0 < B := Nat.div_pos (Nat.le_of_dvd (by positivity) h1) (by positivity)
+  have h4cd_eq : (4 * C * D) * (p * B + C) = (p * p + 4 * C * C * D) + p * F := by
+    calc (4 * C * D) * (p * B + C)
+        = p * ((4 * C * D) * B) + 4 * C * C * D := by ring
+      _ = p * (p + F) + 4 * C * C * D := by rw [hB_mul]
+      _ = (p * p + 4 * C * C * D) + p * F := by ring
+  have hF_dvd_mul : F ∣ (4 * C * D) * (p * B + C) := by
+    rw [h4cd_eq]
+    exact dvd_add h2 ⟨p, by ring⟩
+  have hF_dvd : F ∣ (p * B + C) := hcop.symm.dvd_of_dvd_mul_left hF_dvd_mul
+  set A : ℕ := (p * B + C) / F
+  have hA_mul : F * A = p * B + C := Nat.mul_div_cancel' hF_dvd
+  have hA_pos : 0 < A := Nat.div_pos (Nat.le_of_dvd (by positivity) hF_dvd) (by positivity)
+  have hros_z : (4 * A * B * C * D : ℤ) = p * (A + B) + C := by
+    have hB_z : (4 * C * D : ℤ) * B = p + F := by exact_mod_cast hB_mul
+    have hA_z : (F : ℤ) * A = p * B + C := by exact_mod_cast hA_mul
+    calc (4 : ℤ) * A * B * C * D
+        = A * ((4 * C * D) * B) := by ring
+      _ = A * (p + F) := by rw [hB_z]
+      _ = p * A + F * A := by ring
+      _ = p * A + (p * B + C) := by rw [hA_z]
+      _ = p * (A + B) + C := by ring
+  have hros : 4 * A * B * C * D = p * (A + B) + C := by exact_mod_cast hros_z
+  refine ⟨B * C * D, A * C * D, p * A * B * D, by positivity, by positivity, by positivity, ?_⟩
+  exact rosati_typeI_valid_nat p A B C D hros
+
+theorem bradford_typeI_sound (p x d : ℕ)
+    (hp : 0 < p) (hx : 0 < x) (hd : 0 < d) (h4x : p < 4 * x)
+    (hd_x2 : d ∣ x * x) (hcop : Nat.Coprime (4 * x - p) d)
+    (hdiv : (4 * x - p) ∣ (p * x + d)) :
+    ∃ y z : ℕ, 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  set k : ℕ := 4 * x - p
+  have hk_pos : 0 < k := by omega
+  have hkp : k + p = 4 * x := by omega
+  set d' : ℕ := (x * x) / d
+  have hdd' : d * d' = x * x := Nat.mul_div_cancel' hd_x2
+  have hd'_pos : 0 < d' := Nat.div_pos (Nat.le_of_dvd (by positivity) hd_x2) hd
+  set y : ℕ := (p * x + d) / k
+  have hy_mul : k * y = p * x + d := Nat.mul_div_cancel' hdiv
+  have hy_pos : 0 < y := Nat.div_pos (Nat.le_of_dvd (by positivity) hdiv) hk_pos
+  have h_cross : d * (x + p * d') = x * (p * x + d) := by
+    calc d * (x + p * d') = d * x + p * (d * d') := by ring
+      _ = d * x + p * (x * x) := by rw [hdd']
+      _ = x * (p * x + d) := by ring
+  have hk_dvd_mul : k ∣ d * (x + p * d') := by
+    rw [h_cross, ← hy_mul]
+    exact ⟨x * y, by ring⟩
+  have hk_dvd_q : k ∣ (x + p * d') := hcop.dvd_of_dvd_mul_left hk_dvd_mul
+  set q : ℕ := (x + p * d') / k
+  have hq_mul : k * q = x + p * d' := Nat.mul_div_cancel' hk_dvd_q
+  have hq_pos : 0 < q := Nat.div_pos (Nat.le_of_dvd (by positivity) hk_dvd_q) hk_pos
+  set z : ℕ := p * q
+  have hz_pos : 0 < z := Nat.mul_pos hp hq_pos
+  refine ⟨y, z, hy_pos, hz_pos, ?_⟩
+  have hky_z : (k : ℤ) * y = p * x + d := by exact_mod_cast hy_mul
+  have hkq_z : (k : ℤ) * q = x + p * d' := by exact_mod_cast hq_mul
+  have hdd'_z : (d : ℤ) * d' = x * x := by exact_mod_cast hdd'
+  have hkp_z : (k : ℤ) + p = 4 * x := by exact_mod_cast hkp
+  have hk_ne : (k : ℤ) ≠ 0 := by positivity
+  have hrel_z : (k : ℤ) * (x * y + x * (p * q)) = (k : ℤ) * y * (k * q) := by
+    calc (k : ℤ) * (x * y + x * (p * q))
+        = x * ((k : ℤ) * y) + p * x * ((k : ℤ) * q) := by ring
+      _ = x * (p * x + d) + p * x * (x + p * d') := by rw [hky_z, hkq_z]
+      _ = 2 * p * (x * x) + x * d + p ^ 2 * x * d' := by ring
+      _ = p * (x * x) + x * d + p ^ 2 * x * d' + p * (d * d') := by rw [hdd'_z]; ring
+      _ = (p * x + d) * (x + p * d') := by ring
+      _ = ((k : ℤ) * y) * ((k : ℤ) * q) := by rw [hky_z, hkq_z]
+      _ = (k : ℤ) * y * (k * q) := by ring
+  have hsum_z : (x : ℤ) * y + x * z = y * (k * q) := by
+    have hdiff : (k : ℤ) * ((x : ℤ) * y + x * z - y * (k * q)) = 0 := by
+      change (k : ℤ) * ((x : ℤ) * y + x * (p * q) - y * (k * q)) = 0
+      linear_combination hrel_z
+    rcases mul_eq_zero.mp hdiff with h0 | h0
+    · exact absurd h0 hk_ne
+    · linarith
+  have hz_z : (z : ℤ) = p * q := by exact_mod_cast (rfl : z = p * q)
+  have hmain_z : (4 : ℤ) * x * y * z = p * (x * y + x * z + y * z) := by
+    calc (4 : ℤ) * x * y * z
+        = ((k : ℤ) + p) * y * z := by rw [hkp_z]
+      _ = p * (y * (k * q) + y * z) := by rw [hz_z]; ring
+      _ = p * (x * y + x * z + y * z) := by rw [← hsum_z]
+  exact_mod_cast hmain_z
+
+theorem bradford_typeII_sound (p x d : ℕ)
+    (hp : 0 < p) (hx : 0 < x) (hd : 0 < d) (h4x : p < 4 * x)
+    (hd_x2 : d ∣ x * x) (hcop : Nat.Coprime (4 * x - p) d)
+    (hdiv : (4 * x - p) ∣ (x + d)) :
+    ∃ y z : ℕ, 0 < y ∧ 0 < z ∧
+      4 * x * y * z = p * (x * y + x * z + y * z) := by
+  set k : ℕ := 4 * x - p
+  have hk_pos : 0 < k := by omega
+  have hkp : k + p = 4 * x := by omega
+  set d' : ℕ := (x * x) / d
+  have hdd' : d * d' = x * x := Nat.mul_div_cancel' hd_x2
+  have hd'_pos : 0 < d' := Nat.div_pos (Nat.le_of_dvd (by positivity) hd_x2) hd
+  set y1 : ℕ := (x + d) / k
+  have hy1_mul : k * y1 = x + d := Nat.mul_div_cancel' hdiv
+  have hy1_pos : 0 < y1 := Nat.div_pos (Nat.le_of_dvd (by positivity) hdiv) hk_pos
+  have h_cross : d * (x + d') = x * (x + d) := by
+    calc d * (x + d') = d * x + d * d' := by ring
+      _ = d * x + x * x := by rw [hdd']
+      _ = x * (x + d) := by ring
+  have hk_dvd_mul : k ∣ d * (x + d') := by
+    rw [h_cross, ← hy1_mul]
+    exact ⟨x * y1, by ring⟩
+  have hk_dvd_z1 : k ∣ (x + d') := hcop.dvd_of_dvd_mul_left hk_dvd_mul
+  set z1 : ℕ := (x + d') / k
+  have hz1_mul : k * z1 = x + d' := Nat.mul_div_cancel' hk_dvd_z1
+  have hz1_pos : 0 < z1 := Nat.div_pos (Nat.le_of_dvd (by positivity) hk_dvd_z1) hk_pos
+  set y : ℕ := p * y1
+  set z : ℕ := p * z1
+  refine ⟨y, z, Nat.mul_pos hp hy1_pos, Nat.mul_pos hp hz1_pos, ?_⟩
+  have hky1_z : (k : ℤ) * y1 = x + d := by exact_mod_cast hy1_mul
+  have hkz1_z : (k : ℤ) * z1 = x + d' := by exact_mod_cast hz1_mul
+  have hdd'_z : (d : ℤ) * d' = x * x := by exact_mod_cast hdd'
+  have hkp_z : (k : ℤ) + p = 4 * x := by exact_mod_cast hkp
+  have hk_ne : (k : ℤ) ≠ 0 := by positivity
+  have hrel_z : (k : ℤ) * ((k : ℤ) * y1 * z1) = (k : ℤ) * (x * (y1 + z1)) := by
+    calc (k : ℤ) * ((k : ℤ) * y1 * z1)
+        = ((k : ℤ) * y1) * ((k : ℤ) * z1) := by ring
+      _ = (x + d) * (x + d') := by rw [hky1_z, hkz1_z]
+      _ = x * x + x * (d + d') + d * d' := by ring
+      _ = x * x + x * (d + d') + x * x := by rw [hdd'_z]
+      _ = x * ((x + d) + (x + d')) := by ring
+      _ = x * ((k : ℤ) * y1 + (k : ℤ) * z1) := by rw [← hky1_z, ← hkz1_z]
+      _ = (k : ℤ) * (x * (y1 + z1)) := by ring
+  have hsum_z : (k : ℤ) * y1 * z1 = x * (y1 + z1) := by
+    have hdiff : (k : ℤ) * ((k : ℤ) * y1 * z1 - x * (y1 + z1)) = 0 := by
+      linear_combination hrel_z
+    rcases mul_eq_zero.mp hdiff with h0 | h0
+    · exact absurd h0 hk_ne
+    · linarith
+  have hy_z : (y : ℤ) = p * y1 := by exact_mod_cast (rfl : y = p * y1)
+  have hz_z : (z : ℤ) = p * z1 := by exact_mod_cast (rfl : z = p * z1)
+  have hmain_z : (4 : ℤ) * x * y * z = p * (x * y + x * z + y * z) := by
+    calc (4 : ℤ) * x * y * z
+        = ((k : ℤ) + p) * (p * y1) * (p * z1) := by rw [hkp_z, hy_z, hz_z]
+      _ = p ^ 2 * ((k : ℤ) * y1 * z1) + p * ((p * y1) * (p * z1)) := by ring
+      _ = p ^ 2 * (x * (y1 + z1)) + p * ((p * y1) * (p * z1)) := by rw [hsum_z]
+      _ = p * (x * y + x * z + y * z) := by rw [hy_z, hz_z]; ring
+  exact_mod_cast hmain_z
+
+/-! ## Family 8: Stage 14/15 Engine & Sieve Soundness Invariants -/
+
+/-- Definition of positive-integer Erdős–Straus solvability in cleared-denominator form. -/
+def ES (n : ℕ) : Prop :=
+  ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+    4 * x * y * z = n * (x * y + x * z + y * z)
+
+theorem es_mul_reduction_nat (a b : ℕ) (_ha : 0 < a) (hb : 0 < b) (h : ES a) :
+    ES (a * b) := by
+  rcases h with ⟨x, y, z, hx, hy, hz, heq⟩
+  refine ⟨b * x, b * y, b * z, Nat.mul_pos hb hx, Nat.mul_pos hb hy, Nat.mul_pos hb hz, ?_⟩
+  have h1 : 4 * (b * x) * (b * y) * (b * z) = b ^ 3 * (4 * x * y * z) := by ring
+  have h2 : a * b * ((b * x) * (b * y) + (b * x) * (b * z) + (b * y) * (b * z)) =
+      b ^ 3 * (a * (x * y + x * z + y * z)) := by ring
+  rw [h1, h2, heq]
+
+theorem es_square_reduction_nat (k : ℕ) (hk : 0 < k) (h : ES k) :
+    ES (k * k) :=
+  es_mul_reduction_nat k k hk hk h
+
+theorem word_or_shift_identity (q G invG r0 k m : ℕ)
+    (hq : 0 < q) (hinv : (G * invG) % q = 1 % q) :
+    (r0 + (k + m * q) * G) % q = (((((r0 % q) * invG) % q) + k) * G) % q := by
+  have hshift : (((r0 % q) * invG) % q) * G % q = r0 % q := by
+    calc ((((r0 % q) * invG) % q) * G) % q
+        = (((r0 % q) * invG) * G) % q := by rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod]
+      _ = ((r0 % q) * (G * invG)) % q := by ring_nf
+      _ = ((r0 % q) * ((G * invG) % q)) % q := by rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod]
+      _ = ((r0 % q) * (1 % q)) % q := by rw [hinv]
+      _ = r0 % q := by rw [← Nat.mul_mod, mul_one]
+  calc (r0 + (k + m * q) * G) % q
+      = (r0 % q + ((k + m * q) * G) % q) % q := by rw [Nat.add_mod]
+    _ = (r0 % q + (k * G + m * G * q) % q) % q := by ring_nf
+    _ = (r0 % q + (k * G) % q) % q := by rw [Nat.add_mul_mod_self_right]
+    _ = (((((r0 % q) * invG) % q) * G) % q + (k * G) % q) % q := by rw [hshift]
+    _ = (((((r0 % q) * invG) % q) * G) + k * G) % q := by rw [← Nat.add_mod]
+    _ = (((((r0 % q) * invG) % q) + k) * G) % q := by ring_nf
+
+theorem sieve_partition_soundness {α : Type*} (A B : Set α) (kill : α → ℕ → Prop)
+    (hsound : ∀ f n, (f ∈ A ∨ f ∈ B) → kill f n → ES n) :
+    (∀ n, ((¬∃ f ∈ A, kill f n) ∧ (¬∃ f ∈ B, kill f n)) ↔ ¬∃ f ∈ A ∪ B, kill f n) ∧
+    (∀ n, ¬ES n → (¬∃ f ∈ A, kill f n) ∧ (¬∃ f ∈ B, kill f n)) := by
+  constructor
+  · intro n
+    constructor
+    · rintro ⟨hA, hB⟩ ⟨f, hf, hkf⟩
+      rcases hf with hfA | hfB
+      · exact hA ⟨f, hfA, hkf⟩
+      · exact hB ⟨f, hfB, hkf⟩
+    · intro hU
+      constructor
+      · rintro ⟨f, hfA, hkf⟩
+        exact hU ⟨f, Or.inl hfA, hkf⟩
+      · rintro ⟨f, hfB, hkf⟩
+        exact hU ⟨f, Or.inr hfB, hkf⟩
+  · intro n hnes
+    constructor
+    · rintro ⟨f, hfA, hkf⟩
+      exact hnes (hsound f n (Or.inl hfA) hkf)
+    · rintro ⟨f, hfB, hkf⟩
+      exact hnes (hsound f n (Or.inr hfB) hkf)
+
+theorem barrett_mod_exact (B d x : ℕ) (hB : 0 < B) (hd : 0 < d) (hx : x < B) :
+    let mu := B / d
+    let q := (x * mu) / B
+    q * d ≤ x ∧ x < (q + 2) * d ∧
+      (if x - q * d < d then x - q * d else x - q * d - d) = x % d := by
+  dsimp only
+  set mu := B / d
+  set q := (x * mu) / B
+  have hmu_le : mu * d ≤ B := Nat.div_mul_le_self B d
+  have hmu_gt : B < (mu + 1) * d := by
+    have hd_eq : d * mu + B % d = B := Nat.div_add_mod B d
+    have hmod : B % d < d := Nat.mod_lt B hd
+    have hring : (mu + 1) * d = d * mu + d := by ring
+    omega
+  have hq_le : q * B ≤ x * mu := Nat.div_mul_le_self (x * mu) B
+  have hq_gt : x * mu < (q + 1) * B := by
+    have hq_eq : B * q + (x * mu) % B = x * mu := Nat.div_add_mod (x * mu) B
+    have hmod : (x * mu) % B < B := Nat.mod_lt (x * mu) hB
+    have hring : (q + 1) * B = B * q + B := by ring
+    omega
+  have h1 : q * d ≤ x := by
+    have hmul : q * d * B ≤ x * B := by
+      calc q * d * B = (q * B) * d := by ring
+        _ ≤ (x * mu) * d := Nat.mul_le_mul_right d hq_le
+        _ = x * (mu * d) := by ring
+        _ ≤ x * B := Nat.mul_le_mul_left x hmu_le
+    exact Nat.le_of_mul_le_mul_right hmul hB
+  have h2 : x < (q + 2) * d := by
+    by_cases hx0 : x = 0
+    · subst hx0; positivity
+    have hx_pos : 0 < x := Nat.pos_of_ne_zero hx0
+    have hmul : x * B < (q + 2) * d * B := by
+      calc x * B < x * ((mu + 1) * d) := Nat.mul_lt_mul_of_pos_left hmu_gt hx_pos
+        _ = (x * mu) * d + x * d := by ring
+        _ < ((q + 1) * B) * d + B * d := by
+              have ha : (x * mu) * d < ((q + 1) * B) * d := Nat.mul_lt_mul_of_pos_right hq_gt hd
+              have hb : x * d < B * d := Nat.mul_lt_mul_of_pos_right hx hd
+              omega
+        _ = (q + 2) * d * B := by ring
+    exact Nat.lt_of_mul_lt_mul_right hmul
+  refine ⟨h1, h2, ?_⟩
+  by_cases hlt : x - q * d < d
+  · simp only [hlt, ite_true]
+    have hcomm : d * q = q * d := Nat.mul_comm d q
+    have hdiv : x = d * q + (x - q * d) := by omega
+    have hmod_eq : x % d = x - q * d := by
+      calc x % d = (d * q + (x - q * d)) % d := by rw [← hdiv]
+        _ = (x - q * d) % d := Nat.mul_add_mod d q (x - q * d)
+        _ = x - q * d := Nat.mod_eq_of_lt hlt
+    exact hmod_eq.symm
+  · simp only [hlt, ite_false]
+    have h2' : (q + 2) * d = q * d + d + d := by ring
+    have hlt2 : x - q * d - d < d := by omega
+    have h1' : d * (q + 1) = q * d + d := by ring
+    have hdiv : x = d * (q + 1) + (x - q * d - d) := by omega
+    have hmod_eq : x % d = x - q * d - d := by
+      calc x % d = (d * (q + 1) + (x - q * d - d)) % d := by rw [← hdiv]
+        _ = (x - q * d - d) % d := Nat.mul_add_mod d (q + 1) (x - q * d - d)
+        _ = x - q * d - d := Nat.mod_eq_of_lt hlt2
+    exact hmod_eq.symm
+
+/-! ## Family 9: The 2–3 QR Conspiracy & Pure-QR Semigroup Obstruction -/
+
+theorem two_qr_conspiracy {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3)
+    (p : ℕ) (hp8 : p % 8 = 1) :
+    (2 ∣ (p * q + 1) / 4 ↔ q % 8 = 7) ∧
+    (2 ∣ (p + q) / 4 ↔ q % 8 = 7) ∧
+    (q % 8 = 7 → legendreSym q 2 = 1) := by
+  have hp_eq : p = 8 * (p / 8) + 1 := by omega
+  have hq_eq : q = 8 * (q / 8) + q % 8 := (Nat.div_add_mod q 8).symm
+  have hI : 2 ∣ (p * q + 1) / 4 ↔ q % 8 = 7 := by
+    have hmul : p * q + 1 = 8 * ((p / 8) * q) + (q + 1) := by
+      conv_lhs => rw [hp_eq]
+      ring
+    have hdiv : (p * q + 1) / 4 = 2 * ((p / 8) * q) + (q + 1) / 4 := by
+      rw [hmul]; omega
+    rw [hdiv]; omega
+  have hII : 2 ∣ (p + q) / 4 ↔ q % 8 = 7 := by omega
+  refine ⟨hI, hII, ?_⟩
+  intro hq8
+  have hq2 : q ≠ 2 := by omega
+  rw [legendreSym.at_two hq2, ZMod.χ₈_nat_eq_if_mod_eight]
+  simp [hq8, show q % 2 = 1 by omega]
+
+theorem three_qr_conspiracy {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3) (hq5 : 5 ≤ q)
+    (p : ℕ) (hp24 : p % 24 = 1) :
+    (3 ∣ (p * q + 1) / 4 ↔ q % 3 = 2) ∧
+    (3 ∣ (p + q) / 4 ↔ q % 3 = 2) ∧
+    (q % 3 = 2 → legendreSym q 3 = 1) := by
+  have hp_eq : p = 24 * (p / 24) + 1 := by omega
+  have hI : 3 ∣ (p * q + 1) / 4 ↔ q % 3 = 2 := by
+    have hmul : p * q + 1 = 24 * ((p / 24) * q) + (q + 1) := by
+      conv_lhs => rw [hp_eq]
+      ring
+    have hdiv : (p * q + 1) / 4 = 6 * ((p / 24) * q) + (q + 1) / 4 := by
+      rw [hmul]; omega
+    rw [hdiv]; omega
+  have hII : 3 ∣ (p + q) / 4 ↔ q % 3 = 2 := by omega
+  refine ⟨hI, hII, ?_⟩
+  intro hqmod
+  have : Fact (Nat.Prime 3) := ⟨by decide⟩
+  have hrec : legendreSym q 3 = -legendreSym 3 q :=
+    legendreSym.quadratic_reciprocity_three_mod_four (by norm_num) hq3
+  have hq_cast : ((q : ℤ) : ZMod 3) = ((-1 : ℤ) : ZMod 3) := by
+    have hq_div : q = 3 * (q / 3) + 2 := by omega
+    have hz : (q : ℤ) = 3 * (q / 3 : ℕ) + 2 := by exact_mod_cast hq_div
+    rw [hz]; push_cast
+    rw [show (3 : ZMod 3) = 0 from rfl, zero_mul, zero_add]
+    rfl
+  have hleg3 : legendreSym 3 q = -1 := by
+    have h1 : legendreSym 3 q = legendreSym 3 (-1) := by
+      simpa [legendreSym] using congrArg (quadraticChar (ZMod 3)) hq_cast
+    rw [h1, legendreSym.at_neg_one (by norm_num), ZMod.χ₄_nat_three_mod_four (by norm_num)]
+  omega
+
+private theorem qr_and_ne_zero_of_prime_factors {q : ℕ} [Fact q.Prime]
+    (n : ℕ) (hn : 0 < n)
+    (hfac : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ n → ℓ ≠ q ∧ IsSquare (ℓ : ZMod q)) :
+    (n : ZMod q) ≠ 0 ∧ IsSquare (n : ZMod q) := by
+  induction n using Nat.strongRecOn with
+  | ind m ih =>
+    by_cases hm1 : m = 1
+    · subst hm1
+      exact ⟨by simp, ⟨1, by simp⟩⟩
+    · have hp_m : (Nat.minFac m).Prime := Nat.minFac_prime hm1
+      have hdvd_m : Nat.minFac m ∣ m := Nat.minFac_dvd m
+      have hpos_p : 0 < Nat.minFac m := hp_m.pos
+      have hlt : m / Nat.minFac m < m := Nat.div_lt_self hn hp_m.one_lt
+      have hpos_rest : 0 < m / Nat.minFac m :=
+        Nat.div_pos (Nat.le_of_dvd hn hdvd_m) hpos_p
+      have hmul : Nat.minFac m * (m / Nat.minFac m) = m := Nat.mul_div_cancel' hdvd_m
+      have hp_info := hfac (Nat.minFac m) hp_m hdvd_m
+      have hp_ne0 : ((Nat.minFac m : ℕ) : ZMod q) ≠ 0 := by
+        intro hz
+        have hqd : q ∣ Nat.minFac m := (ZMod.natCast_eq_zero_iff (Nat.minFac m) q).mp hz
+        rcases (hp_m.eq_one_or_self_of_dvd q hqd) with hq1 | hqe
+        · exact (Fact.out : q.Prime).ne_one hq1
+        · exact hp_info.1 hqe.symm
+      have hrest := ih (m / Nat.minFac m) hlt hpos_rest (fun ℓ hℓ hd =>
+        hfac ℓ hℓ (dvd_trans hd ⟨Nat.minFac m, by rw [Nat.mul_comm, hmul]⟩))
+      rw [← hmul, Nat.cast_mul]
+      exact ⟨mul_ne_zero hp_ne0 hrest.1, hp_info.2.mul hrest.2⟩
+
+theorem pure_qr_complete_obstruction {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3)
+    (M : ℕ) (_hM : 0 < M)
+    (hpure : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ M → ℓ ≠ q ∧ IsSquare (ℓ : ZMod q)) :
+    ¬ ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a * b ∣ M ∧ q ∣ (a + b) := by
+  rintro ⟨a, b, ha, hb, habM, hqab⟩
+  have haM : a ∣ M := dvd_trans ⟨b, rfl⟩ habM
+  have hbM : b ∣ M := dvd_trans ⟨a, Nat.mul_comm a b⟩ habM
+  have hA := qr_and_ne_zero_of_prime_factors (q := q) a ha (fun ℓ hℓ hd => hpure ℓ hℓ (dvd_trans hd haM))
+  have hB := qr_and_ne_zero_of_prime_factors (q := q) b hb (fun ℓ hℓ hd => hpure ℓ hℓ (dvd_trans hd hbM))
+  have hqab_z : (q : ℤ) ∣ ((a : ℤ) + (b : ℤ)) := by exact_mod_cast hqab
+  have ha0_z : ((a : ℤ) : ZMod q) ≠ 0 := by simpa using hA.1
+  have hsq_a_z : IsSquare ((a : ℤ) : ZMod q) := by simpa using hA.2
+  have hsq_b_z : IsSquare ((b : ℤ) : ZMod q) := by simpa using hB.2
+  exact qr_subgroup_sum_obstruction hq3 (a : ℤ) (b : ℤ) ha0_z hsq_a_z hsq_b_z hqab_z
+
+/-! ## Family 10: Complete Mordell-24 Prime Reduction & Remaining Salez (2014) Equations -/
+
+theorem es_reduces_to_primes (N : ℕ)
+    (hprimes : ∀ p : ℕ, p.Prime → p ≤ N → ES p) :
+    ∀ n : ℕ, 2 ≤ n → n ≤ N → ES n := by
+  intro n hn2 hnN
+  have hne1 : n ≠ 1 := by omega
+  have hp : (Nat.minFac n).Prime := Nat.minFac_prime hne1
+  have hdvd : Nat.minFac n ∣ n := Nat.minFac_dvd n
+  have hpos_n : 0 < n := by omega
+  have hp_le : Nat.minFac n ≤ N := le_trans (Nat.le_of_dvd hpos_n hdvd) hnN
+  have hq_pos : 0 < n / Nat.minFac n :=
+    Nat.div_pos (Nat.le_of_dvd hpos_n hdvd) hp.pos
+  have hmul : Nat.minFac n * (n / Nat.minFac n) = n := Nat.mul_div_cancel' hdvd
+  rw [← hmul]
+  exact es_mul_reduction_nat (Nat.minFac n) (n / Nat.minFac n) hp.pos hq_pos
+    (hprimes (Nat.minFac n) hp hp_le)
+
+theorem es_not_1mod24 (n : ℕ) (hn : 2 ≤ n) (hmod : n % 24 ≠ 1) : ES n := by
+  by_cases h2 : n % 2 = 0
+  · set k := n / 2
+    have hk : 0 < k := by omega
+    have hn_eq : n = 2 * k := by omega
+    refine ⟨k, 2 * k, 2 * k, by positivity, by positivity, by positivity, ?_⟩
+    rw [hn_eq]; ring
+  · by_cases h4 : n % 4 = 3
+    · set m := n / 4
+      have hn_eq : n = 4 * m + 3 := by omega
+      refine ⟨m + 1, 2 * (m + 1) * n, 2 * (m + 1) * n, by positivity, by positivity, by positivity, ?_⟩
+      rw [hn_eq]; ring
+    · by_cases h3 : n % 3 = 0
+      · set k := n / 3
+        have hk : 0 < k := by omega
+        have hn_eq : n = 3 * k := by omega
+        refine ⟨k, 6 * k, 6 * k, by positivity, by positivity, by positivity, ?_⟩
+        rw [hn_eq]; ring
+      · by_cases h32 : n % 3 = 2
+        · set m := n / 3
+          have hn_eq : n = 3 * m + 2 := by omega
+          refine ⟨m + 1, n, (m + 1) * n, by positivity, by positivity, by positivity, ?_⟩
+          rw [hn_eq]; ring
+        · by_cases h8 : n % 8 = 5
+          · set m := n / 8
+            have hn_eq : n = 8 * m + 5 := by omega
+            refine ⟨2 * (m + 1), (m + 1) * n, 2 * (m + 1) * n, by positivity, by positivity, by positivity, ?_⟩
+            rw [hn_eq]; ring
+          · omega
+
+theorem erdos_straus_reduces_to_primes_1mod24 (N : ℕ)
+    (hprimes : ∀ p : ℕ, p.Prime → p ≤ N → p % 24 = 1 → ES p) :
+    ∀ n : ℕ, 2 ≤ n → n ≤ N → ES n := by
+  refine es_reduces_to_primes N (fun p hp hpN => ?_)
+  by_cases hmod : p % 24 = 1
+  · exact hprimes p hp hpN hmod
+  · exact es_not_1mod24 p hp.two_le hmod
+
+theorem salez_eq1a_sound (p B C D : ℕ)
+    (hp : 0 < p) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D)
+    (hdvd : (4 * B * C * D - 1) ∣ (p + 4 * B * B * D)) : ES p := by
+  have hBCD : 1 ≤ B * C * D := Nat.mul_pos (Nat.mul_pos hB hC) hD
+  have h4BCD : 4 ≤ 4 * B * C * D := by linarith
+  set m : ℕ := 4 * B * C * D - 1
+  have hm_pos : 0 < m := by omega
+  have hm_add : m + 1 = 4 * B * C * D := by omega
+  set E : ℕ := (p + 4 * B * B * D) / m
+  have hE_mul : m * E = p + 4 * B * B * D := Nat.mul_div_cancel' hdvd
+  have hE_pos : 0 < E := Nat.div_pos (Nat.le_of_dvd (by positivity) hdvd) hm_pos
+  have hm_z : (m : ℤ) = 4 * B * C * D - 1 := by
+    have : (m : ℤ) + 1 = 4 * B * C * D := by exact_mod_cast hm_add
+    linarith
+  have hE_z : (m : ℤ) * E = p + 4 * B * B * D := by exact_mod_cast hE_mul
+  have hB_lt_CE : B < C * E := by
+    have hdiff_z : (m : ℤ) * ((C : ℤ) * E - B) = C * p + B := by
+      calc (m : ℤ) * ((C : ℤ) * E - B)
+          = C * ((m : ℤ) * E) - (m : ℤ) * B := by ring
+        _ = C * (p + 4 * B * B * D) - (4 * B * C * D - 1) * B := by rw [hE_z, hm_z]
+        _ = C * p + B := by ring
+    have hpos_rhs : (0 : ℤ) < C * p + B := by positivity
+    have hpos_m : (0 : ℤ) < m := by positivity
+    have hpos_sub : (0 : ℤ) < (C : ℤ) * E - B :=
+      pos_of_mul_pos_right (by linarith : (0 : ℤ) < (m : ℤ) * ((C : ℤ) * E - B)) hpos_m.le
+    have hlt_z : (B : ℤ) < (C : ℤ) * E := by linarith
+    exact_mod_cast hlt_z
+  set A : ℕ := C * E - B
+  have hA_pos : 0 < A := by omega
+  have hAB : A + B = C * E := by omega
+  have hrel_z : (4 : ℤ) * A * B * C * D = A + B + p * C := by
+    have hA_z : (A : ℤ) = C * E - B := by
+      have : (A : ℤ) + B = C * E := by exact_mod_cast hAB
+      linarith
+    calc (4 : ℤ) * A * B * C * D
+        = ((m : ℤ) + 1) * A := by rw [hm_z]; ring
+      _ = (m : ℤ) * (C * E - B) + A := by rw [hA_z]; ring
+      _ = C * ((m : ℤ) * E) - (m : ℤ) * B + A := by ring
+      _ = C * (p + 4 * B * B * D) - (4 * B * C * D - 1) * B + A := by rw [hE_z, hm_z]
+      _ = A + B + p * C := by ring
+  refine ⟨p * B * C * D, p * A * C * D, A * B * D, by positivity, by positivity, by positivity, ?_⟩
+  zify
+  calc (4 : ℤ) * (p * B * C * D) * (p * A * C * D) * (A * B * D)
+      = (p ^ 2 * A * B * C * D ^ 2) * (4 * A * B * C * D) := by ring
+    _ = (p ^ 2 * A * B * C * D ^ 2) * (A + B + p * C) := by rw [hrel_z]
+    _ = p * ((p * B * C * D) * (p * A * C * D) +
+             (p * B * C * D) * (A * B * D) +
+             (p * A * C * D) * (A * B * D)) := by ring
+
+theorem salez_eq1b_sound (p A B E : ℕ)
+    (hp : 0 < p) (hA : 0 < A) (hB : 0 < B) (hE : 0 < E)
+    (h1 : (4 * A * B) ∣ (p + E)) (h2 : E ∣ (A + B)) : ES p := by
+  set D : ℕ := (p + E) / (4 * A * B)
+  set C : ℕ := (A + B) / E
+  have hD_mul : (4 * A * B) * D = p + E := Nat.mul_div_cancel' h1
+  have hC_mul : E * C = A + B := Nat.mul_div_cancel' h2
+  have hD_pos : 0 < D := Nat.div_pos (Nat.le_of_dvd (by positivity) h1) (by positivity)
+  have hC_pos : 0 < C := Nat.div_pos (Nat.le_of_dvd (by positivity) h2) hE
+  have h1' : 4 * A * B * D = p + E := by linarith
+  have h2' : A + B = C * E := by linarith
+  refine ⟨D * A * B, p * D * C * A, p * D * C * B, by positivity, by positivity, by positivity, ?_⟩
+  exact typeII_valid_nat p A B C D E h1' h2'
+
+theorem salez_eq2a_sound (p A B E : ℕ)
+    (hp : 0 < p) (hA : 0 < A) (hB : 0 < B) (hE : 0 < E)
+    (h1 : (4 * A * B) ∣ (p * E + 1)) (h2 : E ∣ (A + B)) : ES p := by
+  set D : ℕ := (p * E + 1) / (4 * A * B)
+  set C : ℕ := (A + B) / E
+  have hD_mul : (4 * A * B) * D = p * E + 1 := Nat.mul_div_cancel' h1
+  have hC_mul : E * C = A + B := Nat.mul_div_cancel' h2
+  have hD_pos : 0 < D := Nat.div_pos (Nat.le_of_dvd (by positivity) h1) (by positivity)
+  have hC_pos : 0 < C := Nat.div_pos (Nat.le_of_dvd (by positivity) h2) hE
+  have h1' : 4 * A * B * D = p * E + 1 := by linarith
+  have h2' : A + B = C * E := by linarith
+  refine ⟨D * C * A, D * C * B, p * A * B * D, by positivity, by positivity, by positivity, ?_⟩
+  exact typeI_valid_nat p A B C D E h1' h2'
+
+theorem q7_zero_additive_avoidance (p : ℕ) (_hp : 0 < p) (hp8 : p % 8 = 1)
+    (ℓ : ℕ) (hℓp : ℓ.Prime) (hℓdvd : ℓ ∣ (p * 7 + 1) / 4)
+    (hqnr : ¬ IsSquare (ℓ : ZMod 7)) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a * b ∣ (p * 7 + 1) / 4 ∧ 7 ∣ (a + b) := by
+  have hp_eq : p = 8 * (p / 8) + 1 := by omega
+  have hM7_eq : (p * 7 + 1) / 4 = 2 * (7 * (p / 8) + 1) := by
+    have hmul : p * 7 + 1 = 4 * (2 * (7 * (p / 8) + 1)) := by
+      conv_lhs => rw [hp_eq]
+      ring
+    rw [hmul]
+    exact Nat.mul_div_right _ (by decide)
+  have h2dvd : 2 ∣ (p * 7 + 1) / 4 := ⟨7 * (p / 8) + 1, hM7_eq⟩
+  have h7ndvd : ¬ (7 ∣ (p * 7 + 1) / 4) := by
+    rintro ⟨k, hk⟩
+    omega
+  have hℓ2 : ℓ ≠ 2 := by
+    intro h
+    subst h
+    exact hqnr ⟨3, by decide⟩
+  have hcop : Nat.Coprime 2 ℓ := by
+    refine (Nat.Prime.coprime_iff_not_dvd (by decide)).mpr ?_
+    intro h2ℓd
+    have := hℓp.eq_one_or_self_of_dvd 2 h2ℓd
+    rcases this with h1 | h2
+    · norm_num at h1
+    · exact hℓ2 h2.symm
+  have h2ℓ : 2 * ℓ ∣ (p * 7 + 1) / 4 := hcop.mul_dvd_of_dvd_of_dvd h2dvd hℓdvd
+  have hℓ_pos : 0 < ℓ := hℓp.pos
+  have hcast_mod : ∀ r : ℕ, ℓ % 7 = r → (ℓ : ZMod 7) = (r : ZMod 7) := by
+    intro r hr
+    have hdiv : ℓ = 7 * (ℓ / 7) + r := by omega
+    rw [hdiv]; push_cast
+    rw [show (7 : ZMod 7) = 0 from rfl, zero_mul, zero_add]
+  have hmod_lt : ℓ % 7 < 7 := Nat.mod_lt ℓ (by decide)
+  by_cases h0 : ℓ % 7 = 0
+  · exfalso
+    exact h7ndvd (dvd_trans (Nat.dvd_of_mod_eq_zero h0) hℓdvd)
+  · by_cases h1 : ℓ % 7 = 1
+    · exfalso; exact hqnr (by rw [hcast_mod 1 h1]; exact ⟨1, by decide⟩)
+    · by_cases h2 : ℓ % 7 = 2
+      · exfalso; exact hqnr (by rw [hcast_mod 2 h2]; exact ⟨3, by decide⟩)
+      · by_cases h4 : ℓ % 7 = 4
+        · exfalso; exact hqnr (by rw [hcast_mod 4 h4]; exact ⟨2, by decide⟩)
+        · by_cases h6 : ℓ % 7 = 6
+          · exact ⟨1, ℓ, by decide, hℓ_pos, by simpa using hℓdvd, by omega⟩
+          · by_cases h5 : ℓ % 7 = 5
+            · exact ⟨2, ℓ, by decide, hℓ_pos, h2ℓ, by omega⟩
+            · have h3 : ℓ % 7 = 3 := by omega
+              exact ⟨1, 2 * ℓ, by decide, by positivity, by simpa using h2ℓ, by omega⟩
+
+end ErdosStraus

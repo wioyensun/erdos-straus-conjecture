@@ -1,0 +1,1491 @@
+{
+  "part_a_euler_suppression": {
+    "n_primes_analyzed": 3431,
+    "c_alpha_slope": 0.0586,
+    "F_prod_97": 0.7589,
+    "F_prod_97_f1": 0.7646,
+    "F_prod_97_f2": 0.7434,
+    "alpha_table": [
+      {
+        "q": 11,
+        "density": 0.36364,
+        "E_dodge": 0.9478,
+        "E_hit": 1.1372,
+        "alpha_q": 0.94301,
+        "hit_over_dodge": 1.1998,
+        "one_minus_a_over_d": 0.1567,
+        "alpha_f1": 0.94176,
+        "alpha_f2": 0.94487
+      },
+      {
+        "q": 13,
+        "density": 0.38461,
+        "E_dodge": 0.9702,
+        "E_hit": 1.0723,
+        "alpha_q": 0.96531,
+        "hit_over_dodge": 1.1052,
+        "one_minus_a_over_d": 0.0902,
+        "alpha_f1": 0.96076,
+        "alpha_f2": 0.97436
+      },
+      {
+        "q": 17,
+        "density": 0.29412,
+        "E_dodge": 0.9787,
+        "E_hit": 1.0836,
+        "alpha_q": 0.97374,
+        "hit_over_dodge": 1.1072,
+        "one_minus_a_over_d": 0.0893,
+        "alpha_f1": 0.96935,
+        "alpha_f2": 0.98208
+      },
+      {
+        "q": 19,
+        "density": 0.31579,
+        "E_dodge": 0.9788,
+        "E_hit": 1.071,
+        "alpha_q": 0.97378,
+        "hit_over_dodge": 1.0943,
+        "one_minus_a_over_d": 0.083,
+        "alpha_f1": 0.97392,
+        "alpha_f2": 0.97274
+      },
+      {
+        "q": 23,
+        "density": 0.43478,
+        "E_dodge": 0.9758,
+        "E_hit": 1.0452,
+        "alpha_q": 0.97085,
+        "hit_over_dodge": 1.0711,
+        "one_minus_a_over_d": 0.067,
+        "alpha_f1": 0.97731,
+        "alpha_f2": 0.95714
+      },
+      {
+        "q": 29,
+        "density": 0.24138,
+        "E_dodge": 0.9895,
+        "E_hit": 1.0596,
+        "alpha_q": 0.98449,
+        "hit_over_dodge": 1.0708,
+        "one_minus_a_over_d": 0.0642,
+        "alpha_f1": 0.98338,
+        "alpha_f2": 0.98716
+      },
+      {
+        "q": 31,
+        "density": 0.25806,
+        "E_dodge": 0.9927,
+        "E_hit": 1.0456,
+        "alpha_q": 0.98769,
+        "hit_over_dodge": 1.0532,
+        "one_minus_a_over_d": 0.0477,
+        "alpha_f1": 0.99,
+        "alpha_f2": 0.98265
+      },
+      {
+        "q": 37,
+        "density": 0.24324,
+        "E_dodge": 1.0045,
+        "E_hit": 1.0071,
+        "alpha_q": 0.99939,
+        "hit_over_dodge": 1.0026,
+        "one_minus_a_over_d": 0.0025,
+        "alpha_f1": 1.00069,
+        "alpha_f2": 0.99678
+      },
+      {
+        "q": 41,
+        "density": 0.17073,
+        "E_dodge": 0.996,
+        "E_hit": 1.0546,
+        "alpha_q": 0.99096,
+        "hit_over_dodge": 1.0589,
+        "one_minus_a_over_d": 0.053,
+        "alpha_f1": 0.9888,
+        "alpha_f2": 0.99476
+      },
+      {
+        "q": 43,
+        "density": 0.13953,
+        "E_dodge": 0.9986,
+        "E_hit": 1.0524,
+        "alpha_q": 0.99356,
+        "hit_over_dodge": 1.0539,
+        "one_minus_a_over_d": 0.0462,
+        "alpha_f1": 0.99388,
+        "alpha_f2": 0.99268
+      },
+      {
+        "q": 47,
+        "density": 0.34043,
+        "E_dodge": 0.9943,
+        "E_hit": 1.0269,
+        "alpha_q": 0.98929,
+        "hit_over_dodge": 1.0327,
+        "one_minus_a_over_d": 0.0315,
+        "alpha_f1": 0.99356,
+        "alpha_f2": 0.98032
+      },
+      {
+        "q": 53,
+        "density": 0.24528,
+        "E_dodge": 1.0008,
+        "E_hit": 1.0185,
+        "alpha_q": 0.99571,
+        "hit_over_dodge": 1.0177,
+        "one_minus_a_over_d": 0.0175,
+        "alpha_f1": 0.9955,
+        "alpha_f2": 0.99643
+      },
+      {
+        "q": 59,
+        "density": 0.20339,
+        "E_dodge": 0.9958,
+        "E_hit": 1.0452,
+        "alpha_q": 0.99072,
+        "hit_over_dodge": 1.0496,
+        "one_minus_a_over_d": 0.0456,
+        "alpha_f1": 0.9914,
+        "alpha_f2": 0.98895
+      },
+      {
+        "q": 61,
+        "density": 0.11475,
+        "E_dodge": 0.9991,
+        "E_hit": 1.058,
+        "alpha_q": 0.99406,
+        "hit_over_dodge": 1.0589,
+        "one_minus_a_over_d": 0.0518,
+        "alpha_f1": 0.99377,
+        "alpha_f2": 0.99468
+      },
+      {
+        "q": 67,
+        "density": 0.1194,
+        "E_dodge": 0.9999,
+        "E_hit": 1.0488,
+        "alpha_q": 0.9948,
+        "hit_over_dodge": 1.049,
+        "one_minus_a_over_d": 0.0435,
+        "alpha_f1": 0.99517,
+        "alpha_f2": 0.99373
+      },
+      {
+        "q": 71,
+        "density": 0.25352,
+        "E_dodge": 0.9998,
+        "E_hit": 1.0207,
+        "alpha_q": 0.99476,
+        "hit_over_dodge": 1.0208,
+        "one_minus_a_over_d": 0.0207,
+        "alpha_f1": 0.99776,
+        "alpha_f2": 0.98846
+      },
+      {
+        "q": 73,
+        "density": 0.12329,
+        "E_dodge": 1.0035,
+        "E_hit": 1.0183,
+        "alpha_q": 0.99839,
+        "hit_over_dodge": 1.0148,
+        "one_minus_a_over_d": 0.013,
+        "alpha_f1": 0.99825,
+        "alpha_f2": 0.99835
+      },
+      {
+        "q": 79,
+        "density": 0.20253,
+        "E_dodge": 1.0029,
+        "E_hit": 1.014,
+        "alpha_q": 0.99778,
+        "hit_over_dodge": 1.0111,
+        "one_minus_a_over_d": 0.011,
+        "alpha_f1": 1.00006,
+        "alpha_f2": 0.99333
+      },
+      {
+        "q": 83,
+        "density": 0.12048,
+        "E_dodge": 0.9997,
+        "E_hit": 1.0488,
+        "alpha_q": 0.99462,
+        "hit_over_dodge": 1.0491,
+        "one_minus_a_over_d": 0.0446,
+        "alpha_f1": 0.99597,
+        "alpha_f2": 0.99183
+      },
+      {
+        "q": 89,
+        "density": 0.10112,
+        "E_dodge": 1.001,
+        "E_hit": 1.0459,
+        "alpha_q": 0.99596,
+        "hit_over_dodge": 1.0448,
+        "one_minus_a_over_d": 0.04,
+        "alpha_f1": 0.99545,
+        "alpha_f2": 0.99682
+      },
+      {
+        "q": 97,
+        "density": 0.07217,
+        "E_dodge": 1.0042,
+        "E_hit": 1.0184,
+        "alpha_q": 0.99907,
+        "hit_over_dodge": 1.0142,
+        "one_minus_a_over_d": 0.0129,
+        "alpha_f1": 0.99894,
+        "alpha_f2": 0.99944
+      },
+      {
+        "q": 101,
+        "density": 0.12871,
+        "E_dodge": 1.0011,
+        "E_hit": 1.0335,
+        "alpha_q": 0.99605,
+        "hit_over_dodge": 1.0323,
+        "one_minus_a_over_d": 0.0307,
+        "alpha_f1": 0.99623,
+        "alpha_f2": 0.99553
+      },
+      {
+        "q": 103,
+        "density": 0.15534,
+        "E_dodge": 1.0048,
+        "E_hit": 1.007,
+        "alpha_q": 0.99966,
+        "hit_over_dodge": 1.0022,
+        "one_minus_a_over_d": 0.0022,
+        "alpha_f1": 1.00074,
+        "alpha_f2": 0.99751
+      },
+      {
+        "q": 107,
+        "density": 0.11215,
+        "E_dodge": 0.9998,
+        "E_hit": 1.0482,
+        "alpha_q": 0.99474,
+        "hit_over_dodge": 1.0484,
+        "one_minus_a_over_d": 0.0469,
+        "alpha_f1": 0.99489,
+        "alpha_f2": 0.99476
+      },
+      {
+        "q": 109,
+        "density": 0.10092,
+        "E_dodge": 1.0028,
+        "E_hit": 1.026,
+        "alpha_q": 0.99773,
+        "hit_over_dodge": 1.0231,
+        "one_minus_a_over_d": 0.0225,
+        "alpha_f1": 0.99726,
+        "alpha_f2": 0.99859
+      },
+      {
+        "q": 113,
+        "density": 0.09735,
+        "E_dodge": 1.0046,
+        "E_hit": 1.0106,
+        "alpha_q": 0.99946,
+        "hit_over_dodge": 1.006,
+        "one_minus_a_over_d": 0.0055,
+        "alpha_f1": 0.99937,
+        "alpha_f2": 0.9994
+      },
+      {
+        "q": 127,
+        "density": 0.07874,
+        "E_dodge": 1.0048,
+        "E_hit": 1.0085,
+        "alpha_q": 0.99973,
+        "hit_over_dodge": 1.0036,
+        "one_minus_a_over_d": 0.0034,
+        "alpha_f1": 1.00091,
+        "alpha_f2": 0.99726
+      },
+      {
+        "q": 131,
+        "density": 0.10687,
+        "E_dodge": 1.0019,
+        "E_hit": 1.0345,
+        "alpha_q": 0.9968,
+        "hit_over_dodge": 1.0325,
+        "one_minus_a_over_d": 0.03,
+        "alpha_f1": 0.99714,
+        "alpha_f2": 0.99593
+      },
+      {
+        "q": 137,
+        "density": 0.06569,
+        "E_dodge": 1.0034,
+        "E_hit": 1.035,
+        "alpha_q": 0.99826,
+        "hit_over_dodge": 1.0315,
+        "one_minus_a_over_d": 0.0265,
+        "alpha_f1": 0.99844,
+        "alpha_f2": 0.99777
+      },
+      {
+        "q": 139,
+        "density": 0.11511,
+        "E_dodge": 1.0025,
+        "E_hit": 1.0259,
+        "alpha_q": 0.99737,
+        "hit_over_dodge": 1.0233,
+        "one_minus_a_over_d": 0.0228,
+        "alpha_f1": 0.99837,
+        "alpha_f2": 0.99499
+      },
+      {
+        "q": 149,
+        "density": 0.11409,
+        "E_dodge": 1.0041,
+        "E_hit": 1.0132,
+        "alpha_q": 0.99898,
+        "hit_over_dodge": 1.0091,
+        "one_minus_a_over_d": 0.0089,
+        "alpha_f1": 0.99916,
+        "alpha_f2": 0.99854
+      },
+      {
+        "q": 151,
+        "density": 0.09272,
+        "E_dodge": 1.005,
+        "E_hit": 1.006,
+        "alpha_q": 0.99992,
+        "hit_over_dodge": 1.001,
+        "one_minus_a_over_d": 0.0009,
+        "alpha_f1": 1.00022,
+        "alpha_f2": 0.99904
+      },
+      {
+        "q": 157,
+        "density": 0.09554,
+        "E_dodge": 1.0031,
+        "E_hit": 1.0264,
+        "alpha_q": 0.99802,
+        "hit_over_dodge": 1.0232,
+        "one_minus_a_over_d": 0.0207,
+        "alpha_f1": 0.99796,
+        "alpha_f2": 0.99808
+      },
+      {
+        "q": 163,
+        "density": 0.07362,
+        "E_dodge": 1.0041,
+        "E_hit": 1.0188,
+        "alpha_q": 0.99898,
+        "hit_over_dodge": 1.0147,
+        "one_minus_a_over_d": 0.0138,
+        "alpha_f1": 0.9992,
+        "alpha_f2": 0.99844
+      },
+      {
+        "q": 167,
+        "density": 0.16767,
+        "E_dodge": 1.0008,
+        "E_hit": 1.0268,
+        "alpha_q": 0.99575,
+        "hit_over_dodge": 1.0259,
+        "one_minus_a_over_d": 0.0253,
+        "alpha_f1": 0.99646,
+        "alpha_f2": 0.99396
+      },
+      {
+        "q": 173,
+        "density": 0.12139,
+        "E_dodge": 1.003,
+        "E_hit": 1.0204,
+        "alpha_q": 0.99794,
+        "hit_over_dodge": 1.0174,
+        "one_minus_a_over_d": 0.017,
+        "alpha_f1": 0.99808,
+        "alpha_f2": 0.99777
+      },
+      {
+        "q": 179,
+        "density": 0.08939,
+        "E_dodge": 1.0031,
+        "E_hit": 1.0253,
+        "alpha_q": 0.99803,
+        "hit_over_dodge": 1.0221,
+        "one_minus_a_over_d": 0.022,
+        "alpha_f1": 0.99929,
+        "alpha_f2": 0.99535
+      },
+      {
+        "q": 181,
+        "density": 0.07182,
+        "E_dodge": 1.0037,
+        "E_hit": 1.0241,
+        "alpha_q": 0.99864,
+        "hit_over_dodge": 1.0203,
+        "one_minus_a_over_d": 0.019,
+        "alpha_f1": 0.99903,
+        "alpha_f2": 0.998
+      },
+      {
+        "q": 191,
+        "density": 0.13613,
+        "E_dodge": 1.0016,
+        "E_hit": 1.0288,
+        "alpha_q": 0.99652,
+        "hit_over_dodge": 1.0271,
+        "one_minus_a_over_d": 0.0256,
+        "alpha_f1": 0.99754,
+        "alpha_f2": 0.99458
+      },
+      {
+        "q": 193,
+        "density": 0.04663,
+        "E_dodge": 1.0046,
+        "E_hit": 1.018,
+        "alpha_q": 0.99949,
+        "hit_over_dodge": 1.0134,
+        "one_minus_a_over_d": 0.011,
+        "alpha_f1": 0.99948,
+        "alpha_f2": 0.99943
+      },
+      {
+        "q": 197,
+        "density": 0.06599,
+        "E_dodge": 1.0054,
+        "E_hit": 1.001,
+        "alpha_q": 1.00027,
+        "hit_over_dodge": 0.9957,
+        "one_minus_a_over_d": -0.0041,
+        "alpha_f1": 1.00052,
+        "alpha_f2": 0.99989
+      },
+      {
+        "q": 199,
+        "density": 0.1005,
+        "E_dodge": 1.004,
+        "E_hit": 1.0156,
+        "alpha_q": 0.9989,
+        "hit_over_dodge": 1.0115,
+        "one_minus_a_over_d": 0.011,
+        "alpha_f1": 0.99911,
+        "alpha_f2": 0.99879
+      }
+    ],
+    "dodge_buckets": {
+      "17": {
+        "n": 789,
+        "obs_mean_norm_f": 0.9719
+      },
+      "18": {
+        "n": 643,
+        "obs_mean_norm_f": 0.9213
+      },
+      "19": {
+        "n": 330,
+        "obs_mean_norm_f": 0.8409
+      },
+      "20": {
+        "n": 99,
+        "obs_mean_norm_f": 0.7423
+      },
+      "21": {
+        "n": 15,
+        "obs_mean_norm_f": 0.7348
+      }
+    },
+    "extrapolation_Q_cover": [
+      {
+        "scale": "10^6",
+        "Q_cover": 334,
+        "mean_fit_X": 152.86,
+        "F_cond_Qcover": 0.5754761355067283,
+        "net_E_f_given_dodge_Qcover": 87.96946311202203,
+        "net_E_f_given_dodge_Q97": 116.0
+      },
+      {
+        "scale": "10^15",
+        "Q_cover": 25764,
+        "mean_fit_X": 3120.35,
+        "F_cond_Qcover": 0.18020904778047087,
+        "net_E_f_given_dodge_Qcover": 562.3158709478996,
+        "net_E_f_given_dodge_Q97": 2367.9
+      },
+      {
+        "scale": "10^18",
+        "Q_cover": 77404,
+        "mean_fit_X": 5686.49,
+        "F_cond_Qcover": 0.12149513440667196,
+        "net_E_f_given_dodge_Qcover": 690.8814670831023,
+        "net_E_f_given_dodge_Q97": 4315.2
+      },
+      {
+        "scale": "10^25",
+        "Q_cover": 723184,
+        "mean_fit_X": 16767.31,
+        "F_cond_Qcover": 0.04814860103664832,
+        "net_E_f_given_dodge_Qcover": 807.3223054242286,
+        "net_E_f_given_dodge_Q97": 12724.0
+      },
+      {
+        "scale": "10^35",
+        "Q_cover": 10538982,
+        "mean_fit_X": 50754.31,
+        "F_cond_Qcover": 0.012733624066270191,
+        "net_E_f_given_dodge_Qcover": 646.2863116807036,
+        "net_E_f_given_dodge_Q97": 38515.3
+      },
+      {
+        "scale": "10^50",
+        "Q_cover": 301603909,
+        "mean_fit_X": 164196.43,
+        "F_cond_Qcover": 0.0017168639450403887,
+        "net_E_f_given_dodge_Qcover": 281.902933778728,
+        "net_E_f_given_dodge_Q97": 124601.7
+      },
+      {
+        "scale": "10^100",
+        "Q_cover": 1396082251744,
+        "mean_fit_X": 1607918.94,
+        "F_cond_Qcover": 2.096013074514838e-06,
+        "net_E_f_given_dodge_Qcover": 3.370219129796069,
+        "net_E_f_given_dodge_Q97": 1220181.5
+      }
+    ],
+    "e_scale_decomposition": {
+      "118801": {
+        "target": {
+          "total": 45,
+          "e_le_31": 0,
+          "e_le_97": 4,
+          "e_gt_97": 41,
+          "min_e": 59,
+          "median_e": 399,
+          "max_e": 1475423
+        },
+        "controls_mean": {
+          "total": 98.4,
+          "e_le_97": 35.2,
+          "e_gt_97": 63.2
+        },
+        "e_gt_97_ratio": 0.6487
+      },
+      "471241": {
+        "target": {
+          "total": 52,
+          "e_le_31": 6,
+          "e_le_97": 11,
+          "e_gt_97": 41,
+          "min_e": 11,
+          "median_e": 811,
+          "max_e": 29174783
+        },
+        "controls_mean": {
+          "total": 107.6,
+          "e_le_97": 29.6,
+          "e_gt_97": 78.0
+        },
+        "e_gt_97_ratio": 0.5256
+      }
+    }
+  },
+  "part_b_titans_anatomy": {
+    "parity_ok": 3,
+    "parity_total": 3,
+    "aggregate_prime": {
+      "I": {
+        "pure_QR_obstruction": 24,
+        "additive_avoidance": 6
+      },
+      "II": {
+        "pure_QR_obstruction": 25,
+        "additive_avoidance": 5
+      }
+    },
+    "aggregate_composite": {
+      "I": {
+        "crt_cross_blocking": 12,
+        "prime_power_lift_obstruction": 1,
+        "inherited_3mod4_pure_QR": 5,
+        "inherited_3mod4_additive": 2,
+        "killed_by_1mod4_factor": 1
+      },
+      "II": {
+        "crt_cross_blocking": 13,
+        "inherited_3mod4_pure_QR": 7,
+        "inherited_3mod4_additive": 1
+      }
+    },
+    "titans": [
+      {
+        "rank": 1,
+        "p": "4996405538569",
+        "min_e": 71,
+        "winning_type": "II",
+        "dodged_S_11_97": 21,
+        "dodged_S_11_2000": 297,
+        "min_salez7_q_cert": 1307,
+        "prime_summary": {
+          "I": {
+            "pure_QR_obstruction": 8,
+            "additive_avoidance": 2
+          },
+          "II": {
+            "pure_QR_obstruction": 8,
+            "additive_avoidance": 2
+          }
+        },
+        "comp_summary": {
+          "I": {
+            "crt_cross_blocking": 5,
+            "prime_power_lift_obstruction": 1,
+            "inherited_3mod4_pure_QR": 1
+          },
+          "II": {
+            "crt_cross_blocking": 5,
+            "inherited_3mod4_pure_QR": 2
+          }
+        },
+        "per_e": [
+          {
+            "e": 3,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.5
+          },
+          {
+            "e": 3,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.5
+          },
+          {
+            "e": 7,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 6,
+            "cov": 0.5
+          },
+          {
+            "e": 7,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.5
+          },
+          {
+            "e": 11,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.5
+          },
+          {
+            "e": 11,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.4
+          },
+          {
+            "e": 15,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 5
+          },
+          {
+            "e": 15,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 3
+          },
+          {
+            "e": 19,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 2,
+            "cov": 0.222
+          },
+          {
+            "e": 19,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 1,
+            "cov": 0.111
+          },
+          {
+            "e": 23,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.318
+          },
+          {
+            "e": 23,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 7,
+            "cov": 0.5
+          },
+          {
+            "e": 27,
+            "kind": "composite",
+            "type": "I",
+            "mech": "prime_power_lift_obstruction",
+            "omega": 3
+          },
+          {
+            "e": 27,
+            "kind": "composite",
+            "type": "II",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 1
+          },
+          {
+            "e": 31,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.267
+          },
+          {
+            "e": 31,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.5
+          },
+          {
+            "e": 35,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 35,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 39,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 5
+          },
+          {
+            "e": 39,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 43,
+            "kind": "prime",
+            "type": "I",
+            "mech": "additive_avoidance",
+            "omega": 3,
+            "cov": 0.19
+          },
+          {
+            "e": 43,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 2,
+            "cov": 0.095
+          },
+          {
+            "e": 47,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.217
+          },
+          {
+            "e": 47,
+            "kind": "prime",
+            "type": "II",
+            "mech": "additive_avoidance",
+            "omega": 4,
+            "cov": 0.348
+          },
+          {
+            "e": 51,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 3
+          },
+          {
+            "e": 51,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 3
+          },
+          {
+            "e": 55,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 55,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 6
+          },
+          {
+            "e": 59,
+            "kind": "prime",
+            "type": "I",
+            "mech": "additive_avoidance",
+            "omega": 4,
+            "cov": 0.207
+          },
+          {
+            "e": 59,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.138
+          },
+          {
+            "e": 63,
+            "kind": "composite",
+            "type": "I",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 3
+          },
+          {
+            "e": 63,
+            "kind": "composite",
+            "type": "II",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 3
+          },
+          {
+            "e": 67,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 2,
+            "cov": 0.061
+          },
+          {
+            "e": 67,
+            "kind": "prime",
+            "type": "II",
+            "mech": "additive_avoidance",
+            "omega": 3,
+            "cov": 0.121
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "p": "122781160352761",
+        "min_e": 71,
+        "winning_type": "I",
+        "dodged_S_11_97": 20,
+        "dodged_S_11_2000": 296,
+        "min_salez7_q_cert": 53,
+        "prime_summary": {
+          "I": {
+            "pure_QR_obstruction": 8,
+            "additive_avoidance": 2
+          },
+          "II": {
+            "pure_QR_obstruction": 8,
+            "additive_avoidance": 2
+          }
+        },
+        "comp_summary": {
+          "I": {
+            "crt_cross_blocking": 4,
+            "inherited_3mod4_pure_QR": 2,
+            "inherited_3mod4_additive": 1
+          },
+          "II": {
+            "crt_cross_blocking": 5,
+            "inherited_3mod4_pure_QR": 2
+          }
+        },
+        "per_e": [
+          {
+            "e": 3,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.5
+          },
+          {
+            "e": 3,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 2,
+            "cov": 0.5
+          },
+          {
+            "e": 7,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.5
+          },
+          {
+            "e": 7,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 10,
+            "cov": 0.5
+          },
+          {
+            "e": 11,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.2
+          },
+          {
+            "e": 11,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.5
+          },
+          {
+            "e": 15,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 15,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 2
+          },
+          {
+            "e": 19,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.389
+          },
+          {
+            "e": 19,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.389
+          },
+          {
+            "e": 23,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 8,
+            "cov": 0.5
+          },
+          {
+            "e": 23,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.409
+          },
+          {
+            "e": 27,
+            "kind": "composite",
+            "type": "I",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 3
+          },
+          {
+            "e": 27,
+            "kind": "composite",
+            "type": "II",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 2
+          },
+          {
+            "e": 31,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.267
+          },
+          {
+            "e": 31,
+            "kind": "prime",
+            "type": "II",
+            "mech": "additive_avoidance",
+            "omega": 3,
+            "cov": 0.2
+          },
+          {
+            "e": 35,
+            "kind": "composite",
+            "type": "I",
+            "mech": "inherited_3mod4_additive",
+            "omega": 3
+          },
+          {
+            "e": 35,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 3
+          },
+          {
+            "e": 39,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 6
+          },
+          {
+            "e": 39,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 8
+          },
+          {
+            "e": 43,
+            "kind": "prime",
+            "type": "I",
+            "mech": "additive_avoidance",
+            "omega": 2,
+            "cov": 0.095
+          },
+          {
+            "e": 43,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 2,
+            "cov": 0.095
+          },
+          {
+            "e": 47,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.304
+          },
+          {
+            "e": 47,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.391
+          },
+          {
+            "e": 51,
+            "kind": "composite",
+            "type": "I",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 6
+          },
+          {
+            "e": 51,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 55,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 9
+          },
+          {
+            "e": 55,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 5
+          },
+          {
+            "e": 59,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 7,
+            "cov": 0.448
+          },
+          {
+            "e": 59,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.241
+          },
+          {
+            "e": 63,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 3
+          },
+          {
+            "e": 63,
+            "kind": "composite",
+            "type": "II",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 4
+          },
+          {
+            "e": 67,
+            "kind": "prime",
+            "type": "I",
+            "mech": "additive_avoidance",
+            "omega": 2,
+            "cov": 0.061
+          },
+          {
+            "e": 67,
+            "kind": "prime",
+            "type": "II",
+            "mech": "additive_avoidance",
+            "omega": 3,
+            "cov": 0.121
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "p": "585265998004801",
+        "min_e": 71,
+        "winning_type": "II",
+        "dodged_S_11_97": 20,
+        "dodged_S_11_2000": 294,
+        "min_salez7_q_cert": 73,
+        "prime_summary": {
+          "I": {
+            "pure_QR_obstruction": 8,
+            "additive_avoidance": 2
+          },
+          "II": {
+            "pure_QR_obstruction": 9,
+            "additive_avoidance": 1
+          }
+        },
+        "comp_summary": {
+          "I": {
+            "crt_cross_blocking": 3,
+            "inherited_3mod4_pure_QR": 2,
+            "inherited_3mod4_additive": 1,
+            "killed_by_1mod4_factor": 1
+          },
+          "II": {
+            "crt_cross_blocking": 3,
+            "inherited_3mod4_pure_QR": 3,
+            "inherited_3mod4_additive": 1
+          }
+        },
+        "per_e": [
+          {
+            "e": 3,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 2,
+            "cov": 0.5
+          },
+          {
+            "e": 3,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 2,
+            "cov": 0.5
+          },
+          {
+            "e": 7,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.5
+          },
+          {
+            "e": 7,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.5
+          },
+          {
+            "e": 11,
+            "kind": "prime",
+            "type": "I",
+            "mech": "additive_avoidance",
+            "omega": 3,
+            "cov": 0.5
+          },
+          {
+            "e": 11,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 4,
+            "cov": 0.5
+          },
+          {
+            "e": 15,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 15,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 6
+          },
+          {
+            "e": 19,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 2,
+            "cov": 0.111
+          },
+          {
+            "e": 19,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.5
+          },
+          {
+            "e": 23,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 6,
+            "cov": 0.5
+          },
+          {
+            "e": 23,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.318
+          },
+          {
+            "e": 27,
+            "kind": "composite",
+            "type": "I",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 4
+          },
+          {
+            "e": 27,
+            "kind": "composite",
+            "type": "II",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 5
+          },
+          {
+            "e": 31,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 6,
+            "cov": 0.467
+          },
+          {
+            "e": 31,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 7,
+            "cov": 0.5
+          },
+          {
+            "e": 35,
+            "kind": "composite",
+            "type": "I",
+            "mech": "inherited_3mod4_additive",
+            "omega": 2
+          },
+          {
+            "e": 35,
+            "kind": "composite",
+            "type": "II",
+            "mech": "inherited_3mod4_additive",
+            "omega": 2
+          },
+          {
+            "e": 39,
+            "kind": "composite",
+            "type": "I",
+            "mech": "killed_by_1mod4_factor",
+            "omega": 3
+          },
+          {
+            "e": 39,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 3
+          },
+          {
+            "e": 43,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.19
+          },
+          {
+            "e": 43,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.143
+          },
+          {
+            "e": 47,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.391
+          },
+          {
+            "e": 47,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 9,
+            "cov": 0.5
+          },
+          {
+            "e": 51,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 51,
+            "kind": "composite",
+            "type": "II",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 2
+          },
+          {
+            "e": 55,
+            "kind": "composite",
+            "type": "I",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 55,
+            "kind": "composite",
+            "type": "II",
+            "mech": "crt_cross_blocking",
+            "omega": 4
+          },
+          {
+            "e": 59,
+            "kind": "prime",
+            "type": "I",
+            "mech": "pure_QR_obstruction",
+            "omega": 5,
+            "cov": 0.241
+          },
+          {
+            "e": 59,
+            "kind": "prime",
+            "type": "II",
+            "mech": "pure_QR_obstruction",
+            "omega": 3,
+            "cov": 0.138
+          },
+          {
+            "e": 63,
+            "kind": "composite",
+            "type": "I",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 12
+          },
+          {
+            "e": 63,
+            "kind": "composite",
+            "type": "II",
+            "mech": "inherited_3mod4_pure_QR",
+            "omega": 8
+          },
+          {
+            "e": 67,
+            "kind": "prime",
+            "type": "I",
+            "mech": "additive_avoidance",
+            "omega": 3,
+            "cov": 0.121
+          },
+          {
+            "e": 67,
+            "kind": "prime",
+            "type": "II",
+            "mech": "additive_avoidance",
+            "omega": 3,
+            "cov": 0.121
+          }
+        ]
+      }
+    ]
+  }
+}
