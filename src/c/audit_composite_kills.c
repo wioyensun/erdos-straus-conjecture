@@ -6,6 +6,7 @@
  * and wheel_G9_47.bin, and sample killed residues to confirm every one is hit by a composite d.
  */
 
+#include "es_compat.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

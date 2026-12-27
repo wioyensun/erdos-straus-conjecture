@@ -1,7 +1,7 @@
 /* Stage 15: 10^19-Ready G_9(47) Engine with Density-Ranked Stage A + 4-Way Fused Word-OR.
  *
  * Upgrades over Stage 14:
- *   1. Wheel-agnostic shard-slice loading (_fseeki64) + skips any prime q with G % q == 0.
+ *   1. Wheel-agnostic shard-slice loading (es_fseek64) + skips any prime q with G % q == 0.
  *   2. Density-ranked Stage A selection: sorts all q <= q_pool (G % q != 0) by |S_q|/q
  *      descending, picks top n_sieve for Stage A (Word-OR), and places the rest + (q_pool, q_casc]
  *      into Stage B (cascade). Sorts Stage A ascending by q so 4-tuples have similar periods.
@@ -15,6 +15,7 @@
  *   stage15_g9_1e19_engine.exe --run <N_max> <wheel_file> <n_sieve> <q_pool> <q_cascade> <r_start> <r_end> <json_out>
  */
 
+#include "es_compat.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -22,7 +23,6 @@
 #include <math.h>
 #include <pthread.h>
 #include <time.h>
-#include <malloc.h>
 
 #define WHEEL_MAGIC 0x4553573847380001ULL
 #define NUM_THREADS 16
@@ -535,7 +535,7 @@ static int solve_es_prime(uint64_t p, Witness *wit, int *wtype) {
     return 0;
 }
 
-/* ---------- Wheel Shard-Slice Loader (_fseeki64) ---------- */
+/* ---------- Wheel Shard-Slice Loader (es_fseek64) ---------- */
 
 static uint64_t load_wheel_slice(const char *path, int req_start, int req_end,
                                  uint32_t *out_m_last, int *out_nR_total,
@@ -558,7 +558,7 @@ static uint64_t load_wheel_slice(const char *path, int req_start, int req_end,
     if (r0 >= r1) { fprintf(stderr, "Bad range [%d,%d) for nR=%d\n", r0, r1, nR); exit(1); }
     int n_slice = r1 - r0;
     int64_t offset = 24LL + 8LL * (int64_t)r0;
-    if (_fseeki64(fp, offset, SEEK_SET) != 0) {
+    if (es_fseek64(fp, offset, SEEK_SET) != 0) {
         fprintf(stderr, "Seek failed offset=%lld\n", (long long)offset); exit(1);
     }
     uint64_t *R = (uint64_t *)malloc((size_t)n_slice * sizeof(uint64_t));
@@ -755,12 +755,12 @@ static inline void sieve_chunk_fused4(uint64_t * __restrict__ bits,
 
 static int verify_word_or_parity(uint64_t G, const uint64_t *R_slice, int n_slice) {
     int nf = g_n_sieve_pf;
-    uint64_t *bits = (uint64_t *)_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
-    uint64_t *ref  = (uint64_t *)_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
+    uint64_t *bits = (uint64_t *)es_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
+    uint64_t *ref  = (uint64_t *)es_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
     uint64_t **local_pats = (uint64_t **)malloc((size_t)(nf > 0 ? nf : 1) * sizeof(uint64_t *));
     uint32_t *pos_q = (uint32_t *)malloc((size_t)(nf > 0 ? nf : 1) * sizeof(uint32_t));
     for (int fi = 0; fi < nf; fi++) {
-        local_pats[fi] = (uint64_t *)_aligned_malloc(((size_t)g_sieve_pf[fi].q + 4) * sizeof(uint64_t), 64);
+        local_pats[fi] = (uint64_t *)es_aligned_malloc(((size_t)g_sieve_pf[fi].q + 4) * sizeof(uint64_t), 64);
     }
 
     int step = (n_slice > 50) ? (n_slice / 50) : 1;
@@ -795,9 +795,9 @@ static int verify_word_or_parity(uint64_t G, const uint64_t *R_slice, int n_slic
             }
         }
     }
-    for (int fi = 0; fi < nf; fi++) _aligned_free(local_pats[fi]);
+    for (int fi = 0; fi < nf; fi++) es_aligned_free(local_pats[fi]);
     free(local_pats); free(pos_q);
-    _aligned_free(bits); _aligned_free(ref);
+    es_aligned_free(bits); es_aligned_free(ref);
     printf("  4-Way Fused Word-OR parity self-test: %d/%d residues (x2 chunks) BIT-FOR-BIT EXACT!\n", checked, checked);
     return 1;
 }
@@ -846,11 +846,11 @@ static void *sieve_worker(void *arg) {
     int nf = g_n_sieve_pf;
     int total_r = sh->n_slice;
 
-    uint64_t *bits = (uint64_t *)_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
+    uint64_t *bits = (uint64_t *)es_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
     uint64_t **local_pats = (uint64_t **)malloc((size_t)(nf > 0 ? nf : 1) * sizeof(uint64_t *));
     uint32_t *pos_q = (uint32_t *)malloc((size_t)(nf > 0 ? nf : 1) * sizeof(uint32_t));
     for (int fi = 0; fi < nf; fi++) {
-        local_pats[fi] = (uint64_t *)_aligned_malloc(((size_t)g_sieve_pf[fi].q + 4) * sizeof(uint64_t), 64);
+        local_pats[fi] = (uint64_t *)es_aligned_malloc(((size_t)g_sieve_pf[fi].q + 4) * sizeof(uint64_t), 64);
     }
 
     for (;;) {
@@ -941,9 +941,9 @@ static void *sieve_worker(void *arg) {
         }
     }
 
-    for (int fi = 0; fi < nf; fi++) _aligned_free(local_pats[fi]);
+    for (int fi = 0; fi < nf; fi++) es_aligned_free(local_pats[fi]);
     free(local_pats); free(pos_q);
-    _aligned_free(bits);
+    es_aligned_free(bits);
     return NULL;
 }
 

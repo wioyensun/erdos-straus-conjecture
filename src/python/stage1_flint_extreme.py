@@ -515,7 +515,8 @@ def main() -> None:
         "lll_blind_recovered": b_ok,
         "lll_cases": lll_cases,
     }
-    out_path = Path(__file__).resolve().parent / "stage1_results.json"
+    from es_paths import data_dir
+    out_path = data_dir(Path(__file__).resolve().parent) / "stage1_results.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Stage 1 finished in {out['total_elapsed_s']:.2f}s -> {out_path}")
 

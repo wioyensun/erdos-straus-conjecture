@@ -53,7 +53,8 @@ def _brute_bradford_check(p: int) -> tuple[int, int]:
 
 
 def main() -> None:
-    lab = Path(__file__).resolve().parent
+    from es_paths import data_dir
+    lab = data_dir(Path(__file__).resolve().parent)
 
     # 1. Cross-check C Bradford counts against Python brute-force
     rows = []

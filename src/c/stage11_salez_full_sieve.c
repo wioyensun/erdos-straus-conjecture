@@ -23,9 +23,9 @@
  *     mode=1: Full expanded Salez rules + cyclic templates (default)
  */
 
+#include "es_compat.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <malloc.h>
 #include <stdint.h>
 #include <string.h>
 #include <pthread.h>
@@ -635,7 +635,7 @@ static void *worker(void *arg) {
     WorkerCtx *ctx = (WorkerCtx *)arg;
     if (ctx->ci_start >= ctx->ci_end) return NULL;
 
-    uint64_t *bits = (uint64_t *)_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
+    uint64_t *bits = (uint64_t *)es_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
     if (!bits) { fprintf(stderr, "OOM bits\n"); exit(1); }
     uint64_t *off_comp = (uint64_t *)malloc((size_t)n_comp_primes * sizeof(uint64_t));
     uint64_t *off_comp_sc = (uint64_t *)malloc((size_t)n_comp_scalar * sizeof(uint64_t));
@@ -824,7 +824,7 @@ static void *worker(void *arg) {
         }
     }
 
-    _aligned_free(bits);
+    es_aligned_free(bits);
     free(off_comp);
     free(off_comp_sc);
     free(off_rule_all);

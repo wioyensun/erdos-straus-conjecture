@@ -1,0 +1,11 @@
+# Core scientific & number-theory analysis dependencies (exact verified versions).
+# Note: `reproduce.py`, `preprint/verify_1e19_sample.py`, and `lean4/verified_checker`
+# require ZERO pip packages (Python 3 stdlib / pure Lean 4 Init only).
+gmpy2==2.3.2
+python-flint==0.9.0
+numpy==2.2.3
+scipy==1.15.2
+matplotlib==3.11.2
+sympy==1.14.0
+mpmath==1.3.0
+z3-solver==5.4.1.0

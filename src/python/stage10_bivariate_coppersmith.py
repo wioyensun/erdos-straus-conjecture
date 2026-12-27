@@ -996,7 +996,8 @@ def main() -> None:
     print("=" * 80)
     print("PART 2 — SUITE 2: ALL 10 FAILED STAGE 4A CASES (rho in [1.019, 1.025])")
     print("=" * 80)
-    s4 = json.loads((Path(__file__).resolve().parent / "stage4_lll_phase.json").read_text(encoding="utf-8"))
+    from es_paths import data_dir
+    s4 = json.loads((data_dir(Path(__file__).resolve().parent) / "stage4_lll_phase.json").read_text(encoding="utf-8"))
     failed_s4 = [r for r in s4["part2_rows"] if not r["in_bound"]]
     s2_results = []
     for item in failed_s4:
@@ -1072,7 +1073,7 @@ def main() -> None:
             "suite3_total": len(s3_results),
         },
     }
-    out_path = Path(__file__).resolve().parent / "stage10_bivariate_lll.json"
+    out_path = data_dir(Path(__file__).resolve().parent) / "stage10_bivariate_lll.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nStage 10 completed in {out['elapsed_s']:.2f}s -> {out_path}")
 

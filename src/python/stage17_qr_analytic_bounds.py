@@ -103,7 +103,8 @@ def sample_primes_1mod24(start: int, count: int) -> list[int]:
 
 def main() -> None:
     t0 = time.perf_counter()
-    lab = Path(__file__).resolve().parent
+    from es_paths import data_dir
+    lab = data_dir(Path(__file__).resolve().parent)
     primes_500k = compute_primes_upto(500000)
     ac = compute_analytic_constants(primes_500k)
 

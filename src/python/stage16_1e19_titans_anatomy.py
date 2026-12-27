@@ -180,7 +180,8 @@ def classify_obstruction(p: int, e: int, wtype: str) -> dict[str, Any]:
 
 def main() -> None:
     t0 = time.perf_counter()
-    lab = Path(__file__).resolve().parent
+    from es_paths import data_dir
+    lab = data_dir(Path(__file__).resolve().parent)
     s15 = json.loads((lab / "stage15_1e19_full_summary.json").read_text(encoding="utf-8"))
     s14 = json.loads((lab / "stage14_1e18_full_summary.json").read_text(encoding="utf-8"))
     s7f = json.loads((lab / "stage12_salez7_filters.json").read_text(encoding="utf-8"))["filters"]

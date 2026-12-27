@@ -17,6 +17,7 @@
  *   stage14_g8_1e18_engine.exe --run <N_max> <wheel_file> <q_sieve> <q_cascade> <r_start> <r_end> <json_out>
  */
 
+#include "es_compat.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -24,7 +25,6 @@
 #include <math.h>
 #include <pthread.h>
 #include <time.h>
-#include <malloc.h>
 
 #define WHEEL_MAGIC 0x4553573847380001ULL
 #define NUM_THREADS 16
@@ -659,8 +659,8 @@ static inline void build_local_pattern(uint32_t q, uint32_t invG, const uint64_t
 }
 
 static int verify_word_or_parity(uint64_t G, const uint64_t *R, int nR) {
-    uint64_t *bits = (uint64_t *)_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
-    uint64_t *ref  = (uint64_t *)_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
+    uint64_t *bits = (uint64_t *)es_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
+    uint64_t *ref  = (uint64_t *)es_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
     uint64_t *local = (uint64_t *)malloc((size_t)(g_max_sieve_q + 4) * sizeof(uint64_t));
     int step = (nR > 50) ? (nR / 50) : 1;
     int checked = 0;
@@ -688,7 +688,7 @@ static int verify_word_or_parity(uint64_t G, const uint64_t *R, int nR) {
             return 0;
         }
     }
-    _aligned_free(bits); _aligned_free(ref); free(local);
+    es_aligned_free(bits); es_aligned_free(ref); free(local);
     printf("  Universal Word-OR AVX2 parity self-test: %d/%d residues BIT-FOR-BIT EXACT!\n", checked, checked);
     return 1;
 }
@@ -756,13 +756,13 @@ static void *sieve_worker(void *arg) {
     int nf = g_n_sieve_pf;
     int total_r = sh->r_end - sh->r_start;
 
-    uint64_t *bits = (uint64_t *)_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
+    uint64_t *bits = (uint64_t *)es_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
     uint64_t **local_pats = (uint64_t **)malloc((size_t)nf * sizeof(uint64_t *));
     uint32_t *pos_q = (uint32_t *)malloc((size_t)nf * sizeof(uint32_t));
     uint32_t *step_q = (uint32_t *)malloc((size_t)nf * sizeof(uint32_t));
     for (int fi = 0; fi < nf; fi++) {
         uint32_t q = g_sieve_pf[fi].q;
-        local_pats[fi] = (uint64_t *)_aligned_malloc(((size_t)q + 4) * sizeof(uint64_t), 64);
+        local_pats[fi] = (uint64_t *)es_aligned_malloc(((size_t)q + 4) * sizeof(uint64_t), 64);
         step_q[fi] = (uint32_t)(CHUNK_WORDS % q);
     }
 
@@ -857,9 +857,9 @@ static void *sieve_worker(void *arg) {
         }
     }
 
-    for (int fi = 0; fi < nf; fi++) _aligned_free(local_pats[fi]);
+    for (int fi = 0; fi < nf; fi++) es_aligned_free(local_pats[fi]);
     free(local_pats); free(pos_q); free(step_q);
-    _aligned_free(bits);
+    es_aligned_free(bits);
     return NULL;
 }
 

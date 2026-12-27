@@ -152,7 +152,8 @@ def main() -> None:
                   f"vs  pos: {pos['actual']:4d}/{pos['E_rand']:6.1f} ({pos['ratio']:.3f})")
 
     out = {"baseline": base_res, "hard": hard_res}
-    out_path = Path(__file__).resolve().parent / "stage2_repulsion.json"
+    from es_paths import data_dir
+    out_path = data_dir(Path(__file__).resolve().parent) / "stage2_repulsion.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nSaved -> {out_path}")
 

@@ -130,8 +130,16 @@ def verify_cert_row(d: int, rem: int, eq: str, t: int, p1: int, p2: int, p3: int
 
 
 def main() -> None:
+    import argparse
+    from es_paths import data_dir, resolve_wheel
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--require-wheels", action="store_true")
+    args = ap.parse_args()
+
     t0 = time.perf_counter()
-    lab = Path(__file__).resolve().parent
+    script_dir = Path(__file__).resolve().parent
+    lab = data_dir(script_dir)
     cert_path = lab / "audit_composite_certs.tsv"
     eq_pass = Counter()
     eq_fail = Counter()
@@ -172,13 +180,22 @@ def main() -> None:
         arr = struct.unpack(f"<{nR}Q", data[24:])
         return G, m_last, arr
 
-    G8, m8, R8 = read_wheel(lab / "wheel_G8_29.bin")
-    G9, m9, R9 = read_wheel(lab / "wheel_G9_47.bin")
-    assert G9 == G8 * 47 and m9 == 47
-    R8_set = set(R8)
-    for idx in range(0, len(R9), max(1, len(R9) // 5000)):
-        assert R9[idx] % G8 in R8_set, f"R9[{idx}] mod G8 not in R8!"
-    print(f"WHEEL INCLUSION SPOT-CHECK: 5000/5000 R9 residues project strictly into R8!")
+    w8_path = resolve_wheel("wheel_G8_29.bin", script_dir=script_dir)
+    w9_path = resolve_wheel("wheel_G9_47.bin", script_dir=script_dir)
+    wheel_verified: bool | None = None
+    if w8_path.exists() and w9_path.exists():
+        G8, m8, R8 = read_wheel(w8_path)
+        G9, m9, R9 = read_wheel(w9_path)
+        assert G9 == G8 * 47 and m9 == 47
+        R8_set = set(R8)
+        for idx in range(0, len(R9), max(1, len(R9) // 5000)):
+            assert R9[idx] % G8 in R8_set, f"R9[{idx}] mod G8 not in R8!"
+        wheel_verified = True
+        print("WHEEL INCLUSION SPOT-CHECK: 5000/5000 R9 residues project strictly into R8!")
+    elif args.require_wheels:
+        raise FileNotFoundError(f"Missing wheel binaries: {w8_path}, {w9_path}")
+    else:
+        print(f"WHEEL INCLUSION SPOT-CHECK: SKIPPED (local wheels not found at {w8_path.parent}; pass --require-wheels to enforce)")
 
     out = {
         "distinct_composite_divisors_audited": len(distinct_d),
@@ -186,7 +203,7 @@ def main() -> None:
         "total_certificates_failed": tot_fail,
         "per_equation_pass": dict(eq_pass),
         "elapsed_s": round(time.perf_counter() - t0, 3),
-        "wheel_G9_47_inclusion_verified": True,
+        "wheel_G9_47_inclusion_verified": wheel_verified,
     }
     (lab / "stage18_composite_audit.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"Saved -> stage18_composite_audit.json ({time.perf_counter() - t0:.2f} s)")

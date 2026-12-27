@@ -14,13 +14,13 @@
  *     wheel_level=6: G_6 = 38,798,760 (|R_6| = 13,380, g_6 = 2,900)
  */
 
+#include "es_compat.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 #include <pthread.h>
 #include <time.h>
-#include <malloc.h>
 
 #define NUM_THREADS 16
 #define MAX_FILTER_Q 4096
@@ -571,7 +571,7 @@ static void *sieve_worker(void *arg) {
     WorkerArg *wa = (WorkerArg *)arg;
     Shared *sh = wa->sh;
     uint64_t G = sh->G, n_max = sh->n_max;
-    uint64_t *bits = (uint64_t *)_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
+    uint64_t *bits = (uint64_t *)es_aligned_malloc(CHUNK_WORDS * sizeof(uint64_t), 64);
     int total_rems = 0;
     for (int i = 0; i < g_n_sieve_pf; i++) total_rems += g_sieve_pf[i].n_rems;
     uint64_t *offs = (uint64_t *)malloc((size_t)(total_rems + 1) * sizeof(uint64_t));
@@ -669,7 +669,7 @@ static void *sieve_worker(void *arg) {
             }
         }
     }
-    _aligned_free(bits); free(offs);
+    es_aligned_free(bits); free(offs);
     return NULL;
 }
 

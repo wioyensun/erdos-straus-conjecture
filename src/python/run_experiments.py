@@ -377,7 +377,8 @@ def main() -> None:
     exp2 = run_experiment_2(all_rows, max_workers=workers)
     exp3 = run_experiment_3()
 
-    out_path = Path(__file__).resolve().parent / "results.json"
+    from es_paths import data_dir
+    out_path = data_dir(Path(__file__).resolve().parent) / "results.json"
     payload = {
         "meta": {
             "workers": workers,

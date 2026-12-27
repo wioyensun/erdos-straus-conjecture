@@ -451,7 +451,8 @@ def main() -> None:
         "empirical_30k": emp,
         "large_sieve": sieve,
     }
-    out_path = Path(__file__).resolve().parent / "stage7_qr_bounds.json"
+    from es_paths import data_dir
+    out_path = data_dir(Path(__file__).resolve().parent) / "stage7_qr_bounds.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nStage 7 completed in {out['elapsed_s']:.2f}s -> {out_path}")
 

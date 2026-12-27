@@ -441,7 +441,8 @@ def part_b_titans_anatomy(lab: Path) -> dict[str, Any]:
 
 
 def main() -> None:
-    lab = Path(__file__).resolve().parent
+    from es_paths import data_dir
+    lab = data_dir(Path(__file__).resolve().parent)
     res_a = part_a_euler_suppression(lab)
     res_b = part_b_titans_anatomy(lab)
     out = {"part_a_euler_suppression": res_a, "part_b_titans_anatomy": res_b}

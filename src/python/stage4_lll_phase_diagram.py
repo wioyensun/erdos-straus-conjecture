@@ -187,7 +187,8 @@ def main() -> None:
     print("=" * 78)
 
     # Part 1: Break the trivial collapse on ALL 12 Stage-1 a=1 cases
-    s1_path = Path(__file__).resolve().parent / "stage1_results.json"
+    from es_paths import data_dir
+    s1_path = data_dir(Path(__file__).resolve().parent) / "stage1_results.json"
     s1_data = json.loads(s1_path.read_text(encoding="utf-8"))
     print("\n--- PART 1: Breaking (M*y-1)^m Collapse on Stage-1 a=1 Cases (10^10, 10^16, 10^25) ---")
     p1_rows: list[dict[str, Any]] = []
@@ -246,7 +247,7 @@ def main() -> None:
         "part2_out_recovered": out_ok,
         "part2_rows": p2_rows,
     }
-    out_path = Path(__file__).resolve().parent / "stage4_lll_phase.json"
+    out_path = data_dir(Path(__file__).resolve().parent) / "stage4_lll_phase.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nStage 4A completed in {out['elapsed_s']:.2f}s -> {out_path}")
 

@@ -170,7 +170,8 @@ def _analyze_case(p: int, e: int, wtype: str) -> dict[str, Any]:
 
 
 def main() -> None:
-    lab_dir = Path(__file__).resolve().parent
+    from es_paths import data_dir
+    lab_dir = data_dir(Path(__file__).resolve().parent)
     monsters = _load_monsters(lab_dir)
     print("=" * 78)
     print("STAGE 9: COMPOSITE-e ESCAPE ANATOMY (22 MONSTER PRIMES)")

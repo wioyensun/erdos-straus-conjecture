@@ -357,7 +357,8 @@ def main() -> None:
             "hi_5e7_2e8": {"n": hi_tot, "km23": hi_23, "km31": hi_31},
         },
     }
-    out_path = Path(__file__).resolve().parent / "stage8_correlation.json"
+    from es_paths import data_dir
+    out_path = data_dir(Path(__file__).resolve().parent) / "stage8_correlation.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nStage 8 completed in {out['elapsed_s']:.2f}s -> {out_path}")
 

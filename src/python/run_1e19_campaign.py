@@ -16,6 +16,8 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from es_paths import resolve_exe, resolve_shards_dir, resolve_wheel
+
 
 def read_wheel_header(path: Path) -> tuple[int, int, int]:
     with path.open("rb") as fh:
@@ -39,17 +41,18 @@ def main() -> None:
     ap.add_argument("--q-pool", type=int, default=800)
     ap.add_argument("--q-cascade", type=int, default=8000)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--exe", type=str, default=None)
     ap.add_argument("--state-dir", type=str, default="campaign_shards")
     args = ap.parse_args()
 
     lab = Path(__file__).resolve().parent
-    exe = lab / "stage15_g9_1e19_engine.exe"
-    wheel = lab / args.wheel
+    exe = resolve_exe("stage15_g9_1e19_engine", override=args.exe, script_dir=lab)
+    wheel = resolve_wheel(args.wheel, script_dir=lab)
     n_max = int(Decimal(args.target))
     assert 0 < n_max < (1 << 64), f"n_max out of uint64_t range: {n_max}"
     G, m_last, nR = read_wheel_header(wheel)
 
-    sdir = lab / args.state_dir / f"{args.target}_g9_m{m_last}"
+    sdir = resolve_shards_dir(f"{args.target}_g9_m{m_last}", args.state_dir)
     sdir.mkdir(parents=True, exist_ok=True)
     state_file = sdir / "campaign_state.json"
 

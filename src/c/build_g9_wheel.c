@@ -10,6 +10,7 @@
  *   build_g9_wheel.exe <base_wheel_G8> <m9> <out_wheel_G9> [max_kill_d] [stats_json]
  */
 
+#include "es_compat.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

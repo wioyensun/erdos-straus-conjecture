@@ -14,6 +14,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from es_paths import resolve_exe, resolve_shards_dir, resolve_wheel
+
 
 def read_wheel_header(path: Path) -> tuple[int, int, int]:
     with path.open("rb") as fh:
@@ -30,16 +32,17 @@ def main() -> None:
     ap.add_argument("--q-sieve", type=int, default=380)
     ap.add_argument("--q-cascade", type=int, default=8000)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--exe", type=str, default=None)
     ap.add_argument("--state-dir", type=str, default="campaign_shards")
     args = ap.parse_args()
 
     lab = Path(__file__).resolve().parent
-    exe = lab / "stage14_g8_1e18_engine.exe"
-    wheel = lab / args.wheel
+    exe = resolve_exe("stage14_g8_1e18_engine", override=args.exe, script_dir=lab)
+    wheel = resolve_wheel(args.wheel, script_dir=lab)
     n_max = int(float(args.target))
     G, m8, nR = read_wheel_header(wheel)
 
-    sdir = lab / args.state_dir / f"{args.target}_m{m8}"
+    sdir = resolve_shards_dir(f"{args.target}_m{m8}", args.state_dir)
     sdir.mkdir(parents=True, exist_ok=True)
     state_file = sdir / "campaign_state.json"
 

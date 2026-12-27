@@ -5,6 +5,7 @@ plus cross-comparison against Stage 15 (G_9(47)) 10^19 results.
 
 from __future__ import annotations
 
+import argparse
 import json
 import time
 from collections import Counter
@@ -12,11 +13,17 @@ from pathlib import Path
 
 import gmpy2
 
+from es_paths import SHARDS_DIR, data_dir
+
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shards-dir", type=str, default=None)
+    args = ap.parse_args()
+
     t0 = time.perf_counter()
-    lab = Path(__file__).resolve().parent
-    sdir = lab / "campaign_shards" / "1e19_g9_m31_doublecheck"
+    lab = data_dir(Path(__file__).resolve().parent)
+    sdir = Path(args.shards_dir) if args.shards_dir else (SHARDS_DIR / "1e19_g9_m31_doublecheck")
     s15 = json.loads((lab / "stage15_1e19_full_summary.json").read_text(encoding="utf-8"))
 
     shard_files = sorted(sdir.glob("shard_*.json"))

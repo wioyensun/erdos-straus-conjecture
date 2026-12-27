@@ -102,7 +102,8 @@ def n_pairs_squarefree(two_u: int, s: int) -> int:
 
 def main() -> None:
     t0 = time.perf_counter()
-    lab = Path(__file__).resolve().parent
+    from es_paths import data_dir
+    lab = data_dir(Path(__file__).resolve().parent)
     st17 = json.loads((lab / "stage17_qr_analytic_bounds.json").read_text(encoding="utf-8"))
     c_m24: dict[int, float] = {int(k): float(v["C_m24"]) for k, v in st17["analytic_constants"].items()}
 

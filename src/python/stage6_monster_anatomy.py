@@ -93,7 +93,8 @@ def _inspect_dodge(p: int, q: int, wtype: str) -> dict[str, Any]:
 
 
 def main() -> None:
-    lab_dir = Path(__file__).resolve().parent
+    from es_paths import data_dir
+    lab_dir = data_dir(Path(__file__).resolve().parent)
     s5 = json.loads((lab_dir / "stage5_sieve_1e14.json").read_text(encoding="utf-8"))
     s2 = json.loads((lab_dir / "stage2_monsters.json").read_text(encoding="utf-8"))
 
