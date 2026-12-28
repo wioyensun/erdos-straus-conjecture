@@ -1,0 +1,89 @@
+{
+  "base_wheel": "wheel_G9_31.bin",
+  "m9": 31,
+  "m10": 47,
+  "G_9": 802241960520,
+  "G_10": 37705372144440,
+  "base_slice": [
+    0,
+    316261
+  ],
+  "nR9_total": 31626086,
+  "slice_frac": 0.01,
+  "g9_mean_gap": 25366.4636,
+  "s_m10_killed": 16,
+  "slice_R10_init": 9804091,
+  "slice_R10_final": 7491456,
+  "slice_comp_killed": 2312635,
+  "slice_comp_kill_pct": 23.5885,
+  "projected_full_R10": 749145268,
+  "projected_mean_gap": 50331.19,
+  "projected_gain_vs_g9": 1.984163,
+  "projected_flat_wheel_bytes": 5993162171,
+  "slice_lift_wall_s": 4.8748,
+  "projected_full_lift_s": 487.48,
+  "max_kill_d": 50000000,
+  "comp_divs_applied": 339,
+  "checkpoints": [
+    {
+      "d_le": 47,
+      "divs": 0,
+      "slice_alive": 9804091,
+      "proj_R10": 980408666,
+      "cum_killed": 0,
+      "proj_gap": 38458.83,
+      "gain_vs_g9": 1.516129,
+      "elapsed_s": 0.05
+    },
+    {
+      "d_le": 10000,
+      "divs": 26,
+      "slice_alive": 7920743,
+      "proj_R10": 792073949,
+      "cum_killed": 1883348,
+      "proj_gap": 47603.35,
+      "gain_vs_g9": 1.876625,
+      "elapsed_s": 0.202
+    },
+    {
+      "d_le": 100000,
+      "divs": 72,
+      "slice_alive": 7653001,
+      "proj_R10": 765299761,
+      "cum_killed": 2151090,
+      "proj_gap": 49268.76,
+      "gain_vs_g9": 1.94228,
+      "elapsed_s": 0.393
+    },
+    {
+      "d_le": 1000000,
+      "divs": 155,
+      "slice_alive": 7539035,
+      "proj_R10": 753903166,
+      "cum_killed": 2265056,
+      "proj_gap": 50013.55,
+      "gain_vs_g9": 1.971641,
+      "elapsed_s": 0.869
+    },
+    {
+      "d_le": 10000000,
+      "divs": 261,
+      "slice_alive": 7499703,
+      "proj_R10": 749969968,
+      "cum_killed": 2304388,
+      "proj_gap": 50275.84,
+      "gain_vs_g9": 1.981981,
+      "elapsed_s": 2.144
+    },
+    {
+      "d_le": 50000000,
+      "divs": 339,
+      "slice_alive": 7491456,
+      "proj_R10": 749145268,
+      "cum_killed": 2312635,
+      "proj_gap": 50331.19,
+      "gain_vs_g9": 1.984163,
+      "elapsed_s": 4.875
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "stage": 22,
+  "total_pairs": 5500000,
+  "elapsed_s": 11.670,
+  "invariants": {
+    "q_div_violations": 0,
+    "odd_qnr_violations": 0,
+    "pure_qr_solved_violations": 0,
+    "q7_add_avoid_violations": 0,
+    "theorem46_violations": 0
+  },
+  "parity": {
+    "1e8_40k": {
+      "start": 100000000, "n_primes": 40000, "pairs": 400000, "ln_ln_X": 2.9135, "elapsed_s": 0.455,
+      "moduli": {
+        "7": {"tot": 40000, "pure_QR": 15378, "add_avoid": 0, "solved": 24622, "mean_lnM": 19.009349, "P_QR": 0.38445000, "P_add": 0.00000000, "P_tot": 0.38445000, "QR_share": 1.000000, "thm46_hits": 24622, "thm46_viol": 0},
+        "11": {"tot": 40000, "pure_QR": 17067, "add_avoid": 2287, "solved": 20646, "mean_lnM": 19.461334, "P_QR": 0.42667500, "P_add": 0.05717500, "P_tot": 0.48385000, "QR_share": 0.881833, "thm46_hits": 0, "thm46_viol": 0},
+        "19": {"tot": 40000, "pure_QR": 20786, "add_avoid": 9081, "solved": 10133, "mean_lnM": 20.007877, "P_QR": 0.51965000, "P_add": 0.22702500, "P_tot": 0.74667500, "QR_share": 0.695952, "thm46_hits": 0, "thm46_viol": 0},
+        "23": {"tot": 40000, "pure_QR": 12824, "add_avoid": 995, "solved": 26181, "mean_lnM": 20.198933, "P_QR": 0.32060000, "P_add": 0.02487500, "P_tot": 0.34547500, "QR_share": 0.927998, "thm46_hits": 1657, "thm46_viol": 0},
+        "31": {"tot": 40000, "pure_QR": 18203, "add_avoid": 6092, "solved": 15705, "mean_lnM": 20.497426, "P_QR": 0.45507500, "P_add": 0.15230000, "P_tot": 0.60737500, "QR_share": 0.749249, "thm46_hits": 0, "thm46_viol": 0},
+        "43": {"tot": 40000, "pure_QR": 14511, "add_avoid": 18156, "solved": 7333, "mean_lnM": 20.824638, "P_QR": 0.36277500, "P_add": 0.45390000, "P_tot": 0.81667500, "QR_share": 0.444210, "thm46_hits": 0, "thm46_viol": 0},
+        "47": {"tot": 40000, "pure_QR": 13822, "add_avoid": 3596, "solved": 22582, "mean_lnM": 20.913586, "P_QR": 0.34555000, "P_add": 0.08990000, "P_tot": 0.43545000, "QR_share": 0.793547, "thm46_hits": 20, "thm46_viol": 0},
+        "59": {"tot": 40000, "pure_QR": 18715, "add_avoid": 9736, "solved": 11549, "mean_lnM": 21.140976, "P_QR": 0.46787500, "P_add": 0.24340000, "P_tot": 0.71127500, "QR_share": 0.657798, "thm46_hits": 0, "thm46_viol": 0},
+        "67": {"tot": 40000, "pure_QR": 12533, "add_avoid": 21942, "solved": 5525, "mean_lnM": 21.268131, "P_QR": 0.31332500, "P_add": 0.54855000, "P_tot": 0.86187500, "QR_share": 0.363539, "thm46_hits": 0, "thm46_viol": 0},
+        "71": {"tot": 40000, "pure_QR": 15349, "add_avoid": 5183, "solved": 19468, "mean_lnM": 21.326118, "P_QR": 0.38372500, "P_add": 0.12957500, "P_tot": 0.51330000, "QR_share": 0.747565, "thm46_hits": 0, "thm46_viol": 0}
+      }
+    },
+    "1e11_40k": {
+      "start": 100000000000, "n_primes": 40000, "pairs": 400000, "ln_ln_X": 3.2319, "elapsed_s": 0.712,
+      "moduli": {
+        "7": {"tot": 40000, "pure_QR": 13168, "add_avoid": 0, "solved": 26832, "mean_lnM": 25.888093, "P_QR": 0.32920000, "P_add": 0.00000000, "P_tot": 0.32920000, "QR_share": 1.000000, "thm46_hits": 26832, "thm46_viol": 0},
+        "11": {"tot": 40000, "pure_QR": 14821, "add_avoid": 2049, "solved": 23130, "mean_lnM": 26.340078, "P_QR": 0.37052500, "P_add": 0.05122500, "P_tot": 0.42175000, "QR_share": 0.878542, "thm46_hits": 0, "thm46_viol": 0},
+        "19": {"tot": 40000, "pure_QR": 18108, "add_avoid": 8679, "solved": 13213, "mean_lnM": 26.886622, "P_QR": 0.45270000, "P_add": 0.21697500, "P_tot": 0.66967500, "QR_share": 0.676000, "thm46_hits": 0, "thm46_viol": 0},
+        "23": {"tot": 40000, "pure_QR": 11117, "add_avoid": 802, "solved": 28081, "mean_lnM": 27.077677, "P_QR": 0.27792500, "P_add": 0.02005000, "P_tot": 0.29797500, "QR_share": 0.932712, "thm46_hits": 1723, "thm46_viol": 0},
+        "31": {"tot": 40000, "pure_QR": 15755, "add_avoid": 5530, "solved": 18715, "mean_lnM": 27.376170, "P_QR": 0.39387500, "P_add": 0.13825000, "P_tot": 0.53212500, "QR_share": 0.740193, "thm46_hits": 0, "thm46_viol": 0},
+        "43": {"tot": 40000, "pure_QR": 12635, "add_avoid": 17422, "solved": 9943, "mean_lnM": 27.703383, "P_QR": 0.31587500, "P_add": 0.43555000, "P_tot": 0.75142500, "QR_share": 0.420368, "thm46_hits": 0, "thm46_viol": 0},
+        "47": {"tot": 40000, "pure_QR": 11921, "add_avoid": 2898, "solved": 25181, "mean_lnM": 27.792330, "P_QR": 0.29802500, "P_add": 0.07245000, "P_tot": 0.37047500, "QR_share": 0.804440, "thm46_hits": 30, "thm46_viol": 0},
+        "59": {"tot": 40000, "pure_QR": 16300, "add_avoid": 9023, "solved": 14677, "mean_lnM": 28.019720, "P_QR": 0.40750000, "P_add": 0.22557500, "P_tot": 0.63307500, "QR_share": 0.643684, "thm46_hits": 0, "thm46_viol": 0},
+        "67": {"tot": 40000, "pure_QR": 10986, "add_avoid": 21267, "solved": 7747, "mean_lnM": 28.146875, "P_QR": 0.27465000, "P_add": 0.53167500, "P_tot": 0.80632500, "QR_share": 0.340619, "thm46_hits": 0, "thm46_viol": 0},
+        "71": {"tot": 40000, "pure_QR": 13273, "add_avoid": 4543, "solved": 22184, "mean_lnM": 28.204862, "P_QR": 0.33182500, "P_add": 0.11357500, "P_tot": 0.44540000, "QR_share": 0.745004, "thm46_hits": 1, "thm46_viol": 0}
+      }
+    }
+  },
+  "scales": {
+    "1e8": {
+      "start": 100000000, "n_primes": 200000, "pairs": 2000000, "ln_ln_X": 2.9135, "elapsed_s": 1.846,
+      "moduli": {
+        "7": {"tot": 200000, "pure_QR": 76524, "add_avoid": 0, "solved": 123476, "mean_lnM": 19.115757, "P_QR": 0.38262000, "P_add": 0.00000000, "P_tot": 0.38262000, "QR_share": 1.000000, "thm46_hits": 123476, "thm46_viol": 0},
+        "11": {"tot": 200000, "pure_QR": 85449, "add_avoid": 11431, "solved": 103120, "mean_lnM": 19.567742, "P_QR": 0.42724500, "P_add": 0.05715500, "P_tot": 0.48440000, "QR_share": 0.882009, "thm46_hits": 0, "thm46_viol": 0},
+        "19": {"tot": 200000, "pure_QR": 104110, "add_avoid": 45161, "solved": 50729, "mean_lnM": 20.114286, "P_QR": 0.52055000, "P_add": 0.22580500, "P_tot": 0.74635500, "QR_share": 0.697456, "thm46_hits": 0, "thm46_viol": 0},
+        "23": {"tot": 200000, "pure_QR": 63970, "add_avoid": 4936, "solved": 131094, "mean_lnM": 20.305341, "P_QR": 0.31985000, "P_add": 0.02468000, "P_tot": 0.34453000, "QR_share": 0.928366, "thm46_hits": 8177, "thm46_viol": 0},
+        "31": {"tot": 200000, "pure_QR": 90412, "add_avoid": 30771, "solved": 78817, "mean_lnM": 20.603834, "P_QR": 0.45206000, "P_add": 0.15385500, "P_tot": 0.60591500, "QR_share": 0.746078, "thm46_hits": 0, "thm46_viol": 0},
+        "43": {"tot": 200000, "pure_QR": 72348, "add_avoid": 90671, "solved": 36981, "mean_lnM": 20.931047, "P_QR": 0.36174000, "P_add": 0.45335500, "P_tot": 0.81509500, "QR_share": 0.443801, "thm46_hits": 0, "thm46_viol": 0},
+        "47": {"tot": 200000, "pure_QR": 69092, "add_avoid": 18078, "solved": 112830, "mean_lnM": 21.019994, "P_QR": 0.34546000, "P_add": 0.09039000, "P_tot": 0.43585000, "QR_share": 0.792612, "thm46_hits": 114, "thm46_viol": 0},
+        "59": {"tot": 200000, "pure_QR": 93410, "add_avoid": 48735, "solved": 57855, "mean_lnM": 21.247384, "P_QR": 0.46705000, "P_add": 0.24367500, "P_tot": 0.71072500, "QR_share": 0.657146, "thm46_hits": 0, "thm46_viol": 0},
+        "67": {"tot": 200000, "pure_QR": 62283, "add_avoid": 110162, "solved": 27555, "mean_lnM": 21.374539, "P_QR": 0.31141500, "P_add": 0.55081000, "P_tot": 0.86222500, "QR_share": 0.361176, "thm46_hits": 0, "thm46_viol": 0},
+        "71": {"tot": 200000, "pure_QR": 76606, "add_avoid": 25712, "solved": 97682, "mean_lnM": 21.432527, "P_QR": 0.38303000, "P_add": 0.12856000, "P_tot": 0.51159000, "QR_share": 0.748705, "thm46_hits": 1, "thm46_viol": 0}
+      }
+    },
+    "1e11": {
+      "start": 100000000000, "n_primes": 200000, "pairs": 2000000, "ln_ln_X": 3.2319, "elapsed_s": 3.164,
+      "moduli": {
+        "7": {"tot": 200000, "pure_QR": 66016, "add_avoid": 0, "solved": 133984, "mean_lnM": 25.888254, "P_QR": 0.33008000, "P_add": 0.00000000, "P_tot": 0.33008000, "QR_share": 1.000000, "thm46_hits": 133984, "thm46_viol": 0},
+        "11": {"tot": 200000, "pure_QR": 73610, "add_avoid": 10364, "solved": 116026, "mean_lnM": 26.340240, "P_QR": 0.36805000, "P_add": 0.05182000, "P_tot": 0.41987000, "QR_share": 0.876581, "thm46_hits": 0, "thm46_viol": 0},
+        "19": {"tot": 200000, "pure_QR": 90127, "add_avoid": 43869, "solved": 66004, "mean_lnM": 26.886783, "P_QR": 0.45063500, "P_add": 0.21934500, "P_tot": 0.66998000, "QR_share": 0.672610, "thm46_hits": 0, "thm46_viol": 0},
+        "23": {"tot": 200000, "pure_QR": 54963, "add_avoid": 3926, "solved": 141111, "mean_lnM": 27.077838, "P_QR": 0.27481500, "P_add": 0.01963000, "P_tot": 0.29444500, "QR_share": 0.933332, "thm46_hits": 8822, "thm46_viol": 0},
+        "31": {"tot": 200000, "pure_QR": 78650, "add_avoid": 27978, "solved": 93372, "mean_lnM": 27.376331, "P_QR": 0.39325000, "P_add": 0.13989000, "P_tot": 0.53314000, "QR_share": 0.737611, "thm46_hits": 0, "thm46_viol": 0},
+        "43": {"tot": 200000, "pure_QR": 63268, "add_avoid": 87055, "solved": 49677, "mean_lnM": 27.703544, "P_QR": 0.31634000, "P_add": 0.43527500, "P_tot": 0.75161500, "QR_share": 0.420880, "thm46_hits": 0, "thm46_viol": 0},
+        "47": {"tot": 200000, "pure_QR": 59649, "add_avoid": 14778, "solved": 125573, "mean_lnM": 27.792492, "P_QR": 0.29824500, "P_add": 0.07389000, "P_tot": 0.37213500, "QR_share": 0.801443, "thm46_hits": 121, "thm46_viol": 0},
+        "59": {"tot": 200000, "pure_QR": 81361, "add_avoid": 45309, "solved": 73330, "mean_lnM": 28.019882, "P_QR": 0.40680500, "P_add": 0.22654500, "P_tot": 0.63335000, "QR_share": 0.642307, "thm46_hits": 0, "thm46_viol": 0},
+        "67": {"tot": 200000, "pure_QR": 54744, "add_avoid": 106549, "solved": 38707, "mean_lnM": 28.147037, "P_QR": 0.27372000, "P_add": 0.53274500, "P_tot": 0.80646500, "QR_share": 0.339407, "thm46_hits": 0, "thm46_viol": 0},
+        "71": {"tot": 200000, "pure_QR": 66308, "add_avoid": 22209, "solved": 111483, "mean_lnM": 28.205024, "P_QR": 0.33154000, "P_add": 0.11104500, "P_tot": 0.44258500, "QR_share": 0.749099, "thm46_hits": 3, "thm46_viol": 0}
+      }
+    },
+    "1e14": {
+      "start": 100000000000000, "n_primes": 100000, "pairs": 1000000, "ln_ln_X": 3.4731, "elapsed_s": 2.483,
+      "moduli": {
+        "7": {"tot": 100000, "pure_QR": 29431, "add_avoid": 0, "solved": 70569, "mean_lnM": 32.795807, "P_QR": 0.29431000, "P_add": 0.00000000, "P_tot": 0.29431000, "QR_share": 1.000000, "thm46_hits": 70569, "thm46_viol": 0},
+        "11": {"tot": 100000, "pure_QR": 32626, "add_avoid": 4582, "solved": 62792, "mean_lnM": 33.247792, "P_QR": 0.32626000, "P_add": 0.04582000, "P_tot": 0.37208000, "QR_share": 0.876854, "thm46_hits": 0, "thm46_viol": 0},
+        "19": {"tot": 100000, "pure_QR": 40152, "add_avoid": 21042, "solved": 38806, "mean_lnM": 33.794336, "P_QR": 0.40152000, "P_add": 0.21042000, "P_tot": 0.61194000, "QR_share": 0.656143, "thm46_hits": 0, "thm46_viol": 0},
+        "23": {"tot": 100000, "pure_QR": 24341, "add_avoid": 1588, "solved": 74071, "mean_lnM": 33.985391, "P_QR": 0.24341000, "P_add": 0.01588000, "P_tot": 0.25929000, "QR_share": 0.938756, "thm46_hits": 4624, "thm46_viol": 0},
+        "31": {"tot": 100000, "pure_QR": 34653, "add_avoid": 13004, "solved": 52343, "mean_lnM": 34.283884, "P_QR": 0.34653000, "P_add": 0.13004000, "P_tot": 0.47657000, "QR_share": 0.727133, "thm46_hits": 0, "thm46_viol": 0},
+        "43": {"tot": 100000, "pure_QR": 28420, "add_avoid": 41808, "solved": 29772, "mean_lnM": 34.611097, "P_QR": 0.28420000, "P_add": 0.41808000, "P_tot": 0.70228000, "QR_share": 0.404682, "thm46_hits": 0, "thm46_viol": 0},
+        "47": {"tot": 100000, "pure_QR": 26756, "add_avoid": 6223, "solved": 67021, "mean_lnM": 34.700045, "P_QR": 0.26756000, "P_add": 0.06223000, "P_tot": 0.32979000, "QR_share": 0.811304, "thm46_hits": 62, "thm46_viol": 0},
+        "59": {"tot": 100000, "pure_QR": 36197, "add_avoid": 21384, "solved": 42419, "mean_lnM": 34.927435, "P_QR": 0.36197000, "P_add": 0.21384000, "P_tot": 0.57581000, "QR_share": 0.628627, "thm46_hits": 0, "thm46_viol": 0},
+        "67": {"tot": 100000, "pure_QR": 24785, "add_avoid": 51034, "solved": 24181, "mean_lnM": 35.054590, "P_QR": 0.24785000, "P_add": 0.51034000, "P_tot": 0.75819000, "QR_share": 0.326897, "thm46_hits": 0, "thm46_viol": 0},
+        "71": {"tot": 100000, "pure_QR": 29553, "add_avoid": 9935, "solved": 60512, "mean_lnM": 35.112577, "P_QR": 0.29553000, "P_add": 0.09935000, "P_tot": 0.39488000, "QR_share": 0.748405, "thm46_hits": 0, "thm46_viol": 0}
+      }
+    },
+    "1e18": {
+      "start": 1000000000000000000, "n_primes": 50000, "pairs": 500000, "ln_ln_X": 3.7244, "elapsed_s": 3.010,
+      "moduli": {
+        "7": {"tot": 50000, "pure_QR": 12939, "add_avoid": 0, "solved": 37061, "mean_lnM": 42.006147, "P_QR": 0.25878000, "P_add": 0.00000000, "P_tot": 0.25878000, "QR_share": 1.000000, "thm46_hits": 37061, "thm46_viol": 0},
+        "11": {"tot": 50000, "pure_QR": 14503, "add_avoid": 2005, "solved": 33492, "mean_lnM": 42.458133, "P_QR": 0.29006000, "P_add": 0.04010000, "P_tot": 0.33016000, "QR_share": 0.878544, "thm46_hits": 0, "thm46_viol": 0},
+        "19": {"tot": 50000, "pure_QR": 17963, "add_avoid": 9909, "solved": 22128, "mean_lnM": 43.004676, "P_QR": 0.35926000, "P_add": 0.19818000, "P_tot": 0.55744000, "QR_share": 0.644482, "thm46_hits": 0, "thm46_viol": 0},
+        "23": {"tot": 50000, "pure_QR": 10707, "add_avoid": 704, "solved": 38589, "mean_lnM": 43.195732, "P_QR": 0.21414000, "P_add": 0.01408000, "P_tot": 0.22822000, "QR_share": 0.938305, "thm46_hits": 2398, "thm46_viol": 0},
+        "31": {"tot": 50000, "pure_QR": 15500, "add_avoid": 6014, "solved": 28486, "mean_lnM": 43.494225, "P_QR": 0.31000000, "P_add": 0.12028000, "P_tot": 0.43028000, "QR_share": 0.720461, "thm46_hits": 0, "thm46_viol": 0},
+        "43": {"tot": 50000, "pure_QR": 12569, "add_avoid": 19760, "solved": 17671, "mean_lnM": 43.821437, "P_QR": 0.25138000, "P_add": 0.39520000, "P_tot": 0.64658000, "QR_share": 0.388784, "thm46_hits": 0, "thm46_viol": 0},
+        "47": {"tot": 50000, "pure_QR": 11636, "add_avoid": 2757, "solved": 35607, "mean_lnM": 43.910385, "P_QR": 0.23272000, "P_add": 0.05514000, "P_tot": 0.28786000, "QR_share": 0.808449, "thm46_hits": 53, "thm46_viol": 0},
+        "59": {"tot": 50000, "pure_QR": 15901, "add_avoid": 9884, "solved": 24215, "mean_lnM": 44.137775, "P_QR": 0.31802000, "P_add": 0.19768000, "P_tot": 0.51570000, "QR_share": 0.616676, "thm46_hits": 0, "thm46_viol": 0},
+        "67": {"tot": 50000, "pure_QR": 11006, "add_avoid": 24424, "solved": 14570, "mean_lnM": 44.264930, "P_QR": 0.22012000, "P_add": 0.48848000, "P_tot": 0.70860000, "QR_share": 0.310641, "thm46_hits": 0, "thm46_viol": 0},
+        "71": {"tot": 50000, "pure_QR": 13003, "add_avoid": 4230, "solved": 32767, "mean_lnM": 44.322917, "P_QR": 0.26006000, "P_add": 0.08460000, "P_tot": 0.34466000, "QR_share": 0.754541, "thm46_hits": 0, "thm46_viol": 0}
+      }
+    }
+  }
+}

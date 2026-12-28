@@ -9,7 +9,7 @@ import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 /-!
 # Formalized Lemmas for the Erdős–Straus Experimental Investigation
 
-Ten theorem families (43 theorems) formalized in Lean 4.36.0 + Mathlib 4:
+Eleven theorem families (47 theorems) formalized in Lean 4.36.0 + Mathlib 4:
 1. Exact validity of Type I and Type II parameterizations over `ℕ` and `ℚ`.
 2. Type II algebraic factorization, Coppersmith linear root `b + c*p = a*v`,
    and the trivial short-vector collapse identity `4*c*d*(y + c*p) - N = 4*c*d*y - 1`.
@@ -36,6 +36,10 @@ Ten theorem families (43 theorems) formalized in Lean 4.36.0 + Mathlib 4:
    `salez_eq2a_sound` complete formal soundness for all 7/7 Salez (2014) equations, and
    `q7_zero_additive_avoidance` proves that for `p ≡ 1 (mod 8)`, any single QNR prime divisor of
    `(7p+1)/4` forces a Type I solution mod 7.
+11. Generalized `<2, 3>` subgroup coverage & `q ≡ 7 (mod 8)` zero additive avoidance (47 theorems total):
+   `two_pow_qnr_coverage`, `two_three_subgroup_coverage`, `two_gen_qr_zero_additive_avoidance`
+   (`2^((q-3)/4) ∣ M` and `¬ (q ∣ M)` force zero additive avoidance when `2` generates `QR_q`),
+   and concrete instantiation `q23_2pow5_zero_additive_avoidance` (`32 ∣ M` for `q = 23`).
 -/
 
 namespace ErdosStraus
@@ -1276,5 +1280,181 @@ theorem q7_zero_additive_avoidance (p : ℕ) (_hp : 0 < p) (hp8 : p % 8 = 1)
             · exact ⟨2, ℓ, by decide, hℓ_pos, h2ℓ, by omega⟩
             · have h3 : ℓ % 7 = 3 := by omega
               exact ⟨1, 2 * ℓ, by decide, by positivity, by simpa using h2ℓ, by omega⟩
+
+/-! ## Family 11: Generalized `<2, 3>` Subgroup Coverage & `q ≡ 7 (mod 8)` Zero Additive Avoidance -/
+
+theorem two_pow_qnr_coverage (q M k j ℓ : ℕ) (_hq : 0 < q)
+    (h2k : 2 ^ k ∣ M) (hj : j ≤ k) (hℓp : ℓ.Prime) (hℓ2 : ℓ ≠ 2) (hℓdvd : ℓ ∣ M)
+    (hhit : (ℓ : ZMod q) = -((2 : ZMod q) ^ j) ∨ (2 : ZMod q) ^ j * (ℓ : ZMod q) = -1) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a * b ∣ M ∧ q ∣ (a + b) := by
+  have h2j_dvd : 2 ^ j ∣ M := dvd_trans (Nat.pow_dvd_pow 2 hj) h2k
+  have hcop : Nat.Coprime (2 ^ j) ℓ := by
+    refine Nat.Coprime.pow_left j ?_
+    refine (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 2)).mpr ?_
+    intro h2ℓ
+    rcases hℓp.eq_one_or_self_of_dvd 2 h2ℓ with h1 | h2
+    · norm_num at h1
+    · exact hℓ2 h2.symm
+  have hprod_dvd : 2 ^ j * ℓ ∣ M := hcop.mul_dvd_of_dvd_of_dvd h2j_dvd hℓdvd
+  rcases hhit with h1 | h2
+  · refine ⟨2 ^ j, ℓ, by positivity, hℓp.pos, hprod_dvd, ?_⟩
+    rw [← ZMod.natCast_eq_zero_iff]
+    push_cast
+    rw [h1, add_neg_cancel]
+  · refine ⟨1, 2 ^ j * ℓ, by decide, Nat.mul_pos (by positivity) hℓp.pos, by simpa using hprod_dvd, ?_⟩
+    rw [← ZMod.natCast_eq_zero_iff]
+    push_cast
+    rw [h2, add_neg_cancel]
+
+theorem two_three_subgroup_coverage (q M k m j r ℓ : ℕ) (_hq : 0 < q)
+    (h2k : 2 ^ k ∣ M) (h3m : 3 ^ m ∣ M) (hj : j ≤ k) (hr : r ≤ m)
+    (hℓp : ℓ.Prime) (hℓ2 : ℓ ≠ 2) (hℓ3 : ℓ ≠ 3) (hℓdvd : ℓ ∣ M)
+    (hhit :
+      (ℓ : ZMod q) = -((2 : ZMod q) ^ j * (3 : ZMod q) ^ r) ∨
+      (2 : ZMod q) ^ j * (3 : ZMod q) ^ r * (ℓ : ZMod q) = -1 ∨
+      (3 : ZMod q) ^ r * (ℓ : ZMod q) = -((2 : ZMod q) ^ j) ∨
+      (2 : ZMod q) ^ j * (ℓ : ZMod q) = -((3 : ZMod q) ^ r)) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a * b ∣ M ∧ q ∣ (a + b) := by
+  have h2j : 2 ^ j ∣ M := dvd_trans (Nat.pow_dvd_pow 2 hj) h2k
+  have h3r : 3 ^ r ∣ M := dvd_trans (Nat.pow_dvd_pow 3 hr) h3m
+  have hcop23 : Nat.Coprime (2 ^ j) (3 ^ r) :=
+    (by decide : Nat.Coprime 2 3).pow j r
+  have hcop2l : Nat.Coprime (2 ^ j) ℓ := by
+    refine Nat.Coprime.pow_left j ?_
+    refine (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 2)).mpr ?_
+    intro h
+    rcases hℓp.eq_one_or_self_of_dvd 2 h with h1 | h2
+    · norm_num at h1
+    · exact hℓ2 h2.symm
+  have hcop3l : Nat.Coprime (3 ^ r) ℓ := by
+    refine Nat.Coprime.pow_left r ?_
+    refine (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 3)).mpr ?_
+    intro h
+    rcases hℓp.eq_one_or_self_of_dvd 3 h with h1 | h3
+    · norm_num at h1
+    · exact hℓ3 h3.symm
+  have h23_dvd : 2 ^ j * 3 ^ r ∣ M := hcop23.mul_dvd_of_dvd_of_dvd h2j h3r
+  have h23l_dvd : 2 ^ j * 3 ^ r * ℓ ∣ M :=
+    (hcop2l.mul_left hcop3l).mul_dvd_of_dvd_of_dvd h23_dvd hℓdvd
+  rcases hhit with h1 | h2 | h3 | h4
+  · refine ⟨2 ^ j * 3 ^ r, ℓ, Nat.mul_pos (by positivity) (by positivity), hℓp.pos, h23l_dvd, ?_⟩
+    rw [← ZMod.natCast_eq_zero_iff]; push_cast; rw [h1, add_neg_cancel]
+  · refine ⟨1, 2 ^ j * 3 ^ r * ℓ, by decide,
+            Nat.mul_pos (Nat.mul_pos (by positivity) (by positivity)) hℓp.pos,
+            by simpa using h23l_dvd, ?_⟩
+    rw [← ZMod.natCast_eq_zero_iff]; push_cast; rw [h2, add_neg_cancel]
+  · refine ⟨2 ^ j, 3 ^ r * ℓ, by positivity, Nat.mul_pos (by positivity) hℓp.pos,
+            by simpa [mul_assoc] using h23l_dvd, ?_⟩
+    rw [← ZMod.natCast_eq_zero_iff]; push_cast; rw [h3, add_neg_cancel]
+  · refine ⟨3 ^ r, 2 ^ j * ℓ, by positivity, Nat.mul_pos (by positivity) hℓp.pos, ?_, ?_⟩
+    · have : 3 ^ r * (2 ^ j * ℓ) = 2 ^ j * 3 ^ r * ℓ := by ring
+      rw [this]; exact h23l_dvd
+    · rw [← ZMod.natCast_eq_zero_iff]; push_cast; rw [h4, add_neg_cancel]
+
+theorem two_gen_qr_zero_additive_avoidance (q M ℓ : ℕ)
+    (hq : q.Prime) (hq8 : q % 8 = 7)
+    (hgen : ∀ x : ZMod q, x ≠ 0 → IsSquare x → ∃ n : ℕ, n < (q - 1) / 2 ∧ (2 : ZMod q) ^ n = x)
+    (h2t : 2 ^ ((q - 3) / 4) ∣ M) (hqndvd : ¬ (q ∣ M))
+    (hℓp : ℓ.Prime) (hℓdvd : ℓ ∣ M) (hqnr : ¬ IsSquare (ℓ : ZMod q)) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a * b ∣ M ∧ q ∣ (a + b) := by
+  have : Fact q.Prime := ⟨hq⟩
+  have hq_ne2 : q ≠ 2 := by omega
+  have h2_sq : IsSquare (2 : ZMod q) := by
+    rw [ZMod.exists_sq_eq_two_iff hq_ne2]
+    right; exact hq8
+  have hℓ2 : ℓ ≠ 2 := by
+    intro h; subst h; exact hqnr h2_sq
+  have hℓ_ne0 : (ℓ : ZMod q) ≠ 0 := by
+    intro h0
+    have hd : q ∣ ℓ := (ZMod.natCast_eq_zero_iff ℓ q).mp h0
+    exact hqndvd (dvd_trans hd hℓdvd)
+  have hneg1_nsq : ¬ IsSquare (-1 : ZMod q) := by
+    rw [ZMod.exists_sq_eq_neg_one_iff]
+    omega
+  have hnegℓ_ne0 : -(ℓ : ZMod q) ≠ 0 := neg_ne_zero.mpr hℓ_ne0
+  have hnegℓ_sq : IsSquare (-(ℓ : ZMod q)) := by
+    have hl_neg1 : legendreSym q (-1) = -1 := by
+      rw [legendreSym.eq_neg_one_iff]
+      simpa using hneg1_nsq
+    have hl_ℓ : legendreSym q (ℓ : ℤ) = -1 := by
+      rw [legendreSym.eq_neg_one_iff]
+      simpa using hqnr
+    have hl_prod : legendreSym q (-(ℓ : ℤ)) = 1 := by
+      have : -(ℓ : ℤ) = (-1) * (ℓ : ℤ) := by ring
+      rw [this, legendreSym.mul, hl_neg1, hl_ℓ]
+      norm_num
+    rw [legendreSym.eq_one_iff] at hl_prod
+    · simpa using hl_prod
+    · simpa using hnegℓ_ne0
+  obtain ⟨n, hn_lt, hn_eq⟩ := hgen (-(ℓ : ZMod q)) hnegℓ_ne0 hnegℓ_sq
+  have h2_ne0 : (2 : ZMod q) ≠ 0 := by
+    intro h0
+    have hd : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp (by simpa using h0)
+    have := Nat.le_of_dvd (by decide) hd
+    omega
+  have hpow_half : (2 : ZMod q) ^ ((q - 1) / 2) = 1 := by
+    rcases h2_sq with ⟨s, hs⟩
+    have hs_ne0 : s ≠ 0 := by intro h; rw [h, mul_zero] at hs; exact h2_ne0 hs
+    have hflt : s ^ (q - 1) = 1 := ZMod.pow_card_sub_one_eq_one hs_ne0
+    have heq2 : (2 : ZMod q) = s ^ 2 := by rw [sq, hs]
+    rw [heq2, ← pow_mul]
+    have hmul : 2 * ((q - 1) / 2) = q - 1 := by omega
+    rw [hmul, hflt]
+  have ht_eq : (q - 1) / 2 = 2 * ((q - 3) / 4) + 1 := by omega
+  by_cases hle : n ≤ (q - 3) / 4
+  · refine two_pow_qnr_coverage q M ((q - 3) / 4) n ℓ hq.pos h2t hle hℓp hℓ2 hℓdvd ?_
+    left
+    have : -(2 : ZMod q) ^ n = -(-(ℓ : ZMod q)) := congrArg Neg.neg hn_eq
+    simpa using this.symm
+  · set j : ℕ := (q - 1) / 2 - n
+    have hj_le : j ≤ (q - 3) / 4 := by omega
+    refine two_pow_qnr_coverage q M ((q - 3) / 4) j ℓ hq.pos h2t hj_le hℓp hℓ2 hℓdvd ?_
+    right
+    calc (2 : ZMod q) ^ j * (ℓ : ZMod q)
+        = -((2 : ZMod q) ^ j * (-(ℓ : ZMod q))) := by ring
+      _ = -((2 : ZMod q) ^ j * (2 : ZMod q) ^ n) := by rw [← hn_eq]
+      _ = -((2 : ZMod q) ^ (j + n)) := by rw [← pow_add]
+      _ = -((2 : ZMod q) ^ ((q - 1) / 2)) := by
+            have : j + n = (q - 1) / 2 := by omega
+            rw [this]
+      _ = -1 := by rw [hpow_half]
+
+theorem q23_2pow5_zero_additive_avoidance (M ℓ : ℕ)
+    (h32 : 32 ∣ M) (h23ndvd : ¬ (23 ∣ M))
+    (hℓp : ℓ.Prime) (hℓdvd : ℓ ∣ M) (hqnr : ¬ IsSquare (ℓ : ZMod 23)) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a * b ∣ M ∧ 23 ∣ (a + b) := by
+  have hgen23 : ∀ x : ZMod 23, x ≠ 0 → IsSquare x → ∃ n : ℕ, n < (23 - 1) / 2 ∧ (2 : ZMod 23) ^ n = x := by
+    rintro x hx ⟨y, hy⟩
+    have hxv : (y.val * y.val) % 23 = 1 ∨ (y.val * y.val) % 23 = 2 ∨ (y.val * y.val) % 23 = 3 ∨
+               (y.val * y.val) % 23 = 4 ∨ (y.val * y.val) % 23 = 6 ∨ (y.val * y.val) % 23 = 8 ∨
+               (y.val * y.val) % 23 = 9 ∨ (y.val * y.val) % 23 = 12 ∨ (y.val * y.val) % 23 = 13 ∨
+               (y.val * y.val) % 23 = 16 ∨ (y.val * y.val) % 23 = 18 := by
+      have hlt : y.val < 23 := y.val_lt
+      have hne : y.val ≠ 0 := by
+        intro h0
+        have hy0 : y = 0 := by exact (ZMod.val_eq_zero y).mp h0
+        rw [hy0, mul_zero] at hy; exact hx hy
+      set v := y.val
+      interval_cases v <;> first | contradiction | decide
+    have hx_cast : x = (((y.val * y.val) % 23 : ℕ) : ZMod 23) := by
+      rw [hy]
+      have h1 : y = ((y.val : ℕ) : ZMod 23) := (ZMod.natCast_zmod_val y).symm
+      conv_lhs => rw [h1]
+      rw [← Nat.cast_mul, ZMod.natCast_mod]
+    rw [hx_cast]
+    rcases hxv with h | h | h | h | h | h | h | h | h | h | h <;> rw [h]
+    · exact ⟨0, by omega, by decide⟩
+    · exact ⟨1, by omega, by decide⟩
+    · exact ⟨8, by omega, by decide⟩
+    · exact ⟨2, by omega, by decide⟩
+    · exact ⟨9, by omega, by decide⟩
+    · exact ⟨3, by omega, by decide⟩
+    · exact ⟨5, by omega, by decide⟩
+    · exact ⟨10, by omega, by decide⟩
+    · exact ⟨7, by omega, by decide⟩
+    · exact ⟨4, by omega, by decide⟩
+    · exact ⟨6, by omega, by decide⟩
+  exact two_gen_qr_zero_additive_avoidance 23 M ℓ (by decide) (by decide) hgen23
+    (by simpa using h32) h23ndvd hℓp hℓdvd hqnr
 
 end ErdosStraus

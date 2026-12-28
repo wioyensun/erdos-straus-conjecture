@@ -78,7 +78,7 @@ private structure WitStats where
   minP    : Nat := 0
   maxP    : Nat := 0
 
-private def checkWitnessFile (path : System.FilePath) (st : WitStats) : IO WitStats := do
+private def checkWitnessFile (path : System.FilePath) (maxN : Nat) (st : WitStats) : IO WitStats := do
   let content ← IO.FS.readFile path
   let lines := content.splitOn "\n"
   let mut first := true
@@ -100,7 +100,7 @@ private def checkWitnessFile (path : System.FilePath) (st : WitStats) : IO WitSt
           cols[3]!.toNat?, cols[4]!.toNat?, cols[5]!.toNat?, cols[6]!.toNat? with
     | some p, some e, typ, some a, some b, some c, some d =>
       let ok :=
-        (p ≤ N_MAX_1E19) &&
+        (p ≤ maxN) &&
         (if typ == "I" then checkTypeI p e a b c d
          else if typ == "II" then checkTypeII p e a b c d
          else false)
@@ -122,14 +122,14 @@ private def checkWitnessFile (path : System.FilePath) (st : WitStats) : IO WitSt
         IO.eprintln s!"WITNESS PARSE FAIL in {path}: {line}"
   return s
 
-private def runWitnessFile (path : System.FilePath) : IO UInt32 := do
+private def runWitnessFile (path : System.FilePath) (maxN : Nat := N_MAX_1E19) : IO UInt32 := do
   let t0 ← IO.monoMsNow
-  let st ← checkWitnessFile path {}
+  let st ← checkWitnessFile path maxN {}
   let t1 ← IO.monoMsNow
   IO.println s!"\{\"mode\":\"witness_file\",\"files\":1,\"passed\":{st.passCnt},\"failed\":{st.failCnt},\"type_I\":{st.t1Cnt},\"type_II\":{st.t2Cnt},\"max_e\":{st.maxE},\"min_p\":{st.minP},\"max_p\":{st.maxP},\"elapsed_ms\":{t1 - t0}}"
   return if st.failCnt == 0 && st.passCnt > 0 then 0 else 1
 
-private def runWitnessDir (dir : System.FilePath) : IO UInt32 := do
+private def runWitnessDir (dir : System.FilePath) (maxN : Nat := N_MAX_1E19) : IO UInt32 := do
   let t0 ← IO.monoMsNow
   let entries ← dir.readDir
   let mut tsvs : Array System.FilePath := #[]
@@ -139,16 +139,24 @@ private def runWitnessDir (dir : System.FilePath) : IO UInt32 := do
   tsvs := tsvs.qsort (fun a b => a.toString < b.toString)
   let mut st : WitStats := {}
   for p in tsvs do
-    st ← checkWitnessFile p st
+    st ← checkWitnessFile p maxN st
   let t1 ← IO.monoMsNow
   IO.println s!"\{\"mode\":\"witnesses_dir\",\"files\":{tsvs.size},\"passed\":{st.passCnt},\"failed\":{st.failCnt},\"type_I\":{st.t1Cnt},\"type_II\":{st.t2Cnt},\"max_e\":{st.maxE},\"min_p\":{st.minP},\"max_p\":{st.maxP},\"elapsed_ms\":{t1 - t0}}"
   return if st.failCnt == 0 && st.passCnt > 0 && tsvs.size > 0 then 0 else 1
 
 def main (args : List String) : IO UInt32 := do
   match args with
-  | ["--certs", p]         => runCerts ⟨p⟩
-  | ["--witness-file", p]  => runWitnessFile ⟨p⟩
-  | ["--witnesses-dir", p] => runWitnessDir ⟨p⟩
+  | ["--certs", p]                         => runCerts ⟨p⟩
+  | ["--witness-file", p]                  => runWitnessFile ⟨p⟩
+  | ["--witness-file", p, "--max-n", nStr] =>
+    match nStr.toNat? with
+    | some n => runWitnessFile ⟨p⟩ n
+    | none   => IO.eprintln s!"Invalid --max-n: {nStr}"; return 2
+  | ["--witnesses-dir", p]                 => runWitnessDir ⟨p⟩
+  | ["--witnesses-dir", p, "--max-n", nStr] =>
+    match nStr.toNat? with
+    | some n => runWitnessDir ⟨p⟩ n
+    | none   => IO.eprintln s!"Invalid --max-n: {nStr}"; return 2
   | _ =>
-    IO.eprintln "Usage: es_verified_checker [--certs <file> | --witness-file <file> | --witnesses-dir <dir>]"
+    IO.eprintln "Usage: es_verified_checker [--certs <file> | --witness-file <file> [--max-n <N>] | --witnesses-dir <dir> [--max-n <N>]]"
     return 2

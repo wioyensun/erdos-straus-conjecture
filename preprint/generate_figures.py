@@ -275,26 +275,51 @@ def make_fig4_trivial_qr_and_crossover(lab: Path, out: Path) -> None:
     ax1.text(0.98, 0.97, "Bar labels: % of failures with " + r"$r \equiv 1\ (\mathrm{mod}\ q)$",
              transform=ax1.transAxes, ha="right", va="top", fontsize=6.4, color=C_SLATE)
 
-    # Panel (b): 10^8 -> 10^11 decay ratio for the 9 active moduli (q=7 noted identically 0)
-    active_sep = [r for r in sep if r["q"] != 7]
-    qs_b = [r["q"] for r in active_sep]
-    dec_qr = [r["decay_QR"] for r in active_sep]
-    dec_add = [r["decay_add"] for r in active_sep]
-    xb = np.arange(len(qs_b))
+    # Panel (b): 10^8 -> 10^18 decay ratio from Stage 22 (5.5M pairs) for the 9 active moduli
+    s22_path = lab / "stage22_additive_crossover.json"
+    if s22_path.exists():
+        s22 = json.loads(s22_path.read_text(encoding="utf-8"))
+        sc8 = s22["scales"]["1e8"]["moduli"]
+        sc18 = s22["scales"]["1e18"]["moduli"]
+        qs_b = [7, 11, 19, 23, 31, 43, 47, 59, 67, 71]
+        qs_b = [q for q in qs_b if q != 7]
+        dec_qr = [sc18[str(q)]["P_QR"] / sc8[str(q)]["P_QR"] for q in qs_b]
+        dec_add = [sc18[str(q)]["P_add"] / sc8[str(q)]["P_add"] for q in qs_b]
+        xb = np.arange(len(qs_b))
 
-    ax2.plot(xb, dec_qr, marker="o", markersize=5.0, linewidth=1.4, color=C_BLUE,
-             label=r"Pure-QR decay $P_{\mathrm{QR}}(10^{11})/P_{\mathrm{QR}}(10^8)$", zorder=4)
-    bars_col = [C_TEAL if da < dq else C_AMBER for da, dq in zip(dec_add, dec_qr)]
-    ax2.bar(xb, dec_add, width=0.52, color=bars_col, alpha=0.82, zorder=3,
-            label=r"Add.-avoid. decay (teal: faster; amber: pre-peak)")
-    ax2.set_xticks(xb)
-    ax2.set_xticklabels([str(q) for q in qs_b])
-    ax2.set_xlabel(r"Active modulus $q \neq 7$ ($q=7$: $P_{\mathrm{add}} \equiv 0$)")
-    ax2.set_ylabel(r"Decay ratio $P(10^{11}) / P(10^{8})$")
-    ax2.set_ylim(0.74, 1.03)
-    ax2.set_title(r"(b) Finite-Size Crossover ($10^8 \to 10^{11}$)")
-    ax2.legend(loc="lower right", fontsize=6.8, frameon=True,
-               facecolor="white", framealpha=0.93, edgecolor=C_LIGHT)
+        ax2.plot(xb, dec_qr, marker="o", markersize=5.0, linewidth=1.4, color=C_BLUE,
+                 label=r"Pure-QR decay $P_{\mathrm{QR}}(10^{18})/P_{\mathrm{QR}}(10^8)$", zorder=4)
+        bars_col = [C_TEAL if da < dq else C_AMBER for da, dq in zip(dec_add, dec_qr)]
+        ax2.bar(xb, dec_add, width=0.52, color=bars_col, alpha=0.82, zorder=3,
+                label=r"Add.-avoid. decay (teal: faster; amber: pre-peak)")
+        ax2.set_xticks(xb)
+        ax2.set_xticklabels([str(q) for q in qs_b])
+        ax2.set_xlabel(r"Active modulus $q \neq 7$ ($q=7$: $P_{\mathrm{add}} \equiv 0$)")
+        ax2.set_ylabel(r"Decay ratio $P(10^{18}) / P(10^{8})$")
+        ax2.set_ylim(0.50, 0.96)
+        ax2.set_title(r"(b) 4-Scale Crossover ($10^8 \to 10^{18}$, 5.5M pairs)")
+        ax2.legend(loc="lower right", fontsize=6.6, frameon=True,
+                   facecolor="white", framealpha=0.93, edgecolor=C_LIGHT)
+    else:
+        active_sep = [r for r in sep if r["q"] != 7]
+        qs_b = [r["q"] for r in active_sep]
+        dec_qr = [r["decay_QR"] for r in active_sep]
+        dec_add = [r["decay_add"] for r in active_sep]
+        xb = np.arange(len(qs_b))
+
+        ax2.plot(xb, dec_qr, marker="o", markersize=5.0, linewidth=1.4, color=C_BLUE,
+                 label=r"Pure-QR decay $P_{\mathrm{QR}}(10^{11})/P_{\mathrm{QR}}(10^8)$", zorder=4)
+        bars_col = [C_TEAL if da < dq else C_AMBER for da, dq in zip(dec_add, dec_qr)]
+        ax2.bar(xb, dec_add, width=0.52, color=bars_col, alpha=0.82, zorder=3,
+                label=r"Add.-avoid. decay (teal: faster; amber: pre-peak)")
+        ax2.set_xticks(xb)
+        ax2.set_xticklabels([str(q) for q in qs_b])
+        ax2.set_xlabel(r"Active modulus $q \neq 7$ ($q=7$: $P_{\mathrm{add}} \equiv 0$)")
+        ax2.set_ylabel(r"Decay ratio $P(10^{11}) / P(10^{8})$")
+        ax2.set_ylim(0.74, 1.03)
+        ax2.set_title(r"(b) Finite-Size Crossover ($10^8 \to 10^{11}$)")
+        ax2.legend(loc="lower right", fontsize=6.8, frameon=True,
+                   facecolor="white", framealpha=0.93, edgecolor=C_LIGHT)
 
     fig.savefig(out / "fig4_trivial_qr_and_crossover.pdf")
     plt.close(fig)

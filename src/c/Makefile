@@ -18,7 +18,9 @@ TARGETS := \
 	build_g9_wheel \
 	stage15_g9_1e19_engine \
 	stage18_hardened_1e19_engine \
-	audit_composite_kills
+	audit_composite_kills \
+	stage21_g10_1e20_engine \
+	stage22_additive_crossover
 
 .PHONY: all stage18-trapv clean
 

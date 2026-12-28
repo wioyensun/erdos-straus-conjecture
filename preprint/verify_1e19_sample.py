@@ -52,6 +52,20 @@ TOP3_UNBOUNDED_TYPE_I = [
     (7667626571138220241, "I", 11, 1, 121951059, 11086460, 172905206757),
 ]
 
+# Top 10 true unbounded joint (Type I + II) survivors <= 10^20 (Stage 21)
+GLOBAL_TOP10_1E20 = [
+    (93111194519588931841, "II", 71, 1, 4848163, 68284, 4801364688006),
+    (235691283578362921, "I", 59, 1, 632696035107, 10723661612, 5494655),
+    (24618534766372816201, "II", 59, 3, 158371572929, 2684263948, 12953995),
+    (48797031179494761601, "II", 59, 3766797, 810264935, 13797148, 3997),
+    (64617688621552717561, "II", 59, 57, 94470305002270055, 1601191610207968, 3),
+    (95967157370280984841, "II", 59, 1, 35543391618622587, 602430366417332, 675),
+    (22631801496585817561, "I", 55, 1, 19594941790696744, 356271668921759, 15881),
+    (48946965195035569561, "I", 55, 2, 42109373, 765625, 7991341635884),
+    (78197293527520273681, "I", 55, 170611, 312674, 8787, 20155594951),
+    (1137144589028115529, "I", 51, 563, 862765, 16928, 29848668341),
+]
+
 
 def is_prime_64(n: int) -> bool:
     """Deterministic Miller-Rabin for all n < 3.317e24 (Sorenson-Webster 2017)."""
@@ -264,10 +278,30 @@ def main() -> None:
         if e > max_e_seen:
             max_e_seen = e
 
+    # 4. Verify embedded Top-10 global 10^20 survivors (Stage 21, incl. > 2^64)
+    for p, typ, e, a, b, c, d in GLOBAL_TOP10_1E20:
+        assert p <= 10**20 and is_prime_64(p) and (p % 840 in MORDELL_840), f"Bad 10^20 prime {p}"
+        x, y, z = reconstruct_xyz(p, typ, e, a, b, c, d)
+        assert verify_es(p, x, y, z), f"10^20 Top-10 witness failed for {p}"
+
+    # 5. Independently solve & verify 50 random Mordell-24 primes in [5e19, 1e20]
+    ps20 = sample_primes_1mod24_range(5 * 10**19, 10**20, 50, args.seed + 1)
+    t20_cnt = {"I": 0, "II": 0}
+    max_e20 = 0
+    for p in ps20:
+        typ, e, a, b, c, d = solve_es_prime(p)
+        x, y, z = reconstruct_xyz(p, typ, e, a, b, c, d)
+        assert verify_es(p, x, y, z), f"10^20 solver witness failed for {p}"
+        t20_cnt[typ] += 1
+        if e > max_e20:
+            max_e20 = e
+
     elapsed = time.perf_counter() - t0
     print(f"GLOBAL_TOP20_1E19     : {len(GLOBAL_TOP20_1E19)}/{len(GLOBAL_TOP20_1E19)} PASS (0 failures)")
     print(f"TOP3_UNBOUNDED_TYPE_I : {len(TOP3_UNBOUNDED_TYPE_I)}/{len(TOP3_UNBOUNDED_TYPE_I)} PASS (0 failures)")
     print(f"RANDOM_SLICE_1E19     : {len(ps)}/{len(ps)} PASS (II={t_cnt['II']}, I={t_cnt['I']}, max_e={max_e_seen}, seed={args.seed})")
+    print(f"GLOBAL_TOP10_1E20     : {len(GLOBAL_TOP10_1E20)}/{len(GLOBAL_TOP10_1E20)} PASS (0 failures)")
+    print(f"RANDOM_SLICE_1E20     : {len(ps20)}/{len(ps20)} PASS (II={t20_cnt['II']}, I={t20_cnt['I']}, max_e={max_e20}, seed={args.seed + 1})")
     print(f"ELAPSED               : {elapsed:.2f}s")
 
 
