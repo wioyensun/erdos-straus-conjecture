@@ -31,7 +31,7 @@ jobs:
 
       - name: Download and verify 522,782-witness archive from Release v1.1.0
         run: |
-          curl -sSfL "https://github.com/wioyensun/erdos-straus-1e19/releases/download/v1.1.0/witnesses_1e19_g9_m31_522782.tar.gz" -o /tmp/witnesses_1e19_g9_m31_522782.tar.gz
+          curl -sSfL "https://github.com/wioyensun/erdos-straus-conjecture/releases/download/v1.1.0/witnesses_1e19_g9_m31_522782.tar.gz" -o /tmp/witnesses_1e19_g9_m31_522782.tar.gz
           echo "db2edb2635095f4a15230f9b451338f68d22a75a0e963c5b3eb70a05569030ef  /tmp/witnesses_1e19_g9_m31_522782.tar.gz" | sha256sum -c -
 
       - name: Run reproduce.py full verification suite

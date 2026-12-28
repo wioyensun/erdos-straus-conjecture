@@ -94,7 +94,7 @@ def record(results: list[tuple[str, str, str]], name: str, status: str, detail: 
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Cross-platform reproducibility suite for erdos-straus-1e19")
+    ap = argparse.ArgumentParser(description="Cross-platform reproducibility suite for erdos-straus-conjecture")
     ap.add_argument("--quick", action="store_true", help="Run standard verification suite (default)")
     ap.add_argument("--witnesses-dir", type=str, default=None, help="Path to extracted 200 witness TSV files")
     ap.add_argument("--witnesses-archive", type=str, default=None, help="Path to witnesses_1e19_g9_m31_522782.tar.gz")

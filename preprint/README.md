@@ -1,7 +1,7 @@
 # Erdős–Straus Conjecture Preprint Bundle (v1.2.0)
 
 **Author:** 严伟 (Wei Yan) · `wioyensun@gmail.com`  
-**Repository:** <https://github.com/wioyensun/erdos-straus-1e19>
+**Repository:** <https://github.com/wioyensun/erdos-straus-conjecture>
 
 Standalone A4 LaTeX preprint and Lean 4 formal artifact package covering:
 1. **Lean 4.36.0 Formalization (`58/58` zero-`sorry` theorems)**: `47` Mathlib 4 lemmas (Mordell-24 prime reduction, all `7/7` Salez equations, Bradford `f(p)`, engine invariants, 2–3 QR conspiracy, generalized `<2, 3>` subgroup & `q ≡ 7 (mod 8)` zero additive-avoidance theorems, `q = 23` `32 ∣ M` instance) + `11` zero-Mathlib constructive executable soundness theorems compiled directly to native `es_verified_checker` (`41 ms` infinite-class cert audit + `3.6 s` full `10^19` witness check + `18.8 s` full `10^20` witness check).

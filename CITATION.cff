@@ -16,8 +16,8 @@ authors:
   - family-names: "Yan"
     given-names: "Wei"
     email: "wioyensun@gmail.com"
-repository-code: "https://github.com/wioyensun/erdos-straus-1e19"
-url: "https://github.com/wioyensun/erdos-straus-1e19"
+repository-code: "https://github.com/wioyensun/erdos-straus-conjecture"
+url: "https://github.com/wioyensun/erdos-straus-conjecture"
 license: "MIT"
 keywords:
   - "Erdos-Straus conjecture"

@@ -1,12 +1,12 @@
 # Erdős–Straus Conjecture Research Project / 埃尔德什–施特劳斯猜想研究项目
 
-[![Linux Reproducibility CI](https://github.com/wioyensun/erdos-straus-1e19/actions/workflows/reproduce.yml/badge.svg)](https://github.com/wioyensun/erdos-straus-1e19/actions/workflows/reproduce.yml)
+[![Linux Reproducibility CI](https://github.com/wioyensun/erdos-straus-conjecture/actions/workflows/reproduce.yml/badge.svg)](https://github.com/wioyensun/erdos-straus-conjecture/actions/workflows/reproduce.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25713257.svg)](https://doi.org/10.5281/zenodo.25713257)
 
 **[English](#english) | [简体中文](#简体中文)**
 
 **Author / 作者**: Wei Yan (严伟) · `wioyensun@gmail.com`  
-**Repository / 公开仓库**: <https://github.com/wioyensun/erdos-straus-1e19>  
+**Repository / 公开仓库**: <https://github.com/wioyensun/erdos-straus-conjecture>  
 **Zenodo Concept DOI**: [`10.5281/zenodo.25713257`](https://doi.org/10.5281/zenodo.25713257)
 
 ---
@@ -24,7 +24,7 @@ This project integrates **Lean 4.36.0** formal verification (**`58/58`** zero-`s
 ### Repository Layout
 
 ```text
-erdos-straus-1e19/
+erdos-straus-conjecture/
 ├── reproduce.py               # Cross-platform one-command verifier (stdlib-only Python 3, Win/Linux/macOS)
 ├── requirements.txt           # Pinned Python dependencies for analysis, plotting, and preprint build
 ├── CITATION.cff               # CFF 1.2.0 citation metadata (linked to Zenodo Concept DOI)
@@ -114,7 +114,7 @@ $$
 ### 目录结构
 
 ```text
-erdos-straus-1e19/
+erdos-straus-conjecture/
 ├── reproduce.py               # 跨平台一键复现验证入口（纯 Python 3 标准库，Windows / Linux / macOS）
 ├── requirements.txt           # 全部研究与分析脚本的 Python 依赖版本锁定
 ├── CITATION.cff               # CFF 1.2.0 引用元数据（已挂接 Zenodo Concept DOI）
