@@ -1,6 +1,7 @@
 # 埃尔德什–施特劳斯猜想研究项目
 
 [![Linux Reproducibility CI](https://github.com/wioyensun/erdos-straus-1e19/actions/workflows/reproduce.yml/badge.svg)](https://github.com/wioyensun/erdos-straus-1e19/actions/workflows/reproduce.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25713257.svg)](https://doi.org/10.5281/zenodo.25713257)
 
 **作者**：严伟 (Wei Yan) · `wioyensun@gmail.com`  
 **公开仓库**：<https://github.com/wioyensun/erdos-straus-1e19>
@@ -79,4 +80,4 @@ python preprint/generate_figures.py
 
 - **代码、Lean 4 证明与脚本**：采用 [MIT License](LICENSE)；**预印本手稿与图表**：CC-BY 4.0。
 - 本地 `archive_runtime/`（`.bin` 进度轮、`.exe`、分片日志）已通过 `.gitignore` 自动排除；仅靠 `src/c/build_g9_wheel.c` 本地即可重建 `.bin` 进度轮。
-- 后续可在 GitHub Release 上挂载 **Zenodo** 自动生成永久 DOI，便于 arXiv `math.NT` 与期刊引用。
+- **Zenodo 永久 DOI**：Concept DOI（指向最新版本）[`10.5281/zenodo.25713257`](https://doi.org/10.5281/zenodo.25713257) ｜ `v1.2.1` Version DOI [`10.5281/zenodo.25713258`](https://doi.org/10.5281/zenodo.25713258)（归档页：<https://zenodo.org/records/25713258>）。
