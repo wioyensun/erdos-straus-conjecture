@@ -20,7 +20,8 @@ TARGETS := \
 	stage18_hardened_1e19_engine \
 	audit_composite_kills \
 	stage21_g10_1e20_engine \
-	stage22_additive_crossover
+	stage22_additive_crossover \
+	stage23_g10_doublecheck_engine
 
 .PHONY: all stage18-trapv clean
 
