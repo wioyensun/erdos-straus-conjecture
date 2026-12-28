@@ -1,0 +1,30 @@
+{
+  "title": "Verified Computation to 10^20, Lean 4 Formalization, Lattice Phase Transitions, and Two-Track Quadratic-Residue Obstructions for the Erdős–Straus Conjecture",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Yan, Wei"
+    }
+  ],
+  "description": "<p>Computational, formal, and structural investigation of the open Erd&#337;s&ndash;Straus conjecture (4/n = 1/x + 1/y + 1/z in positive integers for all n &ge; 2). Contains: (1) 58 zero-sorry Lean 4.36.0 theorems (47 Mathlib 4 theorems + 11 zero-Mathlib constructive soundness theorems compiled to the native <code>es_verified_checker</code> binary in <code>lean4/</code>); (2) cross-platform 64/128-bit multi-threaded C sieves including streaming G<sub>10</sub>(31, 47) and the 5.5M-pair crossover engine (<code>src/c/</code>); (3) resumable Python orchestrators, anatomy scripts, and reproducible entry point (<code>src/python/</code>, <code>reproduce.py</code>); (4) aggregated JSON/CSV/TSV datasets including 9,859 composite infinite-class certificates (<code>data/</code>); and (5) the 13-page A4 preprint manuscript, LaTeX source, vector figures, and sampling verifier (<code>preprint/</code>).</p><p>Verified milestones: heterogeneous double-checked G<sub>9</sub>(47)/G<sub>9</sub>(31) verification to 10<sup>19</sup> (298,983,494 identical squares skipped; 9,859/9,859 infinite-class certificates and 522,782/522,782 witnesses Lean-verified); streaming G<sub>10</sub>(31, 47) hybrid 64/128-bit verification to 10<sup>20</sup> (21.16 h, zero unresolved, 3,825,584/3,825,584 surviving witnesses Lean-verified in 18.80 s, 3,094,080 exceeding 2<sup>64</sup>); 5-scale (10<sup>10</sup>&ndash;10<sup>20</sup>) titan QR/CRT invariance; Coppersmith/LLL trivial collapse and &rho; = 1 phase cliff; zero-parameter Landau&ndash;Ramanujan density and 5,500,000-pair (10<sup>8</sup> &rarr; 10<sup>18</sup>) two-track crossover.</p>",
+  "keywords": [
+    "Erdos-Straus conjecture",
+    "number theory",
+    "modular sieves",
+    "Lean 4",
+    "formal verification",
+    "Coppersmith method",
+    "quadratic residues",
+    "Landau-Ramanujan density",
+    "experimental mathematics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/wioyensun/erdos-straus-1e19",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
