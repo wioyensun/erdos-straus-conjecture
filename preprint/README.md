@@ -10,9 +10,11 @@ Standalone A4 LaTeX preprint and Lean 4 formal artifact package covering:
 4. **Zero-Parameter QR Density & `5.5M`-Pair `10^8 → 10^18` Two-Track Crossover**: `C_q^{M24} / sqrt(ln M_q)` (`0.9836–1.0407` at `10^14`), two-track `P_tot` (`0.9795–1.0913` at `10^11`), and 16-core C `5,500,000`-pair crossover (`q = 23, 47, 71` all crossing below pure-QR decay by `10^18`; `0` violations of Theorem `#46`).
 
 ## Contents
-- `erdos_straus_preprint.tex` — Complete A4 LaTeX manuscript (`v1.2.0`)
+- `erdos_straus_preprint.tex` — Complete A4 LaTeX manuscript (`v1.2.0`, English)
+- `erdos_straus_preprint_zh.tex` — Complete A4 XeLaTeX manuscript (`v1.2.0`, Simplified Chinese / 简体中文版)
 - `references.bib` — Verified BibTeX bibliography (15 entries)
-- `erdos_straus_preprint.pdf` — Compiled A4 PDF preprint
+- `erdos_straus_preprint.pdf` — Compiled A4 PDF preprint (English)
+- `erdos_straus_preprint_zh.pdf` — Compiled A4 PDF preprint (Simplified Chinese / 简体中文版)
 - `figures/fig{1..4}*.pdf` — 4 publication-grade vector PDF figures (Fig. 4b updated to `10^8 → 10^18` 5.5M-pair crossover)
 - `generate_figures.py` — Script that builds all 4 vector PDFs from `../data/`
 - `verify_1e19_sample.py` — Zero-dependency Python 3 stdlib spot-check verifier (`10^19` Top 20 + Type-I overrides + 200 random `[5e18, 1e19]` + `10^20` Top 10 + 50 random `[5e19, 1e20]`, runs in `0.40 s`)
@@ -27,4 +29,4 @@ Standalone A4 LaTeX preprint and Lean 4 formal artifact package covering:
 
 ## Rebuild Instructions
 - Windows PowerShell: `.\build.ps1`
-- Unix/Make: `make pdf`
+- Unix/Make: `make pdf` (English) | `make pdf-zh` (Simplified Chinese via `xelatex` + `bibtex`)

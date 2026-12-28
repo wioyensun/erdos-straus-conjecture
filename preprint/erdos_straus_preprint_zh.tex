@@ -1,0 +1,574 @@
+\documentclass[a4paper,10.5pt,UTF8]{ctexart}
+
+\usepackage[a4paper,margin=2.05cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,
+            linkcolor=NavyBlue,
+            citecolor=TealGreen,
+            urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{003366}
+\definecolor{TealGreen}{HTML}{0E6B62}
+\definecolor{SlateGray}{HTML}{475569}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+\definecolor{CodeBorder}{HTML}{CBD5E1}
+
+\lstdefinestyle{pypaper}{
+  language=Python,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{CodeBorder},
+  framerule=0.5pt,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{NavyBlue}\bfseries,
+  commentstyle=\color{SlateGray}\itshape,
+  stringstyle=\color{TealGreen},
+  numbers=left,
+  numberstyle=\tiny\color{SlateGray},
+  numbersep=7pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  aboveskip=6pt,
+  belowskip=6pt,
+  xleftmargin=14pt,
+  framexleftmargin=10pt
+}
+
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\appendixname}{附录}
+\renewcommand{\lstlistingname}{清单}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateGray} 埃尔德什--施特劳斯猜想：$10^{20}$ 可审计验证、Lean~4、格相变与二次剩余障碍}
+\fancyhead[R]{\footnotesize\color{SlateGray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+
+\newcommand{\ES}{\mathrm{ES}}
+\newcommand{\QR}{\mathrm{QR}}
+\newcommand{\QNR}{\mathrm{QNR}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{\textbf{埃尔德什--施特劳斯猜想的 $10^{20}$ 可审计验证、\\
+Lean~4 形式化、格相变与双轨二次剩余障碍分析}}
+
+\author{严伟（Wei Yan）\\
+\small\texttt{wioyensun@gmail.com}\\
+\small\url{https://github.com/wioyensun/erdos-straus-conjecture} $\;\cdot\;$
+DOI: \href{https://doi.org/10.5281/zenodo.25713257}{\texttt{10.5281/zenodo.25713257}}}
+
+\date{2026年12月（简体中文版，对应预印本 v1.2.0）}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文围绕开放问题\textbf{埃尔德什--施特劳斯猜想}（对任意整数 $n \ge 2$，均存在正整数 $x, y, z$ 使得 $4/n = 1/x + 1/y + 1/z$），汇报一项由四个相互支撑板块构成的计算数论、形式化验证与结构分析研究。第一，我们在 \textbf{Lean~4.36.0} 中构建了 $58$ 条零 \texttt{sorry} 定理，全部严格落在标准公理白名单 $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$ 内：包括一个含 $47$ 条定理的 Mathlib~4 定理库（其中 $7$ 条仅依赖 \texttt{propext}，$1$ 条为零公理定理），形式化闭合了 Mordell-24 素数归约、全部 $7/7$ 条 Salez~(2014) 模方程、Bradford~\cite{bradford2024} 解计数映射、筛引擎不变式、$2$--$3$ 二次剩余共谋，以及针对全部满足 $q \equiv 7 \pmod 8$ 且 $2$ 生成 $\QR_q$ 的素数 $q$ 的推广 $\langle 2,3\rangle$-子群零加法规避定理；另含一个零 Mathlib 的纯 \texttt{Init} 构造性内核（$11$ 条可执行健全性定理），直接编译为原生二进制校验器（\texttt{es\_verified\_checker}）。第二，利用异构第 $9$ 级 CRT 进度轮 $G_9(47)$ 与 $G_9(31)$ 独立完成 $[2, 10^{19}]$ 双轮全量验证（耗时 $3.27\,\mathrm{h}$ 与 $3.24\,\mathrm{h}$，跳过的完全平方数逐位相等为 $298{,}983{,}494$，$9{,}859/9{,}859$ 条合数无穷剩余类证书与 $522{,}782/522{,}782$ 条见证通过 Lean~4 原生校验），并进一步基于流式第 $10$ 级进度轮 $G_{10}(31,47)$ 与 $64/128$ 位混合引擎完成 $[2, 10^{20}]$ 全量验证（耗时 $21.16\,\mathrm{h}$，平均速率 $1.313 \times 10^{15}$ ints/s，$0$ 未解），由 Lean~4 原生校验器在 $18.80\,\mathrm{s}$ 内独立复核全部 $3{,}825{,}584/3{,}825{,}584$（$100.000\%$）条幸存素数见证（其中 $3{,}094{,}080$ 条严格超过 $2^{64}$）；对前 $9$ 名最硬幸存素数的无界联合解剖（冠军 $p = 93{,}111{,}194{,}519{,}588{,}931{,}841$，$\min e = 71$）证实了横跨 $10^{10}\text{--}10^{20}$ 五个数量级的 QR/CRT 障碍结构不变性。第三，在 Type~II 因子的 Coppersmith/LLL 建模中，我们揭示了平凡短向量坍缩恒等式 $4cd(y+cp)-N = 4cdy-1$，并在反坍缩窗口内实现了 $a=1$ 实例 $11/12$ 的恢复率及 $\rho=1$ 处的锐利相变悬崖（$9/10$ 对 $0/10$）。第四，我们提出零参数 Landau--Ramanujan 密度预测（$10^{14}$ 处观测/预测比 $0.9836\text{--}1.0407$）与统一双轨模型（$10^{11}$ 处总失效率比 $0.9795\text{--}1.0913$），并在 $16$ 核 C 中将有限尺度交叉实验扩展至 $5{,}500{,}000$ 对 $(p,q)$（$10^8 \to 10^{18}$），证实全部三个 $q \equiv 7 \pmod 8$ 模数（$23, 47, 71$）的加法规避失效率已率先快于纯 QR 轨道衰减。全文严格区分无条件 Lean~4 机器证明定理、经审计计算结果与条件启发式模型，并如实记录开放解析障碍与硬件/提取信任边界。
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 11D68, 11Y55, 11N36, 11Y16, 68V20.\\
+\textbf{关键词：} 埃尔德什--施特劳斯猜想；模筛法；Lean~4 形式化验证；Coppersmith 方法；二次剩余；Landau--Ramanujan 密度。
+
+\section{引言与核心贡献概述}
+
+埃尔德什--施特劳斯猜想~\cite{erdos1950} 断言：对每个整数 $n \ge 2$，均存在正整数 $x, y, z$ 满足
+\begin{equation}\label{eq:es}
+  \frac{4}{n} = \frac{1}{x} + \frac{1}{y} + \frac{1}{z},
+  \qquad\text{等价于}\qquad
+  4xyz = n(xy + xz + yz).
+\end{equation}
+记 $\ES(n)$ 表示方程~\eqref{eq:es} 在正整数域上的可解性。经典模归约结论（如 Mordell~\cite{mordell1967}）将潜在反例限制在满足 $p \equiv 1 \pmod{24}$ 的素数（进一步可收紧至模 $840$ 的六个二次非剩余类 $\{1, 121, 169, 289, 361, 529\}$）。对任意奇素数 $p$，其每一组解均可归入以下两族标准参数形式之一~\cite{rosati1954,yamamoto1965,elsholtz2013}：
+\begin{align}
+  \text{Type~I:}&\quad 4abd = pe + 1,\;\; a + b = ce,
+    && (x,y,z) = (dca,\, dcb,\, pabd), \label{eq:t1}\\
+  \text{Type~II:}&\quad 4abd = p + e,\;\; a + b = ce,
+    && (x,y,z) = (dab,\, pdca,\, pdcb). \label{eq:t2}
+\end{align}
+
+计算验证边界历史上由 Swett~\cite{swett1999} 推进至 $10^{14}$，Salez~\cite{salez2014} 提出完整的七条模方程并推进至 $10^{17}$，Mihnea 与 Dumitru~\cite{mihnea2025} 基于第 $8$ 级进度轮 $G_8$ 推进至 $10^{18}$。在解析数论方面，Vaughan~\cite{vaughan1970} 证明了例外集合密度为零，Elsholtz 与 Tao~\cite{elsholtz2013} 给出了解计数函数 $f(p)$ 关于 $(\ln p)^3$ 量级的锐利上界与均值界。
+
+本文凝练了一项系统性实验与形式化研究中的四项核心贡献，表~\ref{tab:overview} 总结了各支柱的关键结论及其严格的认识论/证据状态。
+
+\begin{table}[htbp]
+\centering
+\caption{四项核心贡献与严格证据状态汇总。}
+\label{tab:overview}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{7.4cm}l@{}}
+\toprule
+\textbf{研究支柱} & \textbf{核心结果} & \textbf{证据状态} \\
+\midrule
+Lean~4 形式化验证 & $58/58$ 零 \texttt{sorry} 定理：$47$ 条 Mathlib~4 引理（Mordell-24、全部 $7/7$ Salez 方程、$2$--$3$ QR 共谋、推广 $\langle 2,3\rangle$ 与 $q \equiv 7\pmod 8$ 定理）+ $11$ 条零 Mathlib 可执行健全性定理（编译为原生 \texttt{es\_verified\_checker}） & 无条件（机器内核证明） \\
+\addlinespace[2pt]
+$10^{19}$--$10^{20}$ 验证 & $G_9(47)/G_9(31)$ 双轮 $10^{19}$ 复核（逐位相同 $298{,}983{,}494$ 平方；$9{,}859/9{,}859$ 无穷剩余类证书与 $522{,}782/522{,}782$ 见证 Lean PASS）；流式 $G_{10}(31,47)$ 全量 $10^{20}$（$21.16\,\mathrm{h}$，$1.313{\times}10^{15}$ ints/s，$0$ 未解，$3{,}825{,}584/3{,}825{,}584$ Lean PASS，$18.80\,\mathrm{s}$） & 经审计计算（非 ECC 主机） \\
+\addlinespace[2pt]
+Coppersmith/LLL & 揭示平凡坍缩恒等式、反坍缩窗口（$a=1$ 恢复 $11/12$）与锐利 $\rho=1$ 相变悬崖（$9/10$ 对 $0/10$） & 定理 + 实证（$n=32$） \\
+\addlinespace[2pt]
+QR 与双轨模型 & 零参数 $C_q^{\mathrm{M24}}/\sqrt{\ln M_q}$（$10^{14}$ 处 $0.984\text{--}1.041$）；双轨 $P_{\mathrm{tot}}$（$10^{11}$ 处 $0.980\text{--}1.091$）；$\ell_{\min}(q)$ 锁死与平凡 QR 厚尾消解 & 精确子定律 + 启发式模型 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{完整的 Lean~4.36.0 形式化体系（58 条定理）}
+
+配套源码 \texttt{artifacts/erdos\_straus\_lemmas.lean}（$1{,}460+$ 行）已在 Lean~4.36.0 + Mathlib~4 下通过自动化静态审计与内核检查，正式回执见 \texttt{artifacts/lean4\_receipt.json}（\texttt{passed: true}，\texttt{trials: 47}，耗时 $22.04\,\mathrm{s}$）。全文件不含任何 \texttt{sorry}、\texttt{admit}、\texttt{unsafe}、\texttt{native\_decide} 或自定义公理。每一条定理均严格仅依赖标准公理白名单 $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$ 的子集；其中 $7$ 条仅依赖 $[\texttt{propext}]$，\texttt{sieve\_partition\_soundness} 为零公理定理（$[\,]$）。
+
+表~\ref{tab:lean} 列出了全部十一族形式化定理。
+
+\begin{table}[htbp]
+\centering
+\caption{\texttt{erdos\_straus\_lemmas.lean} 中的十一族定理（共 $47$ 条）。}
+\label{tab:lean}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cp{3.4cm}p{9.3cm}c@{}}
+\toprule
+\textbf{族} & \textbf{主题} & \textbf{代表定理名称} & \textbf{数量} \\
+\midrule
+1 & Type~I / II 合法性（$\N, \Q$） & \texttt{typeI\_valid\_nat/rat}, \texttt{typeII\_valid\_nat/rat} & 4 \\
+2 & 因式分解与坍缩 & \texttt{typeII\_factorization\_identity}, \texttt{coppersmith\_linear\_root}, \texttt{trivial\_collapse\_identity} & 3 \\
+3 & Coppersmith 相变界 & \texttt{coppersmith\_phase\_boundary}, \texttt{coppersmith\_a1\_strict\_in\_bound} & 2 \\
+4 & Legendre 排斥（$d=1$） & \texttt{legendre\_repulsion\_d1}, \texttt{class\_R\_no\_d1\_solution} & 2 \\
+5 & 第 1/2 层筛规则 & \texttt{salez\_l1\_filter\_sound}, \texttt{salez\_l2\_type1/2\_sound} & 3 \\
+6 & 奇偶性、QR 与互反律 & \texttt{qr\_subgroup\_sum\_obstruction}, \texttt{typeI\_Mq\_always\_square}, \texttt{qr\_reciprocity\_lockin}, \texttt{composite\_e\_qr\_obstruction} & 7 \\
+7 & Salez (1c,2b--2d) 与 Bradford & \texttt{rosati\_typeI\_valid\_nat}, \texttt{salez\_eq\{1c,2b,2c,2d\}\_sound}, \texttt{bradford\_type\{I,II\}\_sound} & 7 \\
+8 & 筛与引擎不变式 & \texttt{es\_mul/square\_reduction\_nat}, \texttt{word\_or\_shift\_identity}, \texttt{sieve\_partition\_soundness}\,$^{(*)}$, \texttt{barrett\_mod\_exact} & 5 \\
+9 & $2$--$3$ 二次剩余共谋 & \texttt{two\_qr\_conspiracy}, \texttt{three\_qr\_conspiracy}, \texttt{pure\_qr\_complete\_obstruction} & 3 \\
+10 & Mordell-24、Salez-7、$q=7$ & \texttt{es\_reduces\_to\_primes}, \texttt{es\_not\_1mod24}, \texttt{erdos\_straus\_reduces\_to\_primes\_1mod24}, \texttt{salez\_eq\{1a,1b,2a\}\_sound}, \texttt{q7\_zero\_additive\_avoidance} & 7 \\
+11 & $\langle 2,3\rangle$ 与 $q{\equiv}7$~(8) 零加法 & \texttt{two\_pow\_qnr\_coverage}, \texttt{two\_three\_subgroup\_coverage}, \texttt{two\_gen\_qr\_zero\_additive\_\allowbreak avoidance}, \texttt{q23\_2pow5\_zero\_additive\_\allowbreak avoidance} & 4 \\
+\midrule
+\multicolumn{3}{r}{\textbf{验证通过定理总数（零 \texttt{sorry}，仅标准公理白名单）}} & \textbf{47} \\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize $^{(*)}$ 零公理（$[\,]$）。第 1、2、7、8 族中另有七条定理仅依赖 $[\texttt{propext}]$。}
+\end{tabular}
+\end{table}
+
+以下突出展示在第 6、9、10、11 族中无条件证出的五条核心结构结果：
+
+\begin{theorem}[完备 Mordell-24 归约；Lean \#37--\#39]\label{thm:m24}
+对任意 $N \in \N$，若对每个满足 $p \le N$ 且 $p \equiv 1 \pmod{24}$ 的素数 $p$ 均有 $\ES(p)$ 成立，则对一切整数 $2 \le n \le N$ 均有 $\ES(n)$ 成立。
+\end{theorem}
+
+\begin{theorem}[$M_q$ 恒平方性与纯 QR 障碍；Lean \#18、\#19、\#36]\label{thm:pureqr}
+设 $q \equiv 3 \pmod 4$ 为素数。
+\begin{enumerate}[label=(\alph*)]
+  \item 若 $4M_q = pq + 1$，则 $M_q \not\equiv 0 \pmod q$ 且 $M_q$ 恒为模 $q$ 的二次剩余，即 $\leg{M_q}{q} = +1$。由此，计重数的 $\QNR_q$ 素因子总个数 $\Omega_{\QNR}(M_q)$ 恒为偶数。
+  \item 若 $M$ 的每个素因子 $\ell \mid M$ 均满足 $\ell \neq q$ 且 $\leg{\ell}{q} = +1$，则不存在正整数 $a, b$ 同时满足 $ab \mid M$ 与 $q \mid (a + b)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$2$--$3$ 二次剩余共谋；Lean \#34--\#35]\label{thm:conspiracy}
+设 $q \ge 5$ 为满足 $q \equiv 3 \pmod 4$ 的素数，且 $p \equiv 1 \pmod{24}$。记 $M_q = (pq+1)/4$ 与 $K_q = (p+q)/4$，则有：
+\begin{align*}
+  2 \mid M_q &\iff 2 \mid K_q \iff q \equiv 7 \pmod{8} \implies \leg{2}{q} = +1, \\
+  3 \mid M_q &\iff 3 \mid K_q \iff q \equiv 2 \pmod{3} \implies \leg{3}{q} = +1.
+\end{align*}
+\end{theorem}
+
+\begin{theorem}[模 $7$ 零加法规避；Lean \#43]\label{thm:q7}
+设 $p \equiv 1 \pmod{8}$ 且 $M_7 = (7p+1)/4$。对\emph{任意}满足 $\ell \mid M_7$ 且 $\leg{\ell}{7} = -1$ 的素数 $\ell$，均存在正整数 $a, b$ 使得 $ab \mid M_7$ 且 $7 \mid (a+b)$。因此，当 $q = 7$ 时，Type~I 模 $7$ 失效当且仅当 $M_7$ 为纯 $\QR_7$。
+\end{theorem}
+
+\begin{proof}[证明思路]
+由定理~\ref{thm:conspiracy} 可知 $2 \mid M_7$。因为 $\leg{2}{7} = +1$ 且 $7 \nmid M_7$，必有 $\ell \neq 2$，从而 $2\ell \mid M_7$。由 $2$ 在模 $7$ 下生成的循环子群为 $\{1, 2, 4\} = \QR_7$，故对三个非剩余类 $\ell \equiv 6, 5, 3 \pmod 7$，分别取 $(a,b) = (1,\ell)$、$(2,\ell)$ 与 $(1,2\ell)$ 即可同时满足 $ab \mid M_7$ 与 $7 \mid (a+b)$。
+\end{proof}
+
+\begin{theorem}[推广零加法规避；Lean \#44--\#47]\label{thm:gen2}
+设素数 $q$ 满足 $q \equiv 7 \pmod 8$ 且 $2$ 生成 $\QR_q$（例如 $q \in \{7, 23, 47, 71, \dots\}$）。若 $2^{(q-3)/4} \mid M$ 且 $q \nmid M$，则对\emph{每个}满足 $\ell \mid M$ 且 $\leg{\ell}{q} = -1$ 的素数 $\ell$，均存在正整数 $a, b$ 满足 $ab \mid M$ 与 $q \mid (a+b)$。特别地，对于 $q = 23$，$32 \mid M$ 且 $23 \nmid M$ 强制零加法规避（Lean~\#47）。
+\end{theorem}
+
+此外，七条定理 \texttt{salez\_eq1a\_sound}、\texttt{salez\_eq1b\_sound}、\texttt{salez\_eq1c\_sound}、\texttt{salez\_eq2a\_\allowbreak sound}、\texttt{salez\_eq2b\_sound}、\texttt{salez\_eq2c\_sound} 与 \texttt{salez\_eq2d\_sound} 在 $\N$ 上闭合了 Salez~(2014) 全部七条模方程的健全性证明。
+
+\subsection*{可执行原生校验器（\texttt{VerifiedChecker.Kernel}，11 条定理）}
+
+为将见证复核与合数证书审计直接纳入 Lean~4 信任基，零 Mathlib 的独立工具包 \texttt{artifacts/\allowbreak verified\_\allowbreak checker/} 实现了一个纯 \texttt{Init} 构造性内核（\texttt{Kernel.lean}），可通过 \texttt{lake build} 直接编译为原生二进制文件 \texttt{es\_verified\_\allowbreak checker.exe}（$5.15\,\mathrm{MB}$）。全包不含任何 \texttt{sorry}、\texttt{admit}、\texttt{unsafe}、\texttt{native\_decide} 或自定义公理。全部 $11$ 条导出健全性定理——覆盖 Type~I、Type~II、原始 $\ES$、七条 Salez 方程（\texttt{1a}--\texttt{2d}）及统一调度器 \texttt{checkCert\_sound}——均严格仅依赖 $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$（见 \texttt{verified\_checker\_\allowbreak receipt.json}）。关键在于，通过对每个约数做互素分解 $k = k_1 k_2$（$k_1 \mid 24$，$k_2 \mid d$，$\gcd(k_1,k_2)=1$），校验器能够直接认证整条\emph{无穷}剩余类：
+\[
+  \texttt{checkCert}\;\mathit{eq}\;d\;\mathit{rem}\;p_1\;p_2\;p_3\;p_4 = \texttt{true}
+  \;\Longrightarrow\;
+  \forall p > 0,\; (p \bmod 24 = 1 \wedge p \bmod d = \mathit{rem}) \to \ES(p).
+\]
+
+\section{$10^{20}$ 可审计验证（含 $10^{19}$ 双轮异构复核）}
+
+\subsection{异构 $G_9$ 进度轮与四路融合 Word-OR 架构}
+
+Salez~\cite{salez2014} 引入了完整的 $7$ 方程模筛集合 $S_m$，并构建 CRT 进度轮 $G_7 = 892{,}371{,}480$（$|R_7| = 147{,}348$，平均步长 $g_7 = 6{,}056.2$）。Mihnea 与 Dumitru~\cite{mihnea2025} 将其推进至 $G_8(29) = 25{,}878{,}772{,}920$（$|R_8| = 2{,}101{,}514$，平均步长 $12{,}314$）。我们在原生 $64/128$ 位 C 中实现 $O(\log^2 F)$ 的 Tonelli--Shanks/Hensel/CRT 模平方根（\texttt{build\_g9\_wheel.c}），先复核了 $G_8(29)$（$|R_8| = 2{,}101{,}609$，平均步长 $12{,}313.79$，优于 $G_8(31)$ 的 $12{,}258.33$），继而引入 $d \le 5 \times 10^7$ 的合数约数过滤与 $128$ 位 Barrett 约简（Lean~\#33 证其精确性），构建了\emph{两套异构的第 $9$ 级进度轮}：
+\begin{itemize}
+  \item \textbf{$G_9(47)$：} $G_9 = 1{,}216{,}302{,}327{,}240$，$|R_9(47)| = 50{,}390{,}158$（$403.1\,\mathrm{MB}$，$210$ 个合数约数清除 $22.66\%$），平均步长 $24{,}137.70$（较 $G_8$ 提升 $1.9602\times$），构建耗时 $19.14\,\mathrm{s}$。
+  \item \textbf{$G_9(31)$：} $G_9 = 802{,}241{,}960{,}520$，$|R_9(31)| = 31{,}626{,}086$（$253.0\,\mathrm{MB}$，$214$ 个合数约数清除 $34.57\%$），平均步长 $25{,}366.46$（较 $G_8$ 提升 $2.0600\times$，比 $G_9(47)$ 再稀疏 $+5.09\%$），构建耗时 $14.91\,\mathrm{s}$。
+\end{itemize}
+
+对每条剩余类等差数列，搜索引擎依次执行：(i)~\textbf{阶段 A}：按清除密度排序的四路融合 Word-OR 位图筛，取 $q \le 800$ 内密度最高的 $n_{\mathrm{sieve}} = 56$ 个素数（移位不变性见 Lean~\#31）；(ii)~\textbf{阶段 B}：精确完全平方数跳过 \texttt{is\_square64()}（合法性见 Lean~\#30）与 $q \le 8{,}000$ 级联筛（分区无关性见零公理定理 Lean~\#32）；(iii)~\textbf{阶段 C}：$12$ 基 Miller--Rabin 素性检测（据 Sorenson 与 Webster~\cite{sorenson2017} 在 $3.317 \times 10^{24}$ 内确定性无误），随后执行 Type~I/II 精确求解并在加固版 Stage~18 引擎中强制进行运行时 \texttt{\_\_uint128\_t} 等式校验 $4xyz = p(xy+xz+yz)$。
+
+\subsection{全量 $10^{18}$ 与双轮 $10^{19}$ 验证结果}
+
+表~\ref{tab:campaigns} 对比了在单台 $16$ 核 CPU（WinLibs GCC~16.2.0，\texttt{-O3 -march=native -pthread -static}）上完成的全部四轮全区间验证活动。
+
+\begin{table}[htbp]
+\centering
+\caption{已完成的全区间验证活动汇总（覆盖全部 $2 \le n \le N_{\max}$，零反例）。}
+\label{tab:campaigns}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{指标} & \textbf{$10^{18}$ (St.~14)} & \textbf{$10^{19}$ \#1 (St.~15)} & \textbf{$10^{19}$ \#2 (St.~18)} & \textbf{$10^{20}$ (St.~21)} \\
+\midrule
+进度轮 & $G_8(29)$ & $G_9(47)$ & $G_9(31)$ & 流式 $G_{10}(31,47)$ \\
+模数 / $|R|$ / 步长 & $2.59{\times}10^{10}$ / $2.10{\times}10^6$ / $12{,}314$ & $1.22{\times}10^{12}$ / $5.04{\times}10^7$ / $24{,}138$ & $8.02{\times}10^{11}$ / $3.16{\times}10^7$ / $25{,}366$ & $3.77{\times}10^{13}$ / ${\approx}7.54{\times}10^8$ / $50{,}014$ \\
+无缝分片 & $100/100$ & $200/200$ & $200/200$ & $200/200$ \\
+初筛候选数 & $4.92{\times}10^{10}$ & $3.52{\times}10^{11}$ & $2.98{\times}10^{11}$ & $2.16{\times}10^{12}$ \\
+跳过平方数 & $91{,}542{,}174$ & $\mathbf{298{,}983{,}494}$ & $\mathbf{298{,}983{,}494}$ & $932{,}912{,}177$ \\
+级联后候选数 & $212{,}781$ & $1{,}650{,}783$ & $1{,}396{,}198$ & $10{,}754{,}494$ \\
+求解素数 & $84{,}368$ & $618{,}604$ & $522{,}782$ (II:$325{,}745$, I:$197{,}037$) & $3{,}825{,}584$ ($3.09{\times}10^6 > 2^{64}$) \\
+见证审计 & Py Top $20/20$ & Py Top $20/20$ & Lean $522{,}782/522{,}782$ & \textbf{Lean $3{,}825{,}584/3{,}825{,}584$} \\
+未解素数 & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ \\
+墙钟耗时 & $44.2\,\mathrm{min}$ & $3.27\,\mathrm{h}$ & $3.24\,\mathrm{h}$ & $21.16\,\mathrm{h}$（提升 $136\,\mathrm{s}$） \\
+平均速率 (ints/s) & $3.77{\times}10^{14}$ & $8.49{\times}10^{14}$ & $8.59{\times}10^{14}$ & $\mathbf{1.313{\times}10^{15}}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+两轮异构 $10^{19}$ 验证的跳过完全平方数\emph{逐位完全相等}（$298{,}983{,}494$），且 Stage~15 全局 Top~20 最硬幸存素数中有 $18/20$ 以相同的 $\min e$ 重现于 Stage~18 的 Top~20（其余 $2$ 个被 $m_9 = 31$ 合数规则更早清除）。表~\ref{tab:top5} 展示了 Stage~15 级联后 Top~5 最硬幸存素数及其无界联合 $(e_{\mathrm{I}}, e_{\mathrm{II}})$ 解剖（Stage~16）。值得指出的是，在全部 $20/20$ 个 Type~II 主导的 Top~20 幸存素数上，Type~I 均进一步压低了 $\min e$；在这 $20$ 个素数中，联合最小值最大者为 $p = 9{,}738{,}415{,}891{,}309{,}542{,}649$ 处的 $e_{\mathrm{I}} = 43$（$e_{\mathrm{II}} = 79$）。
+
+\begin{table}[htbp]
+\centering
+\caption{$10^{19}$ $G_9(47)$ 级联后 Top~5 最硬幸存素数及其无界联合 $(e_{\mathrm{I}}, e_{\mathrm{II}})$ 解剖。}
+\label{tab:top5}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+\textbf{排名} & \textbf{素数 $p$} & \textbf{C $\min e$（类型）} & \textbf{无界 $e_{\mathrm{I}}$} & \textbf{无界 $e_{\mathrm{II}}$} & \textbf{规避 Salez-7（$q{\le}2000$）} \\
+\midrule
+1 & $5{,}454{,}042{,}427{,}651{,}032{,}121$ & $95$ (II) & $19$ & $95$ & $301/301$ \\
+2 & $5{,}618{,}943{,}199{,}295{,}121{,}721$ & $87$ (II) & $15$ & $87$ & $301/301$ \\
+3 & $7{,}667{,}626{,}571{,}138{,}220{,}241$ & $83$ (II) & $11$ & $83$ & $301/301$ \\
+4 & $9{,}560{,}176{,}581{,}630{,}264{,}529$ & $83$ (II) & $11$ & $83$ & $301/301$ \\
+5 & $4{,}302{,}920{,}402{,}363{,}842{,}081$ & $79$ (II) & $31$ & $79$ & $301/301$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{合数模证书审计与信任计算基}
+
+为排除 $G_9$ 进度轮生成器中可能存在的静默误杀，我们在过滤器构造器中输出了 $38$ 个合数约数的生成元组（涵盖 $G_9(47)/24$ 的全部 $24$ 个 $d \le 10{,}000$ 约数、$9$ 个直至 $49{,}930{,}309$ 的大合数约数，以及 $G_9(31)/24$ 的 $5$ 个约数）。独立的 Python/\texttt{gmpy2} 校验器在每条被清除剩余类中构造具体素数 $p > 10^{12}$ 并核查全部七条 Salez 方程：
+\begin{center}
+\small
+(1a) $597/597$,\quad (1b) $983/983$,\quad (1c) $1{,}894/1{,}894$,\quad (2a) $983/983$,\\
+(2b) $1{,}902/1{,}902$,\quad (2c) $1{,}854/1{,}854$,\quad (2d) $1{,}646/1{,}646$
+\quad\textbf{（合计：$9{,}859/9{,}859$，$0$ 失败，$2.07\,\mathrm{s}$）}。
+\end{center}
+此外，加固版 Stage~18 引擎在 \texttt{-Wall -Wextra -Werror} 下零警告编译，通过 \texttt{-ftrapv} 有符号溢出陷阱版 $10^{19}$ 分片复跑（$118/118$ 见证），在全量 $10^{16}$ 上逐位复现 Stage~14（\texttt{raw} $=499{,}045{,}211$，\texttt{sq} $=9{,}195{,}937$，\texttt{primes} $=7{,}763$），并导出 $G_9(31)$ 全量 $10^{19}$ 的全部 $522{,}782$ 条见证供 Python/\texttt{gmpy2} 任意精度独立复核（$9.7\,\mathrm{s}$，$0$ 失败）。
+
+在 Stage~20 中，我们进一步运行 \emph{Lean~4 编译原生二进制} \texttt{es\_verified\_checker.exe} 审计全部两套全量数据集（\texttt{artifacts/stage20\_lean\_native\_audit.json}）：
+\begin{itemize}
+  \item \textbf{全部 $9{,}859/9{,}859$ 条合数 Salez-7 证书（$38$ 个约数）：} $\mathbf{34\,\mathrm{ms}}$ 内 $0$ 失败通过，将每条证书从单素数检验（$p > 10^{12}$）升级为覆盖无穷多个 $p \equiv 1 \pmod{24},\, p \equiv \mathit{rem} \pmod d$ 的机器证明定理。
+  \item \textbf{全部 $522{,}782/522{,}782$ 条 $G_9(31)$ $10^{19}$ 幸存素数见证（$200$ 个 TSV 分片）：} $\mathbf{3{,}558\,\mathrm{ms}}$ 内 $0$ 失败通过（$\text{I}=197{,}037$，$\text{II}=325{,}745$，$\max e = 95$，$\max p = 9{,}999{,}974{,}075{,}337{,}680{,}281$），较 Python/\texttt{gmpy2} 快 $2.7\times$。
+  \item \textbf{负例篡改校验：} 篡改见证（$d \mapsto d-1$）与篡改证书（$\mathit{rem} \mapsto \mathit{rem}-1$）均被以退出码~$1$ 拒绝。
+\end{itemize}
+注：Miller--Rabin 具有严格的单边误差（对真素数零假阴性），因此其确定性阈值仅影响计算效率而不影响反例健全性。
+
+\subsection{流式 $G_{10}(31,47)$ $64/128$ 位混合 $10^{20}$ 验证与五尺度解剖}
+
+由于 $10^{20}$ 超出 $2^{64}-1$ 达 $5.42\times$，且平铺 $G_{10}(31,47)$ 轮约占 $5.99\,\mathrm{GB}$（$|R_{10}| \approx 7.49{\times}10^8$），Stage~21 采用流式切片机制读取 \texttt{wheel\_G9\_31.bin}，以 $m_{10}=47$ 提升（$G_{10}=37{,}705{,}372{,}144{,}440$）并施加 $155$ 个 $d \le 10^6$ 合数 Salez-7 约数（捕获了 $d \le 5{\times}10^7$ 步长增益的 $99.37\%$：$50{,}013.55$ 对 $50{,}331.19$），借助预计算的 $2^{64} \bmod q$ 将阶段 A/B 保持在纯 $64$ 位运算路径，仅在阶段 C 调用全 $128$ 位 \texttt{is\_square128()}、$12$ 基 Miller--Rabin（$3.317{\times}10^{24}$ 内确定性）与无界 Type~I/II 分解求解。横跨 $200/200$ 分片（$21.16\,\mathrm{h}$，$1.313{\times}10^{15}$ ints/s），全部 $3{,}825{,}584$ 个幸存素数（$3{,}094{,}080 > 2^{64}$；$\max p = 99{,}999{,}997{,}586{,}456{,}145{,}649$）均以零反例求解，并通过 Lean~4 原生校验器全目录审计（\texttt{--max-n 100000000000000000000}：$3{,}825{,}584/3{,}825{,}584$ PASS，$0$ 失败，I:$1{,}558{,}329$，II:$2{,}267{,}255$，耗时 $18.80\,\mathrm{s}$）。
+
+对 Top~$9$ 无界联合幸存素数（$\min e \ge 55$；Stage~21B）的独立复核与 C 引擎 $9/9$ 逐位一致，全部规避 $301/301$ 个 Salez-7 过滤器（$q \le 2{,}000$）。$10^{20}$ 全局冠军为 $p = 93{,}111{,}194{,}519{,}588{,}931{,}841$（$\min e = 71$，Type~II，$e_{\mathrm{I}}=79$，连续规避 $e = 3,7,\dots,67$ 共 $17$ 项，含 $10$ 素数与 $7$ 合数；素数 $e$ 失效中 TI 有 $9/10$、TII 有 $7/10$ 属纯 $\QR_q$，合数 $e$ 失效中 $11/14$ 属 CRT 跨模封锁）。横跨五个尺度——$10^{10}\text{--}10^{14}$（纯 QR $88.2\%/81.7\%$，CRT $58.5\%$）、$10^{15}$（$80.0\%/83.3\%$，$59.5\%$）、$10^{18}$ \#1（$100.0\%/75.0\%$，$75.0\%$）、$10^{19}$ Top~$5$（$92.6\%/92.6\%$，$68.2\%$）与 $10^{20}$ Top~$9$（$83.8\%/81.1\%$，$62.5\% = 65/104$）——障碍解剖结构在十个数量级内保持稳定不变。
+
+\begin{remark}[诚实的信任计算基边界（TCB）]
+自 Stage~20--21 起，见证核验、合数证书校验与无穷剩余类健全性均已在 Lean~4.36.0 编译的原生代码内闭合。形式化提取之外仍余下的信任边界包括：(1)~前端 C 筛循环的完备性（无漏筛候选且 \texttt{is\_square64/128()} 精确）；(2)~\texttt{Main.lean} 中的薄层字符串解析 I/O 包装；以及 (3)~在单台非 ECC 消费级主机上执行（$10^{19}$ 已完成双轮异构复核，$10^{20}$ 目前为单轮流式 $G_{10}(31,47)$）。
+\end{remark}
+
+\section{Coppersmith/LLL 平凡坍缩与 $\rho=1$ 相变悬崖}
+
+在 Type~II 方程~\eqref{eq:t2} 中令 $M = 4cd$、$u = Ma - 1$、$v = Mb - 1$ 及 $N = 4dc^2 p + 1$，可得到因式分解 $N = uv$ 以及线性模根 $b + cp = av \equiv 0 \pmod v$（Lean~\#5--\#6）。将 Coppersmith 单变量移位格方法~\cite{coppersmith1997}（并核查 Jochemsz--May~\cite{jochemsz2006} 多变量界）应用于模 $N$ 的 $g(y) = y + cp$，得到如下命题：
+
+\begin{proposition}[平凡坍缩与精确相变界；Lean \#7--\#9]\label{prop:coppersmith}
+设 $M = 4cd$、$N = 4dc^2p + 1 = (Ma-1)(Mb-1)$ 且 $\beta = \ln v / \ln N \in (0,1)$。
+\begin{enumerate}[label=(\alph*)]
+  \item 线性多项式满足\emph{平凡坍缩恒等式} $M(y + cp) - N = My - 1$。
+  \item 记 $\rho = \ln b / (\beta^2 \ln N)$，则可解性判据 $\rho < 1$ 等价于 $a < a_{\mathrm{thresh}} := M^{(1-\beta)/\beta}$。特别地，每个真实正整数解当 $a = 1$ 时均无近似地严格满足 $\rho < 1$。
+\end{enumerate}
+\end{proposition}
+
+在标准尺度（$X \approx 2b$）的最小 $(c,d)$ 实例（$\rho \in [1.007, 1.677]$）上，有 $23/24$ 个 LLL 最短向量被 $-(My-1)^m$ 劫持，Minkowski 比低至 $10^{-10}$。将 $X$ 推入\emph{反坍缩窗口} $b < X < N^{\beta^2 - \varepsilon}$ 并改用 \texttt{python-flint}（\texttt{fmpz\_mat.lll}，同时绕过了 SymPy~1.14.0 \texttt{lll.py} 中的精度断言缺陷）后，$a=1$ 恢复率从 $0/12$ 跃升至 $\mathbf{11/12}$（$91.7\%$，含 $10^{25}$ 附近的 $3/4$ 个素数，单实例耗时 $0.11\text{--}1.40\,\mathrm{ms}$），并在 $20$ 个 $a > 1$ 实例上复现了刀切般的 $\rho = 1$ 相变：$\rho < 1$ 时恢复 $\mathbf{9/10}$（最高达 $\rho = 0.992$），$\rho \ge 1$ 时为 $\mathbf{0/10}$（图~\ref{fig:coppersmith}）。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig1_coppersmith_phase.pdf}
+  \caption{$32$ 个 Type~II 实例（$12$ 个 $a=1$，$20$ 个 $a>1$）的 Coppersmith/LLL 反坍缩相变图。恢复率在 $\rho = 1$（$a / a_{\mathrm{thresh}} = 1$）处骤降为零。}
+  \label{fig:coppersmith}
+\end{figure}
+
+\section{2--3 二次剩余共谋与零参数密度}
+
+对任意素数 $q \equiv 3 \pmod 4$，全体素因子均为模 $q$ 二次剩余的正整数半群 $\mathcal{Q}_q$（Landau--Ramanujan 半群）的渐近密度为 $C_q / \sqrt{\ln x}$，其中~\cite{landau1908,serre1976}
+\begin{equation}\label{eq:Cq}
+  C_q = \sqrt{\frac{L(1, \chi_q)}{\pi}} \cdot
+  \sqrt{\left(1 - \frac{1}{q}\right) \prod_{\leg{\ell}{q} = -1} \left(1 - \frac{1}{\ell^2}\right)}.
+\end{equation}
+对于 $p \equiv 1 \pmod{24}$ 时的平移整数 $M_q = (pq+1)/4$，两项结构修正同时生效：(i)~定理~\ref{thm:pureqr}(a) 强制 $\leg{M_q}{q} = +1$（带来 $2q/(q-1)$ 的 Jacobi 提升）；(ii)~定理~\ref{thm:conspiracy} 将 $2$ 与 $3$ 的整除性严格限制在其已属 $\QR_q$ 的情形（局部因子取 $f_2 = 2$ 若 $q \equiv 3 \pmod 8$，否则 $1$；$f_3 = 3/2$ 若 $q \equiv 1 \pmod 3$，否则 $1$）。再乘以平移素数 Euler 修正 $S_q = \prod_{\ell \ge 5,\,(\ell/q)=-1} \ell(\ell-2)/(\ell-1)^2$，即可得到\emph{零参数}启发式常数：
+\begin{equation}\label{eq:CM24}
+  C_q^{\mathrm{M24}} = C_q \cdot \frac{2q}{q-1} \cdot f_2 \cdot f_3 \cdot S_q,
+  \qquad
+  P_{\mathrm{QR}}^{\mathrm{pred}}(q; X) = \frac{C_q^{\mathrm{M24}}}{\sqrt{\overline{\ln M_q}}}.
+\end{equation}
+
+我们在 $120{,}000$ 个 Mordell-24 素数（$10^8$、$10^{11}$ 与 $10^{14}$ 各 $40{,}000$ 个）及十个模数 $q \in \{7,\allowbreak 11,\allowbreak 19,\allowbreak 23,\allowbreak 31,\allowbreak 43,\allowbreak 47,\allowbreak 59,\allowbreak 67,\allowbreak 71\}$（共 $1{,}200{,}000$ 对）上检验了式~\eqref{eq:CM24}：
+\begin{itemize}
+  \item \textbf{共谋违例数：} $\mathbf{0 / 1{,}200{,}000}$（$100.000\%$ 精确，与 Lean~\#34--\#35 一致）。
+  \item \textbf{$10^{14}$ 零参数精度：} 全部十个模数的观测/预测比 $P_{\mathrm{QR}}^{\mathrm{obs}} / P_{\mathrm{QR}}^{\mathrm{pred}}$ 均落在 $\mathbf{[0.9836, 1.0407]}$ 内（例如 $q=7$：$0.2933/0.2934 = 0.9996$；$q=11$：$1.0037$；$q=31$：$1.0023$；$q=67$：$0.9972$；见图~\ref{fig:qr}(a)）。
+  \item \textbf{半重数鞍点趋势：} 在纯 $\QR_q$ 条件下，比值 $\mathbb{E}[\omega_{>3}(M_q) \mid \QR_q] / \mathbb{E}[\omega_{>3}(M_q)]$ 从 $10^{11}$ 到 $10^{14}$ 单调下降并趋向 Selberg--Delange 极限 $0.50$（如 $q=7$：$0.6719 \to 0.6587$；$q=23$：$0.6207 \to 0.6112$）。
+  \item \textbf{多模 Type~I 纯 QR 相关性：} 在全部 $120{,}000$ 个素数上，前 $k = 1,\dots,6$ 个素数 $[7,11,19,23,31,43]$ 的相关比 $R_{\mathrm{corr}} = P_{\mathrm{obs}} / \prod P_i$ 依次为 $1.000$、$0.988$、$0.993$、$0.878$、$0.836$ 与 $\mathbf{1.0001}$（$k=6$ 时实测 $248$ 对独立预测 $248.0$）。
+  \item \textbf{条件阈值对比：} 令 $\prod_{q \le Q,\,q \equiv 3 \bmod 4} (C_q^{\mathrm{M24}}/\sqrt{\ln X})^{3/2} < 1/\pi(X)$ 给出的 $Q_{\mathrm{QR}}(X)$ 显著低于 Salez-7 覆盖墙 $Q_{\mathrm{cover}}(X)$：$10^{19}$ 处为 $179$ 对 $109{,}242$（$610\times$），$10^{100}$ 处为 $811$ 对 $1.40 \times 10^{12}$（$1.72 \times 10^9\times$；图~\ref{fig:qr}(b)）。
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_qr_density_and_scaling.pdf}
+  \caption{(a)~$X=10^{14}$（$40{,}000$ 素数）下零参数预测 $C_q^{\mathrm{M24}}/\sqrt{\ln M_q}$ 与 Type~I 纯 $\QR_q$ 实测占比对比（数字为观测/预测比）。(b)~条件纯 QR 阈值 $Q_{\mathrm{QR}}(X)$ 与 Salez-7 准多项式覆盖墙 $Q_{\mathrm{cover}}(X)$ 的尺度对比。}
+  \label{fig:qr}
+\end{figure}
+
+\section{统一双轨加法规避模型}
+
+逃逸纯 $\QR_q$ 坍缩并不保证存在模 $q$ 的 Type~I 解：因子和仍须命中 $0 \pmod q$。对任意 $M_q = \prod_i \ell_i^{e_i}$（$q \nmid M_q$），存在正整数 $a, b$ 满足 $ab \mid M_q$ 与 $q \mid (a+b)$，当且仅当 $-1 \in (\Z/q\Z)^\times$ 可表示为 $\prod_i \ell_i^{k_i} \pmod q$（$|k_i| \le e_i$）。由此既得到精确动态规划判定算法，又导出无序互素异陪集数对 $(a \in \QR_q,\, b \in \QNR_q)$ 的精确计数：
+\begin{equation}\label{eq:Npairs}
+  N_{\mathrm{pairs}}(M_q) = \frac{\prod_{\ell_i \in \QNR_q} (2e_i + 1) - 1}{4} \prod_{\ell_j \in \QR_q} (2e_j + 1)
+  \;\xrightarrow{\text{无平方因子}}\; \frac{3^{2u} - 1}{4} \cdot 3^s,
+\end{equation}
+其中 $2u = \Omega_{\QNR}(M_q)$（由定理~\ref{thm:pureqr}(a) 恒为偶数）且 $s = \Omega_{\QR}(M_q)$。由于任何素因子 $r \equiv 1 \pmod q$ 仅贡献平凡乘子 $\{1\}$，我们定义\emph{活跃}数对计数 $N_{\mathrm{pairs,act}}(M_q)$，将式~\eqref{eq:Npairs} 中的 QR 连乘仅限制在 $\ell_j \not\equiv 1 \pmod q$ 的素因子上。
+
+我们在 $80{,}000$ 个 Mordell-24 素数（$10^8$ 与 $10^{11}$ 各 $40{,}000$ 个）和全部十个模数（$800{,}000$ 对，耗时 $19.46\,\mathrm{s}$）上检验了该模型。三条硬不变式零违例通过（$q \mid M_q$：$0$；奇 $\Omega_{\QNR}$：$0$；纯 QR 可解：$0$）。此外，$q = 7$ 表现出 $0/80{,}000$ 加法规避失效，与定理~\ref{thm:q7} 完全吻合。实验同时揭示了三项更锐利的有限尺度现象：
+
+\begin{enumerate}
+  \item \textbf{$\ell_{\min}(q)$ 以下的确定性小素数锁死：} 由定理~\ref{thm:conspiracy}，全部 $7$ 个 $q \not\equiv 19 \pmod{24}$ 模数均强制 $s \ge 1$，故在 $(2u, s) = (2, 0)$ 态下均为 $0/0$。对其余三个模数（$q \in \{19, 43, 67\}$），记 $\ell_{\min}(q)$ 为同余于 $-1$ 或 $-4^{-1} \pmod q$ 的最小素数。只要 $M_q = \ell_1 \ell_2$（$\ell_1 < \ell_2$，均为 $\QNR_q$）满足 $\ell_1 < \ell_{\min}(q)$，任何因子均无法触及 $-1 \pmod q$，导致 $100.000\%$ 必然失效；越过 $\ell_{\min}(q)$ 后，失效率迅速对齐精确均匀律 $1 - 4/(q-1)$（表~\ref{tab:semi}）。
+  \item \textbf{平凡 QR（$r \equiv 1 \pmod q$）坍缩解释高 $\lambda$ 厚尾：} 朴素泊松预测 $\exp(-2N_{\mathrm{pairs}}/(q-1))$ 对高 $\lambda$ 失效率低估高达 $450\times$（例如 $q=11, (2,3)$：$46/5{,}013 = 0.0092$）。用 $N_{\mathrm{pairs,act}}$ 替代 $N_{\mathrm{pairs}}$ 后误差立刻收束至 $O(1)$ 量级（图~\ref{fig:crossover}(a)）；事实上，在 $q=11\,(2,2)/(2,3)$ 与 $q=23\,(2,3)$ 的全部 $1{,}081/1{,}081$（$100.0\%$）失效样本中均含有素因子 $r \equiv 1 \pmod q$。
+  \item \textbf{统一双轨精度与有限尺度交叉：} 将 $P_{\mathrm{QR}}^{\mathrm{pred}}$ 与活跃 QR 加法规避预测合并，在 $10^{11}$ 处全部十个模数的总失效率观测/预测比落在 $\mathbf{[0.9795, 1.0913]}$ 内，纯 QR 占比误差控制在 $0.0\text{--}3.9\%$（图~\ref{fig:twotrack}，表~\ref{tab:twotrack}）。在 $10^8 \to 10^{11}$ 上，$q=7$ 恒为 $0$，$q=23,47$ 已率先快于纯 QR 衰减（$0.806$ 对 $0.865$），其余七个模数因 $t = \ln\ln X \in [2.91, 3.23]$ 仍低于渐近交叉峰 $2k \approx 2\log_3(2q)$ 而处于温和的峰前过渡态（$0.877\text{--}0.969$ 对 $0.865\text{--}0.877$；图~\ref{fig:crossover}(b)）。
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{$(2u, s) = (2, 0)$ 精确半素数律（$q \in \{19, 43, 67\}$；其余 $7$ 个模数由定理~\ref{thm:conspiracy} 知为 $0/0$）。}
+\label{tab:semi}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$q$ & $\ell_1 < q$ 锁死（80k） & $p(-1)$ / $p(-4^{-1})$ / $\ell_{\min}$ & $\ell_1 < \ell_{\min}$（$10^8$, 40k） & $\ell_1 \ge \ell_{\min}$ 实测 & $1 - \frac{4}{q-1}$（$z$） \\
+\midrule
+$19$ & $935 / 935$ ($100\%$) & $37$ / $71$ / $37$ & $1{,}015 / 1{,}015$ ($100\%$) & $0.7589$ & $0.7778$ ($-3.03$) \\
+$43$ & $5{,}628 / 5{,}628$ ($100\%$) & $257$ / $419$ / $257$ & $4{,}255 / 4{,}255$ ($100\%$) & $0.8962$ & $0.9048$ ($-1.51$) \\
+$67$ & $7{,}233 / 7{,}233$ ($100\%$) & $401$ / $251$ / $251$ & $4{,}815 / 4{,}815$ ($100\%$) & $0.9370$ & $0.9394$ ($-0.51$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{$X = 10^{11}$（$40{,}000$ 素数）下统一双轨失效率及 $10^8 \to 10^{11}$ 衰减比。}
+\label{tab:twotrack}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+$q$ & $P_{\mathrm{QR}}$ 实测 / 预测 & $P_{\mathrm{add}}$ 实测 / 活跃 & $P_{\mathrm{tot}}$ 实测 / 预测 (比值) & QR 占比 实测 / 预测 & $\mathrm{dec}_{\mathrm{QR}}$ & $\mathrm{dec}_{\mathrm{add}}$ & $\Delta$占比 \\
+\midrule
+$7$  & $0.3292 / 0.3303$ & $0.0000 / 0.0000$ & $0.3292 / 0.3303$ ($0.997$) & $100.0\% / 100.0\%$ & $0.856$ & 恒为 $0$ & $+0.00\%$ \\
+$11$ & $0.3705 / 0.3643$ & $0.0512 / 0.0523$ & $0.4218 / 0.4166$ ($1.012$) & $87.8\% / 87.4\%$   & $0.868$ & $0.896$   & $-0.33\%$ \\
+$19$ & $0.4527 / 0.4561$ & $0.2170 / 0.2276$ & $0.6697 / 0.6837$ ($0.980$) & $67.6\% / 66.7\%$   & $0.871$ & $0.956$   & $-2.00\%$ \\
+$23$ & $0.2779 / 0.2667$ & $0.0200 / 0.0189$ & $0.2980 / 0.2856$ ($1.044$) & $93.3\% / 93.4\%$   & $0.867$ & $0.806$   & $+0.47\%$ \\
+$31$ & $0.3939 / 0.3877$ & $0.1383 / 0.1235$ & $0.5321 / 0.5111$ ($1.041$) & $74.0\% / 75.8\%$   & $0.866$ & $0.908$   & $-0.90\%$ \\
+$43$ & $0.3159 / 0.3219$ & $0.4355 / 0.4209$ & $0.7514 / 0.7427$ ($1.012$) & $42.0\% / 43.3\%$   & $0.871$ & $0.960$   & $-2.38\%$ \\
+$47$ & $0.2980 / 0.2893$ & $0.0725 / 0.0565$ & $0.3705 / 0.3458$ ($1.071$) & $80.4\% / 83.7\%$   & $0.863$ & $0.806$   & $+1.09\%$ \\
+$59$ & $0.4075 / 0.3985$ & $0.2256 / 0.2211$ & $0.6331 / 0.6195$ ($1.022$) & $64.4\% / 64.3\%$   & $0.871$ & $0.927$   & $-1.41\%$ \\
+$67$ & $0.2747 / 0.2789$ & $0.5317 / 0.5095$ & $0.8063 / 0.7884$ ($1.023$) & $34.1\% / 35.4\%$   & $0.877$ & $0.969$   & $-2.29\%$ \\
+$71$ & $0.3318 / 0.3198$ & $0.1136 / 0.0883$ & $0.4454 / 0.4081$ ($1.091$) & $74.5\% / 78.4\%$   & $0.865$ & $0.877$   & $-0.26\%$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_two_track_decomposition.pdf}
+  \caption{$X = 10^{11}$（$40{,}000$ 素数）下统一双轨 Type~I 失效模型：(a)~纯 $\QR_q$ 与加法规避堆叠概率；(b)~纯 $\QR_q$ 在总失效率中的占比。}
+  \label{fig:twotrack}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig4_trivial_qr_and_crossover.pdf}
+  \caption{(a)~剔除平凡素因子 $r \equiv 1 \pmod q$ 后，活跃 QR 数对计数消解了高 $\lambda$ 厚尾偏差。(b)~Stage~22 四尺度衰减比 $P(10^{18})/P(10^8)$（$16$ 核 C，$5{,}500{,}000$ 对）：全部三个 $q \equiv 7 \pmod 8$ 模数（$23, 47, 71$）已低于纯 QR 衰减，$q \in \{19,31,43,59,67\}$ 仍处于峰前过渡态。}
+  \label{fig:crossover}
+\end{figure}
+
+\subsection*{Stage~22：$550$ 万对 $10^8 \to 10^{18}$ 交叉实验与定理~\ref{thm:gen2} 审计}
+
+将精确 $(\Z/q\Z)^\times$ 位掩码动态规划移植至 $16$ 核 C（\texttt{stage22\_additive\_crossover.c}），与 Stage~19 实现 $20/20$ 零误差一致（$10^8$ 与 $10^{11}$ 各 $40\mathrm{k}$ 素数），并在 $11.67\,\mathrm{s}$ 内扩展至 $5{,}500{,}000$ 对 $(p, q)$（$10^8$：$200\mathrm{k}$，$10^{11}$：$200\mathrm{k}$，$10^{14}$：$100\mathrm{k}$，$10^{18}$：$50\mathrm{k}$；全部硬不变式零违例）。定理~\ref{thm:gen2} 在全部 $2^{(q-3)/4} \mid M_q$ 命中样本上 $0$ 违例（$q=7$：$365{,}090$；$q=23$：$24{,}021$；$q=47$：$350$；$q=71$：$4$）。跨越 $10^8 \to 10^{18}$（$\ln\ln X: 2.91 \to 3.72$），全部三个满足 $q \equiv 7 \pmod 8$ 且 $2$ 生成 $\QR_q$ 的模数在加法规避轨道上的衰减均快于纯 QR（$q=23$：$0.571$ 对 $0.670$；$q=47$：$0.610$ 对 $0.674$；$q=71$：$0.658$ 对 $0.679$），$q=11$ 在 $10^{14}\to 10^{18}$ 上实现交叉（$0.875$ 对 $0.889$），而 $\{19, 31, 43, 59, 67\}$ 仍处于跨多个数量级的峰前过渡态（$0.782\text{--}0.887$ 对 $0.681\text{--}0.707$）。
+
+\section{$10^{18}$ 之后的三道结构性障碍与开放解析高墙}
+
+综合我们的 $f(p)$ 普查（$1.5 \times 10^6$ 以内 $3{,}458$ 个 Mordell-840 素数）、Salez-7 密度测量（$5 \le q \le 2{,}000$ 共 $301$ 个素数）与格尺度分析，可清晰分离出阻碍无条件证明推进至 $10^{18}$ 之外的三道结构性障碍：
+\begin{enumerate}
+  \item \textbf{Bradford $f(p)$ 下尾：} 基于 Bradford 精确解计数映射~\cite{bradford2024}，均值服从 $\overline{f(p)} \approx 0.0270 (\ln p)^{3.292}$，且 $f_1/f_2$ 从 $1.871$ 上升至 $2.064$（趋向 Mihnea--Dumitru~\cite{mihnea2025} 在 $3.5 \times 10^7$ 测得的 $2.186$）。归一化 $f(p)$ 与规避过滤器个数 $S_{11}\dots S_{97}$ 呈显著负相关（Spearman $\rho = -0.5207$，$p = 9.57 \times 10^{-238}$），零参数 Euler 压制积对规避全部 $21/21$ 个过滤器的素数给出 $0.7589$，接近实测值 $0.7348$。
+  \item \textbf{准多项式 Salez-7 覆盖墙：} 实测密度满足 $|S_q|/(\ln q)^2 \approx 0.553$（$q \equiv 3 \pmod 4$ 均值 $0.0624$，高于 $q \equiv 1 \pmod 4$ 的 $0.0448$），从而 $\Pi_7(Q) = \prod_{5 \le q \le Q}(1 - |S_q|/q) \approx 0.214 \exp(-0.2855(\ln Q)^2)$（$R^2 = 0.999342$）。在独立性假设下，将 $\Pi_7(Q)$ 压低至 $(\ln X)/X$ 需要 $Q_{\mathrm{cover}}(X) \approx \exp(1.87\sqrt{\ln X})$（$10^{18}$ 处为 $7.74 \times 10^4$，$10^{100}$ 处为 $1.40 \times 10^{12}$）。
+  \item \textbf{格边界收缩：} 固定 $M = 1{,}000$ 时，临界 Coppersmith 指数 $\beta^* = \frac{1}{2}(1 + \sqrt{1 - 4\ln M/\ln N})$ 从 $10^{15}$ 处的 $0.7236$ 攀升至 $10^{18}$ 的 $0.7887$、$10^{35}$ 的 $0.9053$ 与 $10^{50}$ 的 $0.9359$，将 $a_{\mathrm{thresh}}$ 持续压缩至 $1^+$。
+\end{enumerate}
+
+尽管条件纯 QR 阈值 $Q_{\mathrm{QR}}(X) \ll Q_{\mathrm{cover}}(X)$ 表明几乎所有素数都会快速逃逸，但将这一启发式图景升级为无条件证明仍受制于三堵开放解析高墙：(i)~随 $q \le Q_{\mathrm{QR}}(X)$ 增长的一致平移线性形式 Landau--Ramanujan 渐近定理；(ii)~纯 QR 逃逸后对加法规避与合数 $e$ CRT 跨模封锁的无条件控制；(iii)~在同时条件化全部 $q \le Q_{\mathrm{QR}}(X)$ 时对极端尾部跨模相关性的严格上界。
+
+\section{可复现性与交付物清单}
+
+本独立预印本包可配合公开仓库（Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.25713257}{\texttt{10.5281/zenodo.25713257}}）
+\begin{center}
+\small\url{https://github.com/wioyensun/erdos-straus-conjecture}
+\end{center}
+\noindent 复现全部矢量图、Lean~4 证明与轻量级 $10^{19}$/$10^{20}$ 抽样复核（表~\ref{tab:manifest}）。运行 \texttt{python preprint/\allowbreak generate\_\allowbreak figures.py} 可重绘 \texttt{figures/fig\{1--4\}*.pdf}；运行 \texttt{python verify\_\allowbreak 1e19\_sample.py} 可执行附录~\ref{app:verifier} 中的零依赖抽样校验；英文版通过 \texttt{pdflatex}/\texttt{bibtex} 编译，简体中文版通过 \texttt{xelatex}/\texttt{bibtex} 编译（或执行 \texttt{make pdf-zh}）。
+
+\begin{table}[htbp]
+\centering
+\caption{核心验证交付物与截断 SHA-256 摘要。}
+\label{tab:manifest}
+\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{文件} & \textbf{字节数} & \textbf{SHA-256（前缀）} \\
+\midrule
+\texttt{artifacts/erdos\_straus\_lemmas.lean} & $70{,}940$ & \texttt{d22937a8f5a7b9b5} \\
+\texttt{artifacts/lean4\_receipt.json} & $7{,}549$ & \texttt{fe6b2b5c45f65c36} \\
+\texttt{artifacts/verified\_checker/.../Kernel.lean} & $33{,}497$ & \texttt{366a8ddb886f5824} \\
+\texttt{artifacts/verified\_checker/Main.lean} & $6{,}791$ & \texttt{49da27078e7c7faa} \\
+\texttt{artifacts/verified\_checker\_receipt.json} & $2{,}362$ & \texttt{0d01ed6d0f7b2037} \\
+\texttt{artifacts/stage20\_lean\_native\_audit.json} & $1{,}284$ & \texttt{4faf3e6158c2c9a0} \\
+\texttt{artifacts/stage21\_1e20\_full\_summary.json} & $4{,}865$ & \texttt{ccab59f6846bcce4} \\
+\texttt{artifacts/stage21b\_1e20\_titans\_anatomy.json} & $19{,}648$ & \texttt{d27eaa506765af38} \\
+\texttt{verify\_1e19\_sample.py} & $12{,}506$ & \texttt{ccc250c291d4ae80} \\
+\texttt{stage21\_g10\_1e20\_engine.c}$^{(\dagger)}$ & $65{,}150$ & \texttt{5f4dddb13b87a28d} \\
+\texttt{stage22\_additive\_crossover.c}$^{(\dagger)}$ & $21{,}473$ & \texttt{223b8e6f1c298e56} \\
+\texttt{stage22\_additive\_crossover.json}$^{(\dagger)}$ & $14{,}894$ & \texttt{8ca419f819c332d3} \\
+\bottomrule
+\multicolumn{3}{@{}l}{\scriptsize $^{(\dagger)}$ 位于 \url{https://github.com/wioyensun/erdos-straus-conjecture}（\texttt{src/}、\texttt{data/}）；Lean 文件与校验器已随包内置。}
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{轻量级独立 $10^{19}$/$10^{20}$ 抽样复现脚本}
+\label{app:verifier}
+
+为使读者无需编译 C 代码或安装任何第三方库（\texttt{gmpy2}/\texttt{python-flint}）即可抽样验证 $10^{19}$ 与 $10^{20}$ 结果，本包内置了仅依赖 Python~3 标准库的 \texttt{verify\_1e19\_sample.py}，执行三项独立核查：(i)~以精确任意精度等式 $4xyz = p(xy+xz+yz)$ 重建并验证 $G_9(47)$ 全局 Top~20 幸存素数见证；(ii)~验证表~\ref{tab:top5} 的 Top~3 无界 Type~I 覆盖解；(iii)~在 $[5\times 10^{18}, 10^{19}]$ 与 $[5\times 10^{19}, 10^{20}]$ 上分别抽取 Mordell-24 素数（含末尾高区段尾样），利用 Brent 版 Pollard-rho 分解与 $(\Z/e\Z)^\times$ 精确互素比动态规划从零求解。
+
+执行 \texttt{python verify\_1e19\_sample.py --samples 200 --seed 2026} 在 $\mathbf{0.40\,\mathrm{s}}$ 内零失败完成：
+\begin{quote}\footnotesize\ttfamily
+GLOBAL\_TOP20\_1E19\phantom{XX}: 20/20 PASS (0 failures)\\
+TOP3\_UNBOUNDED\_TYPE\_I : 3/3 PASS (0 failures)\\
+RANDOM\_SLICE\_1E19\phantom{XX}: 200/200 PASS (II=165, I=35, max\_e=11, seed=2026)\\
+GLOBAL\_TOP10\_1E20\phantom{XX}: 10/10 PASS (0 failures)\\
+RANDOM\_SLICE\_1E20\phantom{XX}: 50/50 PASS (II=39, I=11, max\_e=7, seed=2027)\\
+ELAPSED\phantom{XXXXXXXXXXXX}: 0.40s
+\end{quote}
+
+清单~\ref{lst:verifier} 原样摘录了 \texttt{verify\_1e19\_sample.py} 中的核心校验与求解函数（完整文件另内置全部 $20+3+10$ 组已验证元组及命令行入口）。
+
+\begin{lstlisting}[style=pypaper,caption={\texttt{verify\_1e19\_sample.py} 中的零依赖核心校验与求解代码。},label={lst:verifier}]
+MR_BASES_12 = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
+
+def is_prime_64(n: int) -> bool:
+    """Deterministic Miller-Rabin for all n < 3.317e24 (Sorenson-Webster 2017)."""
+    if n < 2: return False
+    for b in MR_BASES_12:
+        if n == b: return True
+        if n % b == 0: return False
+    d, s = n - 1, 0
+    while (d & 1) == 0: d >>= 1; s += 1
+    for a in MR_BASES_12:
+        if a >= n: break
+        x = pow(a, d, n)
+        if x == 1 or x == n - 1: continue
+        for _ in range(s - 1):
+            x = (x * x) % n
+            if x == n - 1: break
+        else: return False
+    return True
+
+def verify_es(p: int, x: int, y: int, z: int) -> bool:
+    return x > 0 and y > 0 and z > 0 and 4 * x * y * z == p * (x * y + x * z + y * z)
+
+def reconstruct_xyz(p: int, typ: str, e: int, a: int, b: int, c: int, d: int):
+    assert a > 0 and b > 0 and c > 0 and d > 0 and e > 0 and a + b == c * e
+    if typ == "I":
+        assert 4 * a * b * d == p * e + 1
+        return (d * c * a, d * c * b, p * a * b * d)
+    assert typ == "II" and 4 * a * b * d == p + e
+    return (d * a * b, p * d * c * a, p * d * c * b)
+
+def find_ab_mod_e(M: int, e: int):
+    """Exact coprime-ratio DP over (Z/eZ)* with witness backtracking."""
+    states = {1: (1, 1)}; target = e - 1
+    for ell, ex in sorted(factor_int(M).items()):
+        if math.gcd(ell, e) != 1: continue
+        lm = ell % e; li = pow(lm, -1, e); pf = pb = pow_l = 1; nxt = {}
+        for _ in range(ex):
+            pow_l *= ell; pf = (pf * lm) % e; pb = (pb * li) % e
+            for r, (ar, br) in states.items():
+                rf = (r * pf) % e
+                if rf == target: return (ar * pow_l, br)
+                if rf not in states and rf not in nxt: nxt[rf] = (ar * pow_l, br)
+                rb = (r * pb) % e
+                if rb == target: return (ar, br * pow_l)
+                if rb not in states and rb not in nxt: nxt[rb] = (ar, br * pow_l)
+        states.update(nxt)
+    return None
+
+def solve_es_prime(p: int, max_e: int = 400):
+    for e in range(3, max_e, 4):
+        if (p + e) % 4 == 0:
+            K = (p + e) // 4; hit = find_ab_mod_e(K, e)
+            if hit and K % (hit[0] * hit[1]) == 0 and (hit[0] + hit[1]) % e == 0:
+                return ("II", e, hit[0], hit[1], (hit[0] + hit[1]) // e, K // (hit[0] * hit[1]))
+        if (p * e + 1) % 4 == 0:
+            M = (p * e + 1) // 4; hit = find_ab_mod_e(M, e)
+            if hit and M % (hit[0] * hit[1]) == 0 and (hit[0] + hit[1]) % e == 0:
+                return ("I", e, hit[0], hit[1], (hit[0] + hit[1]) // e, M // (hit[0] * hit[1]))
+    raise RuntimeError(f"No solution found for p={p} with e < {max_e}")
+\end{lstlisting}
+
+\end{document}

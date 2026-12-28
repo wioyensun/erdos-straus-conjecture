@@ -29,7 +29,7 @@ erdos-straus-conjecture/
 ├── requirements.txt           # Pinned Python dependencies for analysis, plotting, and preprint build
 ├── CITATION.cff               # CFF 1.2.0 citation metadata (linked to Zenodo Concept DOI)
 ├── .zenodo.json               # Automated CERN/Zenodo archival metadata
-├── preprint/                  # Standalone A4 preprint (v1.2.0: 13-page PDF, LaTeX, Bib, 4 vector figs, zip)
+├── preprint/                  # Standalone A4 preprints (v1.2.0: 13-page EN & ZH PDFs, LaTeX, Bib, 4 vector figs, zip)
 ├── lean4/                     # Standalone Lean 4.36.0 project: Mathlib 4 (47/47) + pure-Init checker (11/11)
 │   ├── lakefile.toml          # Locked to Mathlib 4 v4.36.0
 │   ├── lean-toolchain         # leanprover/lean4:v4.36.0
@@ -84,7 +84,7 @@ make -C src/c stage18-trapv
 # 6. Optional: install Python analysis deps, regenerate 4 vector figures, rebuild A4 preprint PDF
 pip install -r requirements.txt
 python preprint/generate_figures.py
-# Windows: .\preprint\build.ps1   |   Unix/macOS: make -C preprint pdf
+# Windows: .\preprint\build.ps1   |   Unix/macOS: make -C preprint pdf (EN) / make -C preprint pdf-zh (ZH)
 ```
 
 ### Trusted Computing Base (TCB)
@@ -95,7 +95,7 @@ python preprint/generate_figures.py
 
 ### License & Citation
 
-- **Code, Lean 4 proofs, and scripts**: [MIT License](LICENSE); **Preprint manuscript & figures**: CC-BY 4.0.
+- **Code, Lean 4 proofs, and scripts**: [MIT License](LICENSE); **Preprint manuscripts & figures**: CC-BY 4.0 ([English PDF (13 pp.)](preprint/erdos_straus_preprint.pdf) | [简体中文 PDF (13 pp.)](preprint/erdos_straus_preprint_zh.pdf)).
 - Local `archive_runtime/` (`.bin` wheels, `.exe` binaries, shard logs) is excluded via `.gitignore`; `.bin` wheels can be rebuilt locally from `src/c/build_g9_wheel.c`.
 - **Zenodo Permanent DOI**: Concept DOI (always resolves to latest version) [`10.5281/zenodo.25713257`](https://doi.org/10.5281/zenodo.25713257) | `v1.2.1` Version DOI [`10.5281/zenodo.25713258`](https://doi.org/10.5281/zenodo.25713258) (record: <https://zenodo.org/records/25713258>). See also [`CITATION.cff`](CITATION.cff).
 
@@ -119,7 +119,7 @@ erdos-straus-conjecture/
 ├── requirements.txt           # 全部研究与分析脚本的 Python 依赖版本锁定
 ├── CITATION.cff               # CFF 1.2.0 引用元数据（已挂接 Zenodo Concept DOI）
 ├── .zenodo.json               # CERN/Zenodo 自动归档元数据
-├── preprint/                  # 独立 A4 预印本交付物（v1.2.0，13 页 PDF、LaTeX、Bib、4 张矢量图、验证脚本、zip）
+├── preprint/                  # 独立 A4 预印本交付物（v1.2.0：13 页英文版 & 13 页简体中文版 PDF、LaTeX、Bib、4 张矢量图、zip）
 ├── lean4/                     # 独立 Lean 4.36.0 工程：Mathlib 4 定理库（47/47）+ 零依赖原生校验器（11/11）
 │   ├── lakefile.toml          # 锁定 Mathlib 4 v4.36.0
 │   ├── lean-toolchain         # leanprover/lean4:v4.36.0
@@ -174,7 +174,7 @@ make -C src/c stage18-trapv
 # 6. 可选：安装 Python 分析依赖、重绘 4 张矢量图、重编译 A4 预印本 PDF
 pip install -r requirements.txt
 python preprint/generate_figures.py
-# Windows: .\preprint\build.ps1   |   Unix/macOS: make -C preprint pdf
+# Windows: .\preprint\build.ps1   |   Unix/macOS: make -C preprint pdf (EN) / make -C preprint pdf-zh (ZH)
 ```
 
 ### 信任边界说明（TCB）
@@ -185,6 +185,6 @@ python preprint/generate_figures.py
 
 ### 许可与引用
 
-- **代码、Lean 4 证明与脚本**：采用 [MIT License](LICENSE)；**预印本手稿与图表**：CC-BY 4.0。
+- **代码、Lean 4 证明与脚本**：采用 [MIT License](LICENSE)；**预印本手稿与图表**：CC-BY 4.0（[English PDF (13 pp.)](preprint/erdos_straus_preprint.pdf) ｜ [简体中文 PDF（13 页）](preprint/erdos_straus_preprint_zh.pdf)）。
 - 本地 `archive_runtime/`（`.bin` 进度轮、`.exe`、分片日志）已通过 `.gitignore` 自动排除；仅靠 `src/c/build_g9_wheel.c` 本地即可重建 `.bin` 进度轮。
 - **Zenodo 永久 DOI**：Concept DOI（指向最新版本）[`10.5281/zenodo.25713257`](https://doi.org/10.5281/zenodo.25713257) ｜ `v1.2.1` Version DOI [`10.5281/zenodo.25713258`](https://doi.org/10.5281/zenodo.25713258)（归档页：<https://zenodo.org/records/25713258>）。另见 [`CITATION.cff`](CITATION.cff)。
