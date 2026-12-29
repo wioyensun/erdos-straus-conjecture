@@ -30,3 +30,15 @@ _qa_pages/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Preprint release bundle staging (canonical sources live in lean4/ and data/; zip is published via GitHub Releases)
+preprint/artifacts/
+preprint/erdos_straus_preprint_bundle.zip
+
+# Local AI assistant instructions, working logs, and scratch smoke tests (keep local only)
+GEMINI.md
+CLAUDE.md
+AGENTS.md
+.agents/
+reports/
+src/c/test_gcc.c

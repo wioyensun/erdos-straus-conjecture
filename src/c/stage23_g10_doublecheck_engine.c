@@ -27,7 +27,9 @@
 typedef __uint128_t u128;
 
 #define WHEEL_MAGIC 0x4553573847380001ULL
-#define NUM_THREADS 16
+#define DEFAULT_THREADS 16
+#define MAX_THREADS 64
+static int g_num_threads = DEFAULT_THREADS;
 #define MAX_FILTER_Q 10000
 #define CHUNK_WORDS 2048ULL
 #define CHUNK_K (CHUNK_WORDS * 64ULL)  /* 131,072 bits = 16 KB L1D-locked */
@@ -884,10 +886,10 @@ static LiftedSlice load_and_lift_g10_slice(const char *wpath, int req_start, int
         build_salez7_filter((uint32_t)d, Sd);
 
         uint64_t mu = barrett_mu(d);
-        pthread_t ths[NUM_THREADS];
-        MarkJob jobs[NUM_THREADS];
-        size_t chunk = (cur_n + NUM_THREADS - 1) / NUM_THREADS;
-        for (int t = 0; t < NUM_THREADS; t++) {
+        pthread_t ths[MAX_THREADS];
+        MarkJob jobs[MAX_THREADS];
+        size_t chunk = (cur_n + (size_t)g_num_threads - 1) / (size_t)g_num_threads;
+        for (int t = 0; t < g_num_threads; t++) {
             size_t j0 = (size_t)t * chunk;
             size_t j1 = j0 + chunk;
             if (j0 > cur_n) j0 = cur_n;
@@ -895,7 +897,7 @@ static LiftedSlice load_and_lift_g10_slice(const char *wpath, int req_start, int
             jobs[t] = (MarkJob){R, alive, j0, j1, d, mu, Sd, 0};
             pthread_create(&ths[t], NULL, mark_worker, &jobs[t]);
         }
-        for (int t = 0; t < NUM_THREADS; t++) {
+        for (int t = 0; t < g_num_threads; t++) {
             pthread_join(ths[t], NULL);
             cum_killed += jobs[t].killed;
         }
@@ -1423,6 +1425,15 @@ static int verify_128_selftest(void) {
 }
 
 int main(int argc, char **argv) {
+    const char *env_th = getenv("ES_THREADS");
+    if (env_th && env_th[0] != '\0') {
+        int nt = atoi(env_th);
+        if (nt < 1 || nt > MAX_THREADS) {
+            fprintf(stderr, "Invalid ES_THREADS=%s (must be in [1, %d])\n", env_th, MAX_THREADS);
+            return 2;
+        }
+        g_num_threads = nt;
+    }
     init_primes();
     if (!verify_published_filters()) { fprintf(stderr, "Salez parity fail\n"); return 1; }
     if (!verify_barrett()) return 1;
@@ -1507,6 +1518,15 @@ int main(int argc, char **argv) {
         const char *json_out = argv[12];
         const char *tsv_out  = argv[13];
 
+        if (argc >= 15) {
+            int nt = atoi(argv[14]);
+            if (nt < 1 || nt > MAX_THREADS) {
+                fprintf(stderr, "Invalid threads=%s (must be in [1, %d])\n", argv[14], MAX_THREADS);
+                return 2;
+            }
+            g_num_threads = nt;
+        }
+
         if (first_n < 0 || first_n > 64) {
             fprintf(stderr, "Invalid first_n=%d (must be in [0, 64])\n", first_n);
             return 2;
@@ -1516,8 +1536,8 @@ int main(int argc, char **argv) {
         u128_to_str(n_max, bnmax);
         printf("==========================================================================\n");
         printf("STAGE 23: HETEROGENEOUS G_10(*,%u) BARRETT HYBRID 64/128-BIT <= %s\n", m10, bnmax);
-        printf("  Base slice [%d, %d) | max_kill_d=%llu | n_sieve=%d first_n=%d q_pool=%u q_casc=%u\n",
-               b0, b1, (unsigned long long)max_kill_d, n_sieve, first_n, q_pool, q_casc);
+        printf("  Base slice [%d, %d) | threads=%d | max_kill_d=%llu | n_sieve=%d first_n=%d q_pool=%u q_casc=%u\n",
+               b0, b1, g_num_threads, (unsigned long long)max_kill_d, n_sieve, first_n, q_pool, q_casc);
         printf("==========================================================================\n");
         fflush(stdout);
 
@@ -1580,21 +1600,21 @@ int main(int argc, char **argv) {
         if (!verify_word_or_parity(G, ls.R10, ls.nR10_final)) return 2;
 
         Shared sh = {n_max, G, ls.R10, ls.nR10_final, q_casc, first_n, 1, 0, 0, 25, now_sec()};
-        pthread_t ths[NUM_THREADS];
-        WorkerArg wa[NUM_THREADS];
+        pthread_t ths[MAX_THREADS];
+        WorkerArg wa[MAX_THREADS];
         memset(wa, 0, sizeof(wa));
-        for (int t = 0; t < NUM_THREADS; t++) {
+        for (int t = 0; t < g_num_threads; t++) {
             wa[t].sh = &sh;
             pthread_create(&ths[t], NULL, sieve_worker, &wa[t]);
         }
-        for (int t = 0; t < NUM_THREADS; t++) pthread_join(ths[t], NULL);
+        for (int t = 0; t < g_num_threads; t++) pthread_join(ths[t], NULL);
         double sieve_wall_s = now_sec() - sh.t_sieve_start;
         double total_wall_s = ls.lift_s + sieve_wall_s;
 
         uint64_t tot_raw = 0, tot_sq = 0, tot_casc = 0, tot_p = 0, tot_gt64 = 0, tot_unres = 0;
         double tp = 0, ts = 0, tc = 0, tsv = 0;
         SurvRec gtop[TOP_K]; int n_gtop = 0;
-        for (int t = 0; t < NUM_THREADS; t++) {
+        for (int t = 0; t < g_num_threads; t++) {
             tot_raw += wa[t].raw_cands;
             tot_sq += wa[t].squares_skipped;
             tot_casc += wa[t].after_casc;
@@ -1612,7 +1632,7 @@ int main(int argc, char **argv) {
         size_t written = 0;
         u128 max_p = 0, min_p = 0;
         char bp[64], ba[64], bb[64], bc[64], bd[64];
-        for (int t = 0; t < NUM_THREADS; t++) {
+        for (int t = 0; t < g_num_threads; t++) {
             for (size_t i = 0; i < wa[t].n_all_wits; i++) {
                 const SurvRec *r = &wa[t].all_wits[i];
                 if (r->p > max_p) max_p = r->p;
@@ -1663,6 +1683,7 @@ int main(int argc, char **argv) {
                 ls.b_start, ls.b_end, ls.nR9_total, frac);
         fprintf(jf, "  \"max_kill_d\": %llu, \"slice_R10_final\": %zu,\n",
                 (unsigned long long)max_kill_d, ls.nR10_final);
+        fprintf(jf, "  \"threads\": %d,\n", g_num_threads);
         fprintf(jf, "  \"n_sieve\": %d, \"first_n\": %d, \"q_pool\": %u, \"q_cascade\": %u,\n",
                 n_sieve, first_n, q_pool, q_casc);
         fprintf(jf, "  \"lift_wall_s\": %.4f, \"sieve_wall_s\": %.4f, \"total_wall_s\": %.4f,\n",
@@ -1697,7 +1718,7 @@ int main(int argc, char **argv) {
     }
 
     fprintf(stderr, "Usage:\n  %s --lift-stats <wheel_G9> <m10> <b0> <b1> <max_kill_d> <json>\n"
-                    "  %s --run <N_max> <wheel_G9> <m10> <max_kill_d> <n_sieve> <first_n> <q_pool> <q_casc> <b0> <b1> <json> <tsv>\n",
+                    "  %s --run <N_max> <wheel_G9> <m10> <max_kill_d> <n_sieve> <first_n> <q_pool> <q_casc> <b0> <b1> <json> <tsv> [threads]\n",
             argv[0], argv[0]);
     return 1;
 }

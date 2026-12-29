@@ -9,7 +9,7 @@ Checks:
   4. Negative tamper tests: altered witness (`d-1`) and altered cert (`rem-1`) MUST both exit non-zero.
   5. Full `522,782 / 522,782` witness check (via `--witnesses-archive`, `--witnesses-dir`, or local `archive_runtime/campaign_shards/1e19_g9_m31_doublecheck`).
   6. Cross-platform C compilation check of core engines (plus `-ftrapv -Werror` for `stage18_hardened_1e19_engine.c`).
-  7. Optional `--figures` (regenerates 4 vector PDFs via `preprint/generate_figures.py`) and `--pdf` (compiles LaTeX preprint).
+  7. Optional `--figures` (regenerates 4 vector PDFs via `preprint/generate_figures.py`) and `--pdf` (compiles English & Chinese LaTeX preprints).
 """
 
 from __future__ import annotations
@@ -106,7 +106,7 @@ def main() -> None:
 
     t_start = time.perf_counter()
     results: list[tuple[str, str, str]] = []
-    print(f"=== Erdos-Straus 10^19 Reproducibility Check ({REPO_ROOT}) ===", flush=True)
+    print(f"=== Erdos-Straus 10^19 / 10^20 Reproducibility Check ({REPO_ROOT}) ===", flush=True)
 
     # 1. Zero-dependency Python spot-check
     proc = run_cmd([sys.executable, str(PREPRINT_DIR / "verify_1e19_sample.py"), "--samples", "200", "--seed", "2026"], REPO_ROOT)
@@ -151,13 +151,20 @@ def main() -> None:
         # Negative tamper sanity tests
         with tempfile.TemporaryDirectory(prefix="es_tamper_") as td:
             td_p = Path(td)
-            # Tamper 1 cert row (rem -> rem-1 or rem+1)
+            # Tamper 1 cert row (rem -> rem+1)
             cert_lines = cert_tsv.read_text(encoding="utf-8").splitlines()
             hdr_c, row_c = cert_lines[0], cert_lines[1].split("\t")
             row_c[1] = str(int(row_c[1]) + 1)
             bad_cert = td_p / "bad_cert.tsv"
             bad_cert.write_text(hdr_c + "\n" + "\t".join(row_c) + "\n", encoding="utf-8")
             tc = run_cmd([str(checker_exe), "--certs", str(bad_cert)], REPO_ROOT)
+
+            # Tamper 1 vacuous cert row (rem -> d, must be rejected by 0 < d && rem < d guard)
+            row_v = cert_lines[1].split("\t")
+            row_v[1] = row_v[0]
+            vac_cert = td_p / "vacuous_cert.tsv"
+            vac_cert.write_text(hdr_c + "\n" + "\t".join(row_v) + "\n", encoding="utf-8")
+            tv = run_cmd([str(checker_exe), "--certs", str(vac_cert)], REPO_ROOT)
 
             # Tamper 1 witness row (d -> d-1)
             wit_src = DATA_DIR / "s18_g9_31_1e19_s01_wits.tsv"
@@ -172,10 +179,10 @@ def main() -> None:
             else:
                 wit_rejected = None
 
-            if tc.returncode != 0 and (wit_rejected is True or wit_rejected is None):
-                record(results, "lean_negative_tamper", "PASS", f"bad_cert rc={tc.returncode}, bad_wit_rejected={wit_rejected}")
+            if tc.returncode != 0 and tv.returncode != 0 and (wit_rejected is True or wit_rejected is None):
+                record(results, "lean_negative_tamper", "PASS", f"bad_cert rc={tc.returncode}, vacuous_cert rc={tv.returncode}, bad_wit_rejected={wit_rejected}")
             else:
-                record(results, "lean_negative_tamper", "FAIL", f"bad_cert rc={tc.returncode}, bad_wit_rejected={wit_rejected}")
+                record(results, "lean_negative_tamper", "FAIL", f"bad_cert rc={tc.returncode}, vacuous_cert rc={tv.returncode}, bad_wit_rejected={wit_rejected}")
 
         # Full 522,782 witness verification
         if args.witnesses_archive:
@@ -230,6 +237,9 @@ def main() -> None:
                 ("stage18_hardened_1e19_engine.c", ["-O3", "-ftrapv", "-Wall", "-Wextra", "-Werror", "-pthread"], ["-lm"]),
                 ("build_g9_wheel.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
                 ("audit_composite_kills.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
+                ("stage21_g10_1e20_engine.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
+                ("stage22_additive_crossover.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
+                ("stage23_g10_doublecheck_engine.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
             ]
             ok_c = True
             err_msg = ""
@@ -244,7 +254,7 @@ def main() -> None:
                         err_msg = f"{src_name} {' '.join(flags)} failed: {(res.stdout + res.stderr).strip()[-240:]}"
                         break
             if ok_c:
-                record(results, "c_cross_platform_build", "PASS", f"4/4 builds OK (incl. stage18 -ftrapv -Werror) using {gcc.name}")
+                record(results, "c_cross_platform_build", "PASS", f"{len(c_targets)}/{len(c_targets)} builds OK (incl. stage18 -ftrapv -Werror, stage21-23) using {gcc.name}")
             else:
                 record(results, "c_cross_platform_build", "FAIL", err_msg)
 
@@ -276,6 +286,26 @@ def main() -> None:
                     msg_pdf = f"{cmd[0]} failed: {(pr.stdout + pr.stderr).strip()[-240:]}"
                     break
             record(results, "preprint_pdf", "PASS" if ok_pdf else "FAIL", msg_pdf)
+
+        xelatex = shutil.which("xelatex")
+        zh_tex = PREPRINT_DIR / "erdos_straus_preprint_zh.tex"
+        if not (xelatex and bibtex and zh_tex.exists()):
+            record(results, "preprint_pdf_zh", "SKIP", "xelatex/bibtex or erdos_straus_preprint_zh.tex not found")
+        else:
+            ok_zh = True
+            msg_zh = "rebuilt erdos_straus_preprint_zh.pdf"
+            for cmd in (
+                [xelatex, "-interaction=nonstopmode", "erdos_straus_preprint_zh.tex"],
+                [bibtex, "erdos_straus_preprint_zh"],
+                [xelatex, "-interaction=nonstopmode", "erdos_straus_preprint_zh.tex"],
+                [xelatex, "-interaction=nonstopmode", "erdos_straus_preprint_zh.tex"],
+            ):
+                pr = run_cmd(cmd, PREPRINT_DIR)
+                if pr.returncode != 0:
+                    ok_zh = False
+                    msg_zh = f"{cmd[0]} failed: {(pr.stdout + pr.stderr).strip()[-240:]}"
+                    break
+            record(results, "preprint_pdf_zh", "PASS" if ok_zh else "FAIL", msg_zh)
 
     n_pass = sum(1 for _, s, _ in results if s == "PASS")
     n_skip = sum(1 for _, s, _ in results if s == "SKIP")

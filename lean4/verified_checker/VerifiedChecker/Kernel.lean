@@ -686,6 +686,7 @@ inductive SalezEq
   deriving Repr, DecidableEq
 
 def checkCert (eq : SalezEq) (d rem p1 p2 p3 p4 : Nat) : Bool :=
+  (0 < d) && (rem < d) &&
   match eq with
   | .eq1a => checkCert_1a d rem p1 p2 p3 p4
   | .eq1b => checkCert_1b d rem p1 p2 p3 p4
@@ -697,14 +698,18 @@ def checkCert (eq : SalezEq) (d rem p1 p2 p3 p4 : Nat) : Bool :=
 
 theorem checkCert_sound (eq : SalezEq) (d rem p1 p2 p3 p4 : Nat)
     (h : checkCert eq d rem p1 p2 p3 p4 = true) :
-    ∀ p : Nat, 0 < p → p % 24 = 1 → p % d = rem → ES p := by
+    0 < d ∧ rem < d ∧ (∀ p : Nat, 0 < p → p % 24 = 1 → p % d = rem → ES p) := by
+  unfold checkCert at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  rcases h with ⟨⟨hd, hrem⟩, hcert⟩
+  refine ⟨hd, hrem, ?_⟩
   cases eq with
-  | eq1a => exact checkCert_1a_sound d rem p1 p2 p3 p4 h
-  | eq1b => exact checkCert_1b_sound d rem p1 p2 p3 p4 h
-  | eq1c => exact checkCert_1c_sound d rem p1 p2 p3 p4 h
-  | eq2a => exact checkCert_2a_sound d rem p1 p2 p3 p4 h
-  | eq2b => exact checkCert_2b_sound d rem p1 p2 p3 p4 h
-  | eq2c => exact checkCert_2c_sound d rem p1 p2 p3 p4 h
-  | eq2d => exact checkCert_2d_sound d rem p1 p2 p3 p4 h
+  | eq1a => exact checkCert_1a_sound d rem p1 p2 p3 p4 hcert
+  | eq1b => exact checkCert_1b_sound d rem p1 p2 p3 p4 hcert
+  | eq1c => exact checkCert_1c_sound d rem p1 p2 p3 p4 hcert
+  | eq2a => exact checkCert_2a_sound d rem p1 p2 p3 p4 hcert
+  | eq2b => exact checkCert_2b_sound d rem p1 p2 p3 p4 hcert
+  | eq2c => exact checkCert_2c_sound d rem p1 p2 p3 p4 hcert
+  | eq2d => exact checkCert_2d_sound d rem p1 p2 p3 p4 hcert
 
 end VerifiedChecker

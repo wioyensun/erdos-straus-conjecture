@@ -1,49 +1,62 @@
 {
-  "stage": 21,
-  "campaign": "full_1e20_G10_31_47",
+  "stage": 23,
+  "campaign": "doublecheck_1e20_G10_47_71",
   "n_max": "100000000000000000000",
-  "wheel_base": "wheel_G9_31.bin",
-  "G_9": 802241960520,
-  "G_10": 37705372144440,
-  "m9": 31,
-  "m10": 47,
-  "nR9": 31626086,
+  "wheel_base": "wheel_G9_47.bin",
+  "G_9": 1216302327240,
+  "G_10": 86357465234040,
+  "m9": 47,
+  "m10": 71,
+  "nR9": 50390158,
   "shards_completed": 200,
   "coverage": [
     0,
-    31626086
+    50390158
   ],
   "max_kill_d": 1000000,
-  "n_sieve": 56,
+  "n_sieve": 64,
+  "first_n": 8,
   "q_pool": 800,
   "q_cascade": 8000,
-  "raw_cands": 2161489484077,
+  "raw_cands": 1553871959278,
   "squares_skipped": 932912177,
-  "after_cascade": 10754494,
-  "primes_solved": 3825584,
-  "primes_gt_u64": 3094080,
+  "after_cascade": 11871770,
+  "primes_solved": 4225043,
+  "primes_gt_u64": 3416494,
   "unresolved": 0,
-  "lean_verified_per_shard": 3825584,
-  "lean_type_I": 1558329,
-  "lean_type_II": 2267255,
+  "lean_verified_per_shard": 4225043,
+  "lean_type_I": 1718847,
+  "lean_type_II": 2506196,
   "lean_final_dir_audit": {
     "mode": "witnesses_dir",
     "files": 200,
-    "passed": 3825584,
+    "passed": 4225043,
     "failed": 0,
-    "type_I": 1558329,
-    "type_II": 2267255,
+    "type_I": 1718847,
+    "type_II": 2506196,
     "max_e": 71,
-    "min_p": 56198968203361,
+    "min_p": 5893857994249,
     "max_p": 99999997586456145649,
-    "elapsed_ms": 18802
+    "elapsed_ms": 20727
   },
-  "total_lift_wall_s": 136.086,
-  "total_sieve_wall_s": 76027.47,
-  "total_wall_s": 76163.556,
-  "total_wall_h": 21.1565,
-  "effective_ints_per_s": 1312963906254587.2,
-  "orchestrator_elapsed_s": 64879.35,
+  "total_lift_wall_s": 177.717,
+  "total_sieve_wall_s": 73893.998,
+  "total_wall_s": 74071.715,
+  "total_wall_h": 20.5755,
+  "effective_ints_per_s": 1350042988203834.8,
+  "orchestrator_elapsed_s": 9380.4,
+  "cross_check_vs_stage21": {
+    "stage21_G_10": 37705372144440,
+    "stage21_squares_skipped": 932912177,
+    "stage23_squares_skipped": 932912177,
+    "squares_exact_match": true,
+    "stage21_champion_p": "93111194519588931841",
+    "stage21_champion_min_e": 71,
+    "stage23_champion_p": "93111194519588931841",
+    "stage23_champion_min_e": 71,
+    "champion_exact_match": true,
+    "top20_overlap_count": 18
+  },
   "global_top20": [
     {
       "p": "93111194519588931841",
@@ -53,15 +66,6 @@
       "b": "4848163",
       "c": "68284",
       "d": "4801364688006"
-    },
-    {
-      "p": "235691283578362921",
-      "min_e": 59,
-      "type": "I",
-      "a": "1",
-      "b": "632696035107",
-      "c": "10723661612",
-      "d": "5494655"
     },
     {
       "p": "24618534766372816201",
@@ -172,15 +176,6 @@
       "d": "7013"
     },
     {
-      "p": "21531033777838403569",
-      "min_e": 51,
-      "type": "I",
-      "a": "5",
-      "b": "1584404954407",
-      "c": "31066763812",
-      "d": "34652843"
-    },
-    {
       "p": "26984643613088321161",
       "min_e": 51,
       "type": "I",
@@ -208,6 +203,15 @@
       "d": "91002225239"
     },
     {
+      "p": "39528838274333808409",
+      "min_e": 51,
+      "type": "II",
+      "a": "1",
+      "b": "20647145",
+      "c": "404846",
+      "d": "478623536987"
+    },
+    {
       "p": "47432296432488359401",
       "min_e": 51,
       "type": "II",
@@ -224,6 +228,15 @@
       "b": "273686183",
       "c": "5366396",
       "d": "3597706037"
+    },
+    {
+      "p": "56584907533225722121",
+      "min_e": 51,
+      "type": "II",
+      "a": "1",
+      "b": "515303",
+      "c": "10104",
+      "d": "27452250197081"
     }
   ]
 }

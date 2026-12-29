@@ -77,9 +77,10 @@
     ]
   },
   "source_sha256": {
-    "VerifiedChecker/Kernel.lean": "366a8ddb886f5824a93f165c01995dd2326059a0e80964a3b56690a6e8350f5d",
-    "Main.lean": "d7fed95f5d5371e7faf6ad9e50ced3b5bae37ac597e858df488158bacdb496ee",
-    "es_verified_checker.exe": "9262cb7fb3ad94e9edd048e0887aab32666bf5f1f873428880b27f566d998401"
+    "VerifiedChecker/Kernel.lean": "0c12a0e08f46a5ed39f52faf66223db0bcb60d579c9e82422b851a6da561028c",
+    "Main.lean": "49da27078e7c7faa6f7dad7125ea69f085984f94eb16fe4a1c53d3a2044cf960",
+    "es_verified_checker.exe": "304b3473c721efa0f40b651a74846fe769cecd0344f8f08874741b1aee18e8d0"
   },
-  "exe_bytes": 5154304
+  "exe_bytes": 5157376,
+  "anti_vacuity_guard": "0 < d && rem < d"
 }

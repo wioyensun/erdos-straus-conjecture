@@ -14,10 +14,10 @@
 #include <math.h>
 
 #define WHEEL_MAGIC 0x4553573847380001ULL
-#define MAX_FILTER_Q 10000
-#define MAX_DIVS 16384
+#define MAX_FILTER_Q 32768
+#define MAX_DIVS 65536
 
-static uint64_t g_primes_list[2048];
+static uint64_t g_primes_list[4096];
 static int g_nprimes = 0;
 static uint8_t g_is_comp[MAX_FILTER_Q + 1];
 
@@ -147,7 +147,11 @@ static int get_divisors(uint64_t n, uint64_t *divs) {
         for (int k = 1; k <= facs[i].e; k++) {
             pp *= facs[i].p;
             for (int j = 0; j < cur; j++) {
-                if (nd >= MAX_DIVS) return nd;
+                if (nd >= MAX_DIVS) {
+                    fprintf(stderr, "FATAL: divisor overflow for n=%llu (MAX_DIVS=%d)\n",
+                            (unsigned long long)n, MAX_DIVS);
+                    exit(1);
+                }
                 divs[nd++] = divs[j] * pp;
             }
         }
@@ -197,7 +201,14 @@ static int modsqrt_odd_prime_pow(uint64_t s, uint64_t p, int e, uint64_t *out) {
         int half = (e + 1) / 2;
         uint64_t step = 1; for (int i = 0; i < half; i++) step *= p;
         int cnt = 0;
-        for (uint64_t x = 0; x < pe && cnt < 256; x += step) out[cnt++] = x;
+        for (uint64_t x = 0; x < pe; x += step) {
+            if (cnt >= 2048) {
+                fprintf(stderr, "FATAL: modsqrt_odd_prime_pow overflow (sp=0, p=%llu, e=%d)\n",
+                        (unsigned long long)p, e);
+                exit(1);
+            }
+            out[cnt++] = x;
+        }
         return cnt;
     }
     int v = 0; uint64_t t = sp;
@@ -219,11 +230,23 @@ static int modsqrt_odd_prime_pow(uint64_t s, uint64_t p, int e, uint64_t *out) {
     int cnt = 0;
     uint64_t base1 = mulmod64(r, scale, pe);
     uint64_t base2 = (pe - base1) % pe;
-    for (uint64_t m_off = 0; m_off < pe / scale && cnt < 256; m_off += mod) {
+    for (uint64_t m_off = 0; m_off < pe / scale; m_off += mod) {
         uint64_t x1 = (base1 + m_off * scale) % pe;
         uint64_t x2 = (base2 + m_off * scale) % pe;
+        if (cnt >= 2048) {
+            fprintf(stderr, "FATAL: modsqrt_odd_prime_pow overflow (p=%llu, e=%d)\n",
+                    (unsigned long long)p, e);
+            exit(1);
+        }
         out[cnt++] = x1;
-        if (x2 != x1 && cnt < 256) out[cnt++] = x2;
+        if (x2 != x1) {
+            if (cnt >= 2048) {
+                fprintf(stderr, "FATAL: modsqrt_odd_prime_pow overflow (p=%llu, e=%d)\n",
+                        (unsigned long long)p, e);
+                exit(1);
+            }
+            out[cnt++] = x2;
+        }
     }
     return cnt;
 }
@@ -232,7 +255,7 @@ static void modsqrt_all(uint64_t s, uint64_t n, uint64_t *out, int *cnt, int max
     if (n <= 1) { if (n == 1) { out[0] = 0; *cnt = 1; } return; }
     s %= n;
     Fac facs[32]; int nf = factor64(n, facs);
-    uint64_t cur[512], nxt[512], pr[256];
+    static uint64_t cur[4096], nxt[4096], pr[2048];
     cur[0] = 0; int ncur = 1; uint64_t cmod = 1;
     for (int i = 0; i < nf; i++) {
         uint64_t p = facs[i].p; int e = facs[i].e;
@@ -243,7 +266,11 @@ static void modsqrt_all(uint64_t s, uint64_t n, uint64_t *out, int *cnt, int max
         int nnxt = 0;
         for (int a = 0; a < ncur; a++) {
             for (int b = 0; b < npr; b++) {
-                if (nnxt >= max_out) break;
+                if (nnxt >= max_out || nnxt >= 4096) {
+                    fprintf(stderr, "FATAL: modsqrt_all overflow for n=%llu (max_out=%d)\n",
+                            (unsigned long long)n, max_out);
+                    exit(1);
+                }
                 nxt[nnxt++] = (cmod == 1) ? pr[b] : chrem2(cur[a], cmod, pr[b], pe);
             }
         }
@@ -259,6 +286,7 @@ typedef struct {
     uint32_t m;
     int eq_counts[8]; /* 0=1a, 1=1b, 2=1c, 3=2a, 4=2b, 5=2c, 6=2d */
     int eq_cap;       /* max emitted per equation type per d */
+    int unique_only;  /* 1 = emit exactly one cert per unique non-zero killed residue */
     uint8_t *seen;
     int total_unique;
     int total_emitted;
@@ -268,8 +296,10 @@ static void emit_cert(AuditCtx *ctx, int eq_idx, const char *eq_name,
                       uint32_t rem, uint32_t t,
                       uint64_t p1, uint64_t p2, uint64_t p3, uint64_t p4) {
     if (rem == 0) return;
-    if (!ctx->seen[rem]) { ctx->seen[rem] = 1; ctx->total_unique++; }
-    if (ctx->eq_counts[eq_idx] < ctx->eq_cap) {
+    int is_new = !ctx->seen[rem];
+    if (is_new) { ctx->seen[rem] = 1; ctx->total_unique++; }
+    int should_emit = ctx->unique_only ? is_new : (ctx->eq_counts[eq_idx] < ctx->eq_cap);
+    if (should_emit) {
         ctx->eq_counts[eq_idx]++;
         ctx->total_emitted++;
         fprintf(ctx->out, "%u\t%u\t%s\t%u\t%llu\t%llu\t%llu\t%llu\n",
@@ -280,16 +310,17 @@ static void emit_cert(AuditCtx *ctx, int eq_idx, const char *eq_name,
 }
 
 /* Verbatim copy of build_salez7_filter_cb with certificate emission */
-static void audit_one_d(uint32_t m, FILE *out, int eq_cap) {
+static int audit_one_d(uint32_t m, FILE *out, int eq_cap, int unique_only) {
     AuditCtx ctx;
     memset(&ctx, 0, sizeof(ctx));
-    ctx.out = out; ctx.m = m; ctx.eq_cap = eq_cap;
+    ctx.out = out; ctx.m = m; ctx.eq_cap = eq_cap; ctx.unique_only = unique_only;
     ctx.seen = (uint8_t *)calloc((size_t)m, 1);
     if (!ctx.seen) { fprintf(stderr, "OOM seen m=%u\n", m); exit(1); }
 
     uint64_t *D1 = (uint64_t *)malloc(MAX_DIVS * sizeof(uint64_t));
     uint64_t *D2 = (uint64_t *)malloc(MAX_DIVS * sizeof(uint64_t));
-    uint64_t Q[512];
+    uint64_t *Q  = (uint64_t *)malloc(4096 * sizeof(uint64_t));
+    if (!D1 || !D2 || !Q) { fprintf(stderr, "OOM work buffers m=%u\n", m); exit(1); }
     const uint32_t T[4] = {1, 2, 3, 6};
     uint32_t u = (uint32_t)gcd64(m, 3);
 
@@ -380,7 +411,11 @@ static void audit_one_d(uint32_t m, FILE *out, int eq_cap) {
         for (int j = 0; j < nd1; j++) {
             uint64_t b = D1[j];
             __uint128_t val128 = (__uint128_t)4 * b * m1 + 1;
-            if (val128 >= (((__uint128_t)1) << 63)) continue;
+            if (val128 >= (((__uint128_t)1) << 63)) {
+                fprintf(stderr, "FATAL: (2c) value exceeds 2^63 for d=%u, b=%llu, m1=%llu\n",
+                        m, (unsigned long long)b, (unsigned long long)m1);
+                exit(1);
+            }
             int nd2 = get_divisors((uint64_t)val128, D2);
             for (int k = 0; k < nd2; k++) {
                 uint64_t F = D2[k];
@@ -405,7 +440,7 @@ static void audit_one_d(uint32_t m, FILE *out, int eq_cap) {
                 uint64_t s2 = (F - mulmod64(4ULL * c, cdf, F)) % F;
                 if ((s2 - 1) % w2 != 0) continue;
                 int nq = 0;
-                modsqrt_all(s2, F, Q, &nq, 512);
+                modsqrt_all(s2, F, Q, &nq, 4096);
                 for (int ni = 0; ni < nq; ni++) {
                     uint64_t m4cd = 4ULL * cd;
                     uint64_t r1 = (m4cd - (F % m4cd)) % m4cd;
@@ -417,16 +452,79 @@ static void audit_one_d(uint32_t m, FILE *out, int eq_cap) {
             }
         }
     }
-    printf("  d=%8u | unique_nz=%7d | emitted=%4d | [1a:%d 1b:%d 1c:%d 2a:%d 2b:%d 2c:%d 2d:%d]\n",
-           m, ctx.total_unique, ctx.total_emitted,
+    if (unique_only && ctx.total_emitted != ctx.total_unique) {
+        fprintf(stderr, "FATAL: gap in cert emission for d=%u (emitted=%d != unique=%d)\n",
+                m, ctx.total_emitted, ctx.total_unique);
+        exit(1);
+    }
+    int emitted = ctx.total_emitted;
+    printf("  d=%8u | unique_nz=%7d | emitted=%7d | [1a:%d 1b:%d 1c:%d 2a:%d 2b:%d 2c:%d 2d:%d]\n",
+           m, ctx.total_unique, emitted,
            ctx.eq_counts[0], ctx.eq_counts[1], ctx.eq_counts[2], ctx.eq_counts[3],
            ctx.eq_counts[4], ctx.eq_counts[5], ctx.eq_counts[6]);
     fflush(stdout);
-    free(ctx.seen); free(D1); free(D2);
+    free(ctx.seen); free(D1); free(D2); free(Q);
+    return emitted;
+}
+
+static void collect_wheel_divs(uint64_t wheel_prod, uint64_t must_div, uint64_t max_kill_d,
+                               uint64_t *targets, int *nt, int max_nt) {
+    uint64_t *divs = (uint64_t *)malloc(MAX_DIVS * sizeof(uint64_t));
+    if (!divs) { fprintf(stderr, "OOM collecting wheel divs\n"); exit(1); }
+    int nd = get_divisors(wheel_prod, divs);
+    for (int i = 0; i < nd; i++) {
+        uint64_t d = divs[i];
+        if (d > must_div && (d % must_div) == 0 && d <= max_kill_d) {
+            if (*nt >= max_nt) {
+                fprintf(stderr, "FATAL: targets overflow (max_nt=%d)\n", max_nt);
+                exit(1);
+            }
+            targets[(*nt)++] = d;
+        }
+    }
+    free(divs);
 }
 
 int main(int argc, char **argv) {
     init_primes();
+
+    if (argc >= 2 && strcmp(argv[1], "--all-wheels") == 0) {
+        const char *out_path = (argc >= 3) ? argv[2] : "archive_runtime/audit_all_wheels_certs.tsv";
+        uint64_t max_kill_d = (argc >= 4) ? (uint64_t)strtoull(argv[3], NULL, 10) : 1000000ULL;
+        const int max_nt = 4096;
+        uint64_t *targets = (uint64_t *)malloc((size_t)max_nt * sizeof(uint64_t));
+        if (!targets) { fprintf(stderr, "OOM targets\n"); return 1; }
+        int nt = 0;
+
+        collect_wheel_divs(5ULL*7*11*13*17*19*23*29*47,    47, max_kill_d, targets, &nt, max_nt);
+        collect_wheel_divs(5ULL*7*11*13*17*19*23*29*31,    31, max_kill_d, targets, &nt, max_nt);
+        collect_wheel_divs(5ULL*7*11*13*17*19*23*29*31*47, 47, max_kill_d, targets, &nt, max_nt);
+        collect_wheel_divs(5ULL*7*11*13*17*19*23*29*47*71, 71, max_kill_d, targets, &nt, max_nt);
+
+        qsort(targets, (size_t)nt, sizeof(uint64_t), cmp_u64);
+        int nu = 0;
+        for (int i = 0; i < nt; i++) {
+            if (nu == 0 || targets[i] != targets[nu - 1]) {
+                targets[nu++] = targets[i];
+            }
+        }
+
+        FILE *out = fopen(out_path, "w");
+        if (!out) { fprintf(stderr, "Cannot open %s\n", out_path); free(targets); return 1; }
+        fprintf(out, "d\trem\teq\tt\tp1\tp2\tp3\tp4\n");
+        printf("Auditing ALL %d unique composite divisors (max_kill_d=%llu, 4 wheels) -> %s\n",
+               nu, (unsigned long long)max_kill_d, out_path);
+        int64_t total_certs = 0;
+        for (int i = 0; i < nu; i++) {
+            total_certs += audit_one_d((uint32_t)targets[i], out, 0, 1);
+        }
+        fclose(out);
+        free(targets);
+        printf("ALL-WHEELS COMPLETE: divisors=%d | unique_nz_certs=%lld -> %s\n",
+               nu, (long long)total_certs, out_path);
+        return 0;
+    }
+
     const char *out_path = (argc >= 2) ? argv[1] : "audit_composite_certs.tsv";
     int eq_cap = (argc >= 3) ? atoi(argv[2]) : 60;
 
@@ -455,7 +553,7 @@ int main(int argc, char **argv) {
     fprintf(out, "d\trem\teq\tt\tp1\tp2\tp3\tp4\n");
     printf("Auditing %d composite divisors (eq_cap=%d per equation per d) -> %s\n", nt, eq_cap, out_path);
     for (int i = 0; i < nt; i++) {
-        audit_one_d((uint32_t)targets[i], out, eq_cap);
+        audit_one_d((uint32_t)targets[i], out, eq_cap, 0);
     }
     fclose(out);
     return 0;

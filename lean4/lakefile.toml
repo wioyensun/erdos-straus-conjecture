@@ -1,6 +1,6 @@
 name = "erdos_straus_lemmas"
 version = "1.1.0"
-defaultTargets = ["erdos_straus_lemmas"]
+defaultTargets = ["erdos_straus_lemmas", "StatementAudit"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "erdos_straus_lemmas"
+
+[[lean_lib]]
+name = "StatementAudit"

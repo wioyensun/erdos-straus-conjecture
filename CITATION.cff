@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software, Lean 4 formalization, witness datasets, or preprint in your research, please cite it using the metadata below."
+message: "If you use this software, Lean 4 formalization, witness datasets, or preprints in your research, please cite it using the metadata below."
 type: software
 title: "Verified Computation to 10^20, Lean 4 Formalization, Lattice Phase Transitions, and Two-Track Quadratic-Residue Obstructions for the Erdős–Straus Conjecture"
-version: "1.2.1"
-date-released: "2026-12-28"
+version: "1.3.0"
+date-released: "2026-12-29"
 doi: "10.5281/zenodo.25713257"
 identifiers:
   - type: doi
@@ -28,4 +28,4 @@ keywords:
   - "Coppersmith method"
   - "quadratic residues"
   - "Landau-Ramanujan density"
-abstract: "A computational, formal, and structural investigation of the open Erdős–Straus conjecture (4/n = 1/x + 1/y + 1/z in positive integers for all n >= 2). Includes 58 zero-sorry Lean 4.36.0 theorems (47 Mathlib 4 theorems covering Mordell-24 reduction, all 7/7 Salez modular equations, Bradford maps, engine invariants, the 2-3 QR conspiracy, and generalized <2,3>-subgroup zero additive-avoidance theorems, plus 11 zero-Mathlib constructive soundness theorems compiled into the native es_verified_checker binary); heterogeneous double-checked G_9(47) and G_9(31) verification to 10^19 (298,983,494 identical squares skipped, 9,859/9,859 infinite-class certificates and 522,782/522,782 witnesses Lean-verified); streaming G_10(31, 47) hybrid 64/128-bit verification to 10^20 (21.16 h, zero unresolved, 3,825,584/3,825,584 surviving witnesses Lean-verified in 18.80 s, with 3,094,080 exceeding 2^64); 5-scale (10^10-10^20) titan QR/CRT invariance; Coppersmith/LLL trivial collapse and anti-collapse rho = 1 phase cliff analysis; and zero-parameter Landau-Ramanujan density alongside a 5,500,000-pair (10^8 -> 10^18) two-track additive vs. pure-QR crossover."
+abstract: "A computational, formal, and structural investigation of the open Erdős–Straus conjecture (4/n = 1/x + 1/y + 1/z in positive integers for all n >= 2). Includes 67 zero-sorry Lean 4.36.0 theorems (56 Mathlib 4 theorems across 12 families covering Mordell-24 reduction, all 7/7 Salez modular equations, Bradford maps, engine invariants, the 2-3 QR conspiracy, generalized <2,3>-subgroup zero additive-avoidance theorems, and Dahan (2026) involution and dual two-parameter criteria, plus 11 zero-Mathlib constructive soundness theorems with explicit 0 < d && rem < d anti-vacuity guards compiled into es_verified_checker, alongside a 10-theorem raw-type StatementAudit.lean); heterogeneous double-checked G_9(47)/G_9(31) verification to 10^19 (298,983,494 identical squares skipped, 9,859/9,859 infinite-class certificates and 522,782/522,782 witnesses Lean-verified); heterogeneous double-checked G_10(31, 47)/G_10(47, 71) verification to 10^20 (21.16 h / 20.58 h, bit-for-bit identical 932,912,177 squares skipped, zero unresolved, identical champion p = 93,111,194,519,588,931,841 with min_e = 71, 3,825,584 + 4,225,043 = 8,050,627 surviving witnesses and 206,233/206,233 all-wheels composite certificates across 416 divisors d <= 10^6 Lean-verified); 5-scale (10^10-10^20) titan QR/CRT invariance; Coppersmith/LLL trivial collapse and anti-collapse rho = 1 phase cliff analysis; zero-parameter Landau-Ramanujan density with a 5,500,000-pair (10^8 -> 10^18) two-track crossover; and bilingual English and Simplified Chinese A4 PDF preprints."

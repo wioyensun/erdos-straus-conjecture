@@ -65,8 +65,10 @@ def main() -> None:
     ap.add_argument("--exe", type=str, default=None)
     ap.add_argument("--lean-checker", type=str, default=None)
     ap.add_argument("--state-dir", type=str, default="campaign_shards")
+    ap.add_argument("--threads", type=int, default=16)
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
+    assert 1 <= args.threads <= 64, f"Invalid --threads={args.threads} (must be in [1, 64])"
 
     script_dir = Path(__file__).resolve().parent
     exe = resolve_exe("stage23_g10_doublecheck_engine", override=args.exe, script_dir=script_dir)
@@ -122,7 +124,7 @@ def main() -> None:
         f"  Engine : {exe}\n"
         f"  Lean   : {lean_exe}\n"
         f"  Wheel  : {wheel}\n"
-        f"  Params : n_sieve={args.n_sieve}, first_n={args.first_n}, q_pool={args.q_pool}, q_casc={args.q_cascade}, max_kill_d={args.max_kill_d}\n"
+        f"  Params : threads={args.threads}, n_sieve={args.n_sieve}, first_n={args.first_n}, q_pool={args.q_pool}, q_casc={args.q_cascade}, max_kill_d={args.max_kill_d}\n"
         f"  State  : {sdir}\n",
         flush=True,
     )
@@ -147,6 +149,7 @@ def main() -> None:
             str(args.max_kill_d), str(args.n_sieve), str(args.first_n),
             str(args.q_pool), str(args.q_cascade),
             str(b0), str(b1), str(out_json), str(out_tsv),
+            str(args.threads),
         ]
         print(f"[shard {sid+1:3d}/{args.shards}] base [{b0}, {b1}) running...", flush=True)
         proc = subprocess.run(cmd, cwd=str(sdir.parent.parent.parent), check=False)
@@ -192,6 +195,7 @@ def main() -> None:
         state["done"][key] = {
             "b0": b0,
             "b1": b1,
+            "threads": res.get("threads", args.threads),
             "lift_wall_s": res["lift_wall_s"],
             "sieve_wall_s": res["sieve_wall_s"],
             "total_wall_s": res["total_wall_s"],
