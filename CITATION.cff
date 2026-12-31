@@ -10,6 +10,9 @@ identifiers:
     value: "10.5281/zenodo.25713257"
     description: "Zenodo Concept DOI (represents all versions)"
   - type: doi
+    value: "10.5281/zenodo.25822794"
+    description: "Zenodo Version DOI for release v2.0.0"
+  - type: doi
     value: "10.5281/zenodo.25748354"
     description: "Zenodo Version DOI for release v1.3.0"
   - type: doi
