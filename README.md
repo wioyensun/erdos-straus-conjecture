@@ -50,7 +50,7 @@ erdos-straus-conjecture/
 
 | Pillar | Core Result | Epistemic Status |
 | :--- | :--- | :--- |
-| **Lean 4 Formalization** | **`96 / 96`** zero-`sorry` theorems (`85` Mathlib 4 across `15` families incl. Mordell-24, all `7/7` Salez eqs., `2`–`3` QR conspiracy, `<2,3>` subgroup, Dahan (2026) involution/Kneser stabilizer/dual criteria, finite-covering impossibility meta-theorem, Dyachenko ED2 equivalence, and `< 2^84` 2-limb `mulmod128`/Barrett/QR-mask soundness + `11` pure-`Init` executable soundness theorems with `0 < d && rem < d` guards) + **`21/21`** raw-type `StatementAudit.lean` | Unconditional machine-checked proof (standard axiom whitelist only) |
+| **Lean 4 Formalization** | **`96 / 96`** zero-`sorry` theorems (`85` Mathlib 4 across `15` families incl. Mordell-24, all `7/7` Salez eqs., `2`–`3` QR conspiracy, `<2,3>` subgroup, Dahan (2026) involution/Kneser stabilizer/dual criteria, finite-covering impossibility meta-theorem, Dyachenko ED2 equivalence, and `< 2^84` 2-limb `mulmod128`/Barrett/QR-mask soundness + `11` pure-`Init` executable soundness theorems with `0 < d && rem < d` guards) + **`21/21`** raw-type `StatementAudit.lean` + CI `Lean.collectAxioms` (100% decls) & built-in `leanchecker` `.olean` kernel replay | Unconditional machine-checked proof (standard axiom whitelist only) |
 | **Dual-Wheel `[2, 10^21]` L4 ECC (Stage 25)** | Primary `G_10(47, 71)` (`200/200` shards + `4` overlaps, `26.92 GPU-h`, `1.032×10^16 ints/s`, `1,629,091` solved) + Orthogonal `G_10(31, 47)` (`200/200` shards + `2` overlaps, `24.12 GPU-h`, `1.152×10^16 ints/s`, `1,473,504` solved): **identical `squares_skipped = 3,072,347,109` (`diff = 0`)**, **`0` unresolved**, union post-cascade champion `804,131,519,032,507,436,521` (`min_e = 59`, Type II; killed in `G_10(47,71)` by Lean certs `d ∈ {13277, 92939}`), **`3,102,595/3,102,595` witnesses**, **`1,422,570/1,422,570` wheel certs (`1,101` divisors `d <= 5×10^7`, `G_8 → G_9 → G_10`)**, and **`69,860/69,860` prime-filter certs (`q <= 16,000`)** Lean 4 PASS + **Stage 25D** (`40` intervals, `157,481` `p ≡ 1 mod 24` primes, `0` missed on both wheels) | Orthogonal dual-wheel + Hardware ECC + Lean 4 audited |
 | **Three-Way `10^20` (Stages 21/23/24)** | Local CPU `G_10(31, 47)` (`21.16 h`), local CPU `G_10(47, 71)` (`20.58 h`), and cloud NVIDIA L4 ECC `G_10(47, 71)` (`4.05 h`, `6.861×10^15 ints/s`, `5.23× / 5.08×` faster): three-way identical **`squares_skipped = 932,912,177`**, champion `93,111,194,519,588,931,841` (`min_e = 71`), **`14/14` counters & `20/20` Top-20 exact CPU↔L4 match**, `8,050,627/8,050,627` CPU witnesses Lean 4 PASS | Cross-architecture + dual-wheel + ECC closed |
 | **6-Scale Titan Anatomy (Stage 25B)** | Across `10^10–10^21`, prime-`e` pure-QR stays **`80.0%–100.0%`** (`10^21` union Top 10: `92.5%/87.5%`) and composite-`e` CRT cross-blocking stays **`58.5%–75.0%`** (`10^21` union Top 10: `65.6% = 59/90`) | Arbitrary-precision `python-flint` verification |
@@ -60,10 +60,16 @@ erdos-straus-conjecture/
 ### Cross-Platform Reproduction (Windows / Linux / macOS)
 
 ```bash
-# 1. One-command quick check (stdlib-only Python 3: sampling check up to 10^21 + Lean checker build +
+# 1. One-command quick check (stdlib-only Python 3: Lean source scan + sampling check up to 10^21 +
+#    Lean checker build + all-declaration collectAxioms audit + built-in leanchecker kernel replay +
 #    9,859/9,859 legacy certs + 69,860/69,860 prime-filter certs [auto-generated if uncached] +
 #    negative/vacuous tamper tests + v2.0.0 dual-wheel receipt checks + 12/12 C builds)
 python reproduce.py --quick
+
+# 1b. Full Lean 4 Mathlib 4 verification (parallel CI job verify-lean4-mathlib):
+#     builds erdos_straus_lemmas (85 thms) + StatementAudit (21 thms), runs Lean.collectAxioms
+#     over 100% of declarations, and replays .olean files via built-in leanchecker
+python reproduce.py --full-lean-only   # or add --full-lean to --quick
 
 # 2. Verify full 522,782 surviving 10^19 prime witnesses (Release v1.1.0 asset, 13.66 MiB)
 python reproduce.py --witnesses-archive witnesses_1e19_g9_m31_522782.tar.gz
@@ -115,7 +121,7 @@ $$
 
 | 模块 | 核心结果 | 证据状态 |
 | :--- | :--- | :--- |
-| **Lean 4 形式化总库** | **`96 / 96`** 零 `sorry` 定理（`85` Mathlib 4 共 `15` 族 + `11` 带 `0 < d && rem < d` 防空真守卫的纯 `Init` 可执行定理）+ **`21/21`** 独立原始类型 `StatementAudit.lean` | 无条件机器内核证明（仅标准公理白名单） |
+| **Lean 4 形式化总库** | **`96 / 96`** 零 `sorry` 定理（`85` Mathlib 4 共 `15` 族 + `11` 带 `0 < d && rem < d` 防空真守卫的纯 `Init` 可执行定理）+ **`21/21`** 独立原始类型 `StatementAudit.lean` + 云端双 Job `Lean.collectAxioms` 全声明审计与内置 `leanchecker` `.olean` 内核重放 | 无条件机器内核证明（仅标准公理白名单） |
 | **正交双轮 `[2, 10^21]` L4 ECC（Stage 25）** | 主轮 `G_10(47, 71)`（`26.92 GPU-h`，`1.032×10^16 ints/s`，`1,629,091` 求解）+ 正交轮 `G_10(31, 47)`（`24.12 GPU-h`，`1.152×10^16 ints/s`，`1,473,504` 求解）：**`squares_skipped = 3,072,347,109`（差值 `0`）**、**`0` 未解**；并集冠军 `804,131,519,032,507,436,521`（`min_e = 59`，Type II；主轮被 `d ∈ {13277, 92939}` 消除）；合计 **`3,102,595`** 见证、**`1,422,570`** 全轮 `50M` 证书（`1,101` 约数）与 **`69,860`** 素模证书 Lean 4 PASS + **Stage 25D** 双轮 `40` 微区间零漏筛 | 正交双轮 + 硬件 ECC + Lean 4 审计 |
 | **三轮 `10^20` 跨架构（Stages 21/23/24）** | 本机 CPU `G_10(31, 47)`（`21.16 h`）、本机 CPU `G_10(47, 71)`（`20.58 h`）与云端 NVIDIA L4 ECC `G_10(47, 71)`（`4.05 h`，`6.861×10^15 ints/s`，提速 `5.23× / 5.08×`）：三轮 **`squares_skipped = 932,912,177`** 与冠军 `93,111,194,519,588,931,841`（`min_e = 71`）一致，**CPU↔L4 `14/14` 计数与 `20/20` Top 20 逐位全等**，`8,050,627/8,050,627` 本机见证 Lean 4 PASS | 跨架构 + 双轮正交 + ECC 闭环 |
 | **六尺度泰坦解剖（Stage 25B）** | 横跨 `10^10–10^21`，素数 `e` 纯 QR 稳定占 **`80.0%–100.0%`**（`10^21` 并集 Top 10：`92.5%/87.5%`），合数 `e` CRT 跨模封锁占 **`58.5%–75.0%`**（`10^21` 并集 Top 10：`65.6% = 59/90`） | 任意精度 `python-flint` 核验 |
