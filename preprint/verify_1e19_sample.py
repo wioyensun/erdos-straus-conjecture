@@ -66,6 +66,20 @@ GLOBAL_TOP10_1E20 = [
     (1137144589028115529, "I", 51, 563, 862765, 16928, 29848668341),
 ]
 
+# Top 10 post-cascade 10^21 dual-wheel union survivors (Stage 25: G_10(47,71) U G_10(31,47), q_cascade=16,000, incl. > 2^64)
+GLOBAL_TOP10_1E21 = [
+    (804131519032507436521, "II", 59, 57777, 81667927837, 1384203146, 42605),
+    (279351422333603217361, "I", 55, 331, 134309, 2448, 86401339551766),
+    (361099811947950300289, "I", 55, 1, 177928849, 3235070, 27905100506126),
+    (649523044604088079681, "I", 55, 1871, 231999636109, 4218175236, 20574826),
+    (1137144589028115529, "I", 51, 563, 862765, 16928, 29848668341),
+    (11193579786109855369, "II", 51, 8569, 11219, 388, 29108827805),
+    (21531033777838403569, "I", 51, 5, 1584404954407, 31066763812, 34652843),
+    (56584907533225722121, "II", 51, 1, 515303, 10104, 27452250197081),
+    (102614186604652830409, "II", 51, 2137, 4136003, 81140, 2902431965),
+    (327728055210558546769, "II", 51, 1, 100530078285447407, 1971178005597008, 815),
+]
+
 
 def is_prime_64(n: int) -> bool:
     """Deterministic Miller-Rabin for all n < 3.317e24 (Sorenson-Webster 2017)."""
@@ -296,12 +310,32 @@ def main() -> None:
         if e > max_e20:
             max_e20 = e
 
+    # 6. Verify embedded Top-10 global 10^21 survivors (Stage 25, G_10(47, 71), incl. > 2^64)
+    for p, typ, e, a, b, c, d in GLOBAL_TOP10_1E21:
+        assert p <= 10**21 and is_prime_64(p) and (p % 840 in MORDELL_840), f"Bad 10^21 prime {p}"
+        x, y, z = reconstruct_xyz(p, typ, e, a, b, c, d)
+        assert verify_es(p, x, y, z), f"10^21 Top-10 witness failed for {p}"
+
+    # 7. Independently solve & verify 20 random Mordell-24 primes in [5e20, 1e21]
+    ps21 = sample_primes_1mod24_range(5 * 10**20, 10**21, 20, args.seed + 2)
+    t21_cnt = {"I": 0, "II": 0}
+    max_e21 = 0
+    for p in ps21:
+        typ, e, a, b, c, d = solve_es_prime(p)
+        x, y, z = reconstruct_xyz(p, typ, e, a, b, c, d)
+        assert verify_es(p, x, y, z), f"10^21 solver witness failed for {p}"
+        t21_cnt[typ] += 1
+        if e > max_e21:
+            max_e21 = e
+
     elapsed = time.perf_counter() - t0
     print(f"GLOBAL_TOP20_1E19     : {len(GLOBAL_TOP20_1E19)}/{len(GLOBAL_TOP20_1E19)} PASS (0 failures)")
     print(f"TOP3_UNBOUNDED_TYPE_I : {len(TOP3_UNBOUNDED_TYPE_I)}/{len(TOP3_UNBOUNDED_TYPE_I)} PASS (0 failures)")
     print(f"RANDOM_SLICE_1E19     : {len(ps)}/{len(ps)} PASS (II={t_cnt['II']}, I={t_cnt['I']}, max_e={max_e_seen}, seed={args.seed})")
     print(f"GLOBAL_TOP10_1E20     : {len(GLOBAL_TOP10_1E20)}/{len(GLOBAL_TOP10_1E20)} PASS (0 failures)")
     print(f"RANDOM_SLICE_1E20     : {len(ps20)}/{len(ps20)} PASS (II={t20_cnt['II']}, I={t20_cnt['I']}, max_e={max_e20}, seed={args.seed + 1})")
+    print(f"GLOBAL_TOP10_1E21     : {len(GLOBAL_TOP10_1E21)}/{len(GLOBAL_TOP10_1E21)} PASS (0 failures)")
+    print(f"RANDOM_SLICE_1E21     : {len(ps21)}/{len(ps21)} PASS (II={t21_cnt['II']}, I={t21_cnt['I']}, max_e={max_e21}, seed={args.seed + 2})")
     print(f"ELAPSED               : {elapsed:.2f}s")
 
 

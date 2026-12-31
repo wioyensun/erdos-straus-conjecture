@@ -2,7 +2,7 @@
   "passed": true,
   "available": true,
   "skipped": false,
-  "trials": 56,
+  "trials": 85,
   "max_error": 0.0,
   "theorem_names": [
     "ErdosStraus.typeI_valid_nat",
@@ -60,7 +60,36 @@
     "ErdosStraus.dahan_lemma310_coprime_reduction",
     "ErdosStraus.dahan_lemma312_sieve_disjoint",
     "ErdosStraus.dahan_thm39_typeII_iff",
-    "ErdosStraus.dahan_thm314_typeI_iff"
+    "ErdosStraus.dahan_thm314_typeI_iff",
+    "ErdosStraus.two_three_gen_qr_zero_additive_avoidance",
+    "ErdosStraus.q23_12dvd_zero_additive_avoidance",
+    "ErdosStraus.divisor_pair_iff_quotient_neg_one",
+    "ErdosStraus.kneser_stabilizer_coset_bounds",
+    "ErdosStraus.avoid_involution_maximal_2primary",
+    "ErdosStraus.prime_3mod4_stabilizer_odd_qr",
+    "ErdosStraus.twisted_jacobi_crt_obstruction",
+    "ErdosStraus.dahan_thm21_modulator_free_typeII_iff",
+    "ErdosStraus.dahan_lemma62_semicomposite_witness_valid",
+    "ErdosStraus.dahan_prop63_semicomposite_disjoint_fixed_p",
+    "ErdosStraus.dahan_lemma64_bonferroni_even_majorant",
+    "ErdosStraus.dahan_prop71_exact_bilinear_typeII_iff",
+    "ErdosStraus.not_es_one",
+    "ErdosStraus.modular_es_rule_misses_one",
+    "ErdosStraus.salez7_all_rules_miss_one",
+    "ErdosStraus.bradford_2026_modulus_gt_e_succ",
+    "ErdosStraus.salez_eq1a_prime_modulus_qnr_obstruction",
+    "ErdosStraus.finite_modular_es_covering_impossible_primes",
+    "ErdosStraus.finite_non_one_covering_impossible_mordell24",
+    "ErdosStraus.dyachenko_ed2_sound",
+    "ErdosStraus.dyachenko_ed2_iff_typeII_factorization",
+    "ErdosStraus.addmod128_exact",
+    "ErdosStraus.mulmod128_two_limb_gen",
+    "ErdosStraus.mulmod128_lt_2p68_exact",
+    "ErdosStraus.mulmod128_lt_2p84_exact",
+    "ErdosStraus.mulmod128_sym42_lt_2p84_exact",
+    "ErdosStraus.mod128_barrett_split_exact",
+    "ErdosStraus.is_square128_qr_masks_sound",
+    "ErdosStraus.is_square_bracket_iff"
   ],
   "axioms": {
     "ErdosStraus.typeI_valid_nat": [
@@ -204,6 +233,7 @@
     "ErdosStraus.word_or_shift_identity": [
       "propext"
     ],
+    "ErdosStraus.sieve_partition_soundness": [],
     "ErdosStraus.barrett_mod_exact": [
       "Classical.choice",
       "Quot.sound",
@@ -322,12 +352,152 @@
       "Quot.sound",
       "propext"
     ],
-    "ErdosStraus.sieve_partition_soundness": []
+    "ErdosStraus.two_three_gen_qr_zero_additive_avoidance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.q23_12dvd_zero_additive_avoidance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.divisor_pair_iff_quotient_neg_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.kneser_stabilizer_coset_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.avoid_involution_maximal_2primary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.prime_3mod4_stabilizer_odd_qr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.twisted_jacobi_crt_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.dahan_thm21_modulator_free_typeII_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.dahan_lemma62_semicomposite_witness_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.dahan_prop63_semicomposite_disjoint_fixed_p": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.dahan_lemma64_bonferroni_even_majorant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.dahan_prop71_exact_bilinear_typeII_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosStraus.not_es_one": [
+      "propext"
+    ],
+    "ErdosStraus.modular_es_rule_misses_one": [
+      "propext"
+    ],
+    "ErdosStraus.salez7_all_rules_miss_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.bradford_2026_modulus_gt_e_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.salez_eq1a_prime_modulus_qnr_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.finite_modular_es_covering_impossible_primes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.finite_non_one_covering_impossible_mordell24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.dyachenko_ed2_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.dyachenko_ed2_iff_typeII_factorization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.addmod128_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.mulmod128_two_limb_gen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.mulmod128_lt_2p68_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.mulmod128_lt_2p84_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.mulmod128_sym42_lt_2p84_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosStraus.mod128_barrett_split_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ErdosStraus.is_square128_qr_masks_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ErdosStraus.is_square_bracket_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
+  "statement_audit_theorems": 21,
   "backend": "lean4_subprocess",
   "warm_hit": false,
   "mathlib_ready": true,
   "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
-  "elapsed_ms": 38872.3,
-  "receipt_type": "lean4_formal"
+  "elapsed_ms": 25486.2,
+  "receipt_type": "lean4_formal",
+  "compile_elapsed_ms": 25808.8,
+  "statement_audit_elapsed_ms": 12323.5
 }

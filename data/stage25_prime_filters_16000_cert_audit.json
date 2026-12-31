@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "stage": "25C",
+  "track": "stage_ab_prime_filters_salez7_cert_audit",
+  "q_min": 5,
+  "q_max": 16000,
+  "distinct_primes_audited": 1860,
+  "distinct_primes_with_nonzero_certs": 1859,
+  "primes_with_singleton_Sq_zero_only": [
+    3361
+  ],
+  "total_nonzero_certs": 69860,
+  "stage12_parity_checked_le_2000": "301/301",
+  "stage12_parity_exact": true,
+  "nonzero_qr_residues_in_Sq": 0,
+  "cert_tsv": "archive_runtime/audit_prime_filters_16000_certs.tsv",
+  "cert_tsv_bytes": 2215866,
+  "cert_tsv_sha256": "da45f3f346ed6b0f4365cbbf515ec1604b250b6277ed65f74225e1809a0214a5",
+  "checker_filename": "es_verified_checker.exe",
+  "checker_sha256": "304b3473c721efa0f40b651a74846fe769cecd0344f8f08874741b1aee18e8d0",
+  "export_wall_s": 0.144,
+  "lean_wall_s": 0.315,
+  "total_wall_s": 0.577,
+  "lean_checker_output": {
+    "mode": "certs",
+    "distinct_d": 1859,
+    "passed": 69860,
+    "failed": 0,
+    "elapsed_ms": 258,
+    "per_eq_pass": {
+      "1a": 43230,
+      "1b": 8594,
+      "1c": 0,
+      "2a": 8594,
+      "2b": 0,
+      "2c": 9442,
+      "2d": 0
+    },
+    "per_eq_fail": {
+      "1a": 0,
+      "1b": 0,
+      "1c": 0,
+      "2a": 0,
+      "2b": 0,
+      "2c": 0,
+      "2d": 0
+    }
+  }
+}

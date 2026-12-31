@@ -1,0 +1,1626 @@
+{
+  "schema_version": "1.0",
+  "stage": "25D",
+  "track": "independent_pure_python_gmpy2_microslice_audit",
+  "code_sharing_with_c_cuda": false,
+  "primality_oracle": "gmpy2 2.3.2 next_prime/is_prime (BPSW)",
+  "wheels_audited": [
+    "g10_47_71",
+    "g10_31_47"
+  ],
+  "seed": 20261230,
+  "parameters": {
+    "random_slices": 20,
+    "random_width": 2000000,
+    "survivor_slices": 20,
+    "survivor_width": 1000000,
+    "interval_domain": [
+      "100000000000000000000",
+      "1000000000000000000000"
+    ],
+    "total_span": 60000000
+  },
+  "certificates": {
+    "prime_filters_16000_tsv": "archive_runtime/audit_prime_filters_16000_certs.tsv",
+    "prime_filters_16000_sha256": "da45f3f346ed6b0f4365cbbf515ec1604b250b6277ed65f74225e1809a0214a5",
+    "prime_filters_16000_count": 69860,
+    "prime_filters_distinct_q": 1859,
+    "all_wheels_tsv": "archive_runtime/audit_all_wheels_50m_certs.tsv",
+    "all_wheels_sha256": "5eceb1e25df009288f8f21aa33f9fa93f4d2d11f5b74def0aac12ba51b444b00",
+    "all_wheels_count": 1422570,
+    "legacy_composite_tsv": "data/audit_composite_certs.tsv",
+    "legacy_composite_sha256": "e0486a86719c5c78befc536164e101ceba20b887c5d0f68c2248d098235c2330",
+    "legacy_composite_count": 9859
+  },
+  "totals": {
+    "n_slices": 40,
+    "total_span": 60000000,
+    "primes_total_enumerated": 1260261,
+    "primes_1mod24_enumerated": 157481,
+    "enum_wall_s": 7.201,
+    "total_wall_s": 12.866
+  },
+  "cohort_totals": {
+    "random": {
+      "n_slices": 20,
+      "span": 40000000,
+      "primes_total": 838601,
+      "primes_1mod24": 104858,
+      "survivors_by_wheel": {
+        "g10_47_71": 0,
+        "g10_31_47": 0
+      },
+      "unexplained_missed_by_wheel": {
+        "g10_47_71": 0,
+        "g10_31_47": 0
+      }
+    },
+    "survivor_centered": {
+      "n_slices": 20,
+      "span": 20000000,
+      "primes_total": 421660,
+      "primes_1mod24": 52623,
+      "survivors_by_wheel": {
+        "g10_47_71": 14,
+        "g10_31_47": 19
+      },
+      "unexplained_missed_by_wheel": {
+        "g10_47_71": 0,
+        "g10_31_47": 0
+      }
+    }
+  },
+  "per_wheel_totals": {
+    "g10_47_71": {
+      "label": "G_10(47, 71)",
+      "G_10": "86357465234040",
+      "wheel_cert_coverage": {
+        "distinct_divisors": 758,
+        "total_residue_rules": 895689
+      },
+      "survivors_verified": 14,
+      "killed_by_lean_prime_cert": 157461,
+      "killed_by_lean_wheel_cert": 6,
+      "witness_invalid": 0,
+      "false_survivor_hit_cert": 0,
+      "non_prime_witness": 0,
+      "unexplained_missed": 0,
+      "errors_sample": [],
+      "partition_exact": true,
+      "passed": true
+    },
+    "g10_31_47": {
+      "label": "G_10(31, 47)",
+      "G_10": "37705372144440",
+      "wheel_cert_coverage": {
+        "distinct_divisors": 793,
+        "total_residue_rules": 1022547
+      },
+      "survivors_verified": 19,
+      "killed_by_lean_prime_cert": 157461,
+      "killed_by_lean_wheel_cert": 1,
+      "witness_invalid": 0,
+      "false_survivor_hit_cert": 0,
+      "non_prime_witness": 0,
+      "unexplained_missed": 0,
+      "errors_sample": [],
+      "partition_exact": true,
+      "passed": true
+    }
+  },
+  "cross_wheel_comparison": {
+    "wheel_a": "g10_47_71",
+    "wheel_b": "g10_31_47",
+    "common_survivors": 13,
+    "only_in_a_count": 1,
+    "only_in_b_count": 6,
+    "only_in_a": [
+      {
+        "slice": "S02",
+        "p": "279351422333603217361",
+        "reason_in_b": "killed_by_g10_31_47_wheel_cert_d=899"
+      }
+    ],
+    "only_in_b": [
+      {
+        "slice": "S01",
+        "p": "804131519032507436521",
+        "reason_in_a": "killed_by_g10_47_71_wheel_cert_d=13277"
+      },
+      {
+        "slice": "S06",
+        "p": "327728055210558546769",
+        "reason_in_a": "killed_by_g10_47_71_wheel_cert_d=355"
+      },
+      {
+        "slice": "S12",
+        "p": "124365341151477324649",
+        "reason_in_a": "killed_by_g10_47_71_wheel_cert_d=14413"
+      },
+      {
+        "slice": "S14",
+        "p": "242551416671797910881",
+        "reason_in_a": "killed_by_g10_47_71_wheel_cert_d=16685"
+      },
+      {
+        "slice": "S17",
+        "p": "405329547098927232721",
+        "reason_in_a": "killed_by_g10_47_71_wheel_cert_d=2059"
+      },
+      {
+        "slice": "S20",
+        "p": "494140443875612073409",
+        "reason_in_a": "killed_by_g10_47_71_wheel_cert_d=355"
+      }
+    ]
+  },
+  "passed": true,
+  "slices": [
+    {
+      "id": "R01",
+      "cohort": "random",
+      "lo": "767619331361799777698",
+      "hi": "767619331361801777697",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41385,
+      "primes_1mod24": 5177,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5177,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5177,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "cohort": "random",
+      "lo": "394742968982697710348",
+      "hi": "394742968982699710347",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42454,
+      "primes_1mod24": 5379,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5379,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5379,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "cohort": "random",
+      "lo": "648053667104386043835",
+      "hi": "648053667104388043834",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41774,
+      "primes_1mod24": 5154,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5154,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5154,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "cohort": "random",
+      "lo": "336572579017710018875",
+      "hi": "336572579017712018874",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42341,
+      "primes_1mod24": 5263,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5263,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5263,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "cohort": "random",
+      "lo": "360212062496425744424",
+      "hi": "360212062496427744423",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42163,
+      "primes_1mod24": 5263,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5263,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5263,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "cohort": "random",
+      "lo": "760159329400103536051",
+      "hi": "760159329400105536050",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41685,
+      "primes_1mod24": 5237,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5237,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5237,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "cohort": "random",
+      "lo": "815289336391709241169",
+      "hi": "815289336391711241168",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41689,
+      "primes_1mod24": 5242,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5242,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5242,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "cohort": "random",
+      "lo": "973489769704879198937",
+      "hi": "973489769704881198936",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41314,
+      "primes_1mod24": 5248,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5248,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5248,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "cohort": "random",
+      "lo": "407160730145624723981",
+      "hi": "407160730145626723980",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42170,
+      "primes_1mod24": 5386,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5386,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5386,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "cohort": "random",
+      "lo": "947329935898022032545",
+      "hi": "947329935898024032544",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41167,
+      "primes_1mod24": 5127,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5127,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5127,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "cohort": "random",
+      "lo": "864250587502263049799",
+      "hi": "864250587502265049798",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41426,
+      "primes_1mod24": 5107,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5107,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5107,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "cohort": "random",
+      "lo": "647348885191164332938",
+      "hi": "647348885191166332937",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41873,
+      "primes_1mod24": 5222,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5222,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5222,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R13",
+      "cohort": "random",
+      "lo": "513725644997645256838",
+      "hi": "513725644997647256837",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42175,
+      "primes_1mod24": 5269,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5269,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5269,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R14",
+      "cohort": "random",
+      "lo": "137397872146756092706",
+      "hi": "137397872146758092705",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42751,
+      "primes_1mod24": 5404,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5404,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5404,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R15",
+      "cohort": "random",
+      "lo": "586214842284235983761",
+      "hi": "586214842284237983760",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42187,
+      "primes_1mod24": 5334,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5334,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5334,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R16",
+      "cohort": "random",
+      "lo": "559822067130722165710",
+      "hi": "559822067130724165709",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42300,
+      "primes_1mod24": 5291,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5291,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5291,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R17",
+      "cohort": "random",
+      "lo": "441505277974965013712",
+      "hi": "441505277974967013711",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42116,
+      "primes_1mod24": 5179,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5179,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5179,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R18",
+      "cohort": "random",
+      "lo": "807587480550973212208",
+      "hi": "807587480550975212207",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41578,
+      "primes_1mod24": 5147,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5147,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5147,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R19",
+      "cohort": "random",
+      "lo": "174693593391685614185",
+      "hi": "174693593391687614184",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 42788,
+      "primes_1mod24": 5366,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5366,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5366,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "R20",
+      "cohort": "random",
+      "lo": "627995747282247015108",
+      "hi": "627995747282249015107",
+      "width": 2000000,
+      "center_p": null,
+      "center_min_e": null,
+      "primes_total": 41265,
+      "primes_1mod24": 5063,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5063,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 5063,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S01",
+      "cohort": "survivor_centered",
+      "lo": "804131519032506936521",
+      "hi": "804131519032507936520",
+      "width": 1000000,
+      "center_p": "804131519032507436521",
+      "center_min_e": 59,
+      "primes_total": 20892,
+      "primes_1mod24": 2609,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 2608,
+          "killed_by_lean_wheel_cert": 1,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "804131519032507436521"
+          ],
+          "killed_by_lean_prime_cert": 2608,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "cohort": "survivor_centered",
+      "lo": "279351422333602717361",
+      "hi": "279351422333603717360",
+      "width": 1000000,
+      "center_p": "279351422333603217361",
+      "center_min_e": 55,
+      "primes_total": 21406,
+      "primes_1mod24": 2665,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "279351422333603217361"
+          ],
+          "killed_by_lean_prime_cert": 2664,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 2664,
+          "killed_by_lean_wheel_cert": 1,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "cohort": "survivor_centered",
+      "lo": "361099811947949800289",
+      "hi": "361099811947950800288",
+      "width": 1000000,
+      "center_p": "361099811947950300289",
+      "center_min_e": 55,
+      "primes_total": 21060,
+      "primes_1mod24": 2641,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "361099811947950300289"
+          ],
+          "killed_by_lean_prime_cert": 2640,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "361099811947950300289"
+          ],
+          "killed_by_lean_prime_cert": 2640,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "cohort": "survivor_centered",
+      "lo": "649523044604087579681",
+      "hi": "649523044604088579680",
+      "width": 1000000,
+      "center_p": "649523044604088079681",
+      "center_min_e": 55,
+      "primes_total": 20866,
+      "primes_1mod24": 2577,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "649523044604088079681"
+          ],
+          "killed_by_lean_prime_cert": 2576,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "649523044604088079681"
+          ],
+          "killed_by_lean_prime_cert": 2576,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "cohort": "survivor_centered",
+      "lo": "102614186604652330409",
+      "hi": "102614186604653330408",
+      "width": 1000000,
+      "center_p": "102614186604652830409",
+      "center_min_e": 51,
+      "primes_total": 21792,
+      "primes_1mod24": 2710,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "102614186604652830409"
+          ],
+          "killed_by_lean_prime_cert": 2709,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "102614186604652830409"
+          ],
+          "killed_by_lean_prime_cert": 2709,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "cohort": "survivor_centered",
+      "lo": "327728055210558046769",
+      "hi": "327728055210559046768",
+      "width": 1000000,
+      "center_p": "327728055210558546769",
+      "center_min_e": 51,
+      "primes_total": 21202,
+      "primes_1mod24": 2685,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 2684,
+          "killed_by_lean_wheel_cert": 1,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "327728055210558546769"
+          ],
+          "killed_by_lean_prime_cert": 2684,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "cohort": "survivor_centered",
+      "lo": "485832673846465552649",
+      "hi": "485832673846466552648",
+      "width": 1000000,
+      "center_p": "485832673846466052649",
+      "center_min_e": 51,
+      "primes_total": 20809,
+      "primes_1mod24": 2606,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "485832673846466052649"
+          ],
+          "killed_by_lean_prime_cert": 2605,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "485832673846466052649"
+          ],
+          "killed_by_lean_prime_cert": 2605,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "cohort": "survivor_centered",
+      "lo": "553462823932411372361",
+      "hi": "553462823932412372360",
+      "width": 1000000,
+      "center_p": "553462823932411872361",
+      "center_min_e": 51,
+      "primes_total": 20801,
+      "primes_1mod24": 2653,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "553462823932411872361"
+          ],
+          "killed_by_lean_prime_cert": 2652,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "553462823932411872361"
+          ],
+          "killed_by_lean_prime_cert": 2652,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "cohort": "survivor_centered",
+      "lo": "702205872011517574841",
+      "hi": "702205872011518574840",
+      "width": 1000000,
+      "center_p": "702205872011518074841",
+      "center_min_e": 51,
+      "primes_total": 20904,
+      "primes_1mod24": 2625,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "702205872011518074841"
+          ],
+          "killed_by_lean_prime_cert": 2624,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "702205872011518074841"
+          ],
+          "killed_by_lean_prime_cert": 2624,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S10",
+      "cohort": "survivor_centered",
+      "lo": "917652227021405775281",
+      "hi": "917652227021406775280",
+      "width": 1000000,
+      "center_p": "917652227021406275281",
+      "center_min_e": 51,
+      "primes_total": 20723,
+      "primes_1mod24": 2597,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "917652227021406275281"
+          ],
+          "killed_by_lean_prime_cert": 2596,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "917652227021406275281"
+          ],
+          "killed_by_lean_prime_cert": 2596,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "cohort": "survivor_centered",
+      "lo": "947519492324393309129",
+      "hi": "947519492324394309128",
+      "width": 1000000,
+      "center_p": "947519492324393809129",
+      "center_min_e": 51,
+      "primes_total": 20525,
+      "primes_1mod24": 2548,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "947519492324393809129"
+          ],
+          "killed_by_lean_prime_cert": 2547,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "947519492324393809129"
+          ],
+          "killed_by_lean_prime_cert": 2547,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "cohort": "survivor_centered",
+      "lo": "124365341151476824649",
+      "hi": "124365341151477824648",
+      "width": 1000000,
+      "center_p": "124365341151477324649",
+      "center_min_e": 47,
+      "primes_total": 21405,
+      "primes_1mod24": 2635,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 2634,
+          "killed_by_lean_wheel_cert": 1,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "124365341151477324649"
+          ],
+          "killed_by_lean_prime_cert": 2634,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S13",
+      "cohort": "survivor_centered",
+      "lo": "135164086074451339409",
+      "hi": "135164086074452339408",
+      "width": 1000000,
+      "center_p": "135164086074451839409",
+      "center_min_e": 47,
+      "primes_total": 21547,
+      "primes_1mod24": 2706,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "135164086074451839409"
+          ],
+          "killed_by_lean_prime_cert": 2705,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "135164086074451839409"
+          ],
+          "killed_by_lean_prime_cert": 2705,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S14",
+      "cohort": "survivor_centered",
+      "lo": "242551416671797410881",
+      "hi": "242551416671798410880",
+      "width": 1000000,
+      "center_p": "242551416671797910881",
+      "center_min_e": 47,
+      "primes_total": 21062,
+      "primes_1mod24": 2622,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 2621,
+          "killed_by_lean_wheel_cert": 1,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "242551416671797910881"
+          ],
+          "killed_by_lean_prime_cert": 2621,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "cohort": "survivor_centered",
+      "lo": "280949625540100088369",
+      "hi": "280949625540101088368",
+      "width": 1000000,
+      "center_p": "280949625540100588369",
+      "center_min_e": 47,
+      "primes_total": 21159,
+      "primes_1mod24": 2704,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "280949625540100588369"
+          ],
+          "killed_by_lean_prime_cert": 2703,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "280949625540100588369"
+          ],
+          "killed_by_lean_prime_cert": 2703,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S16",
+      "cohort": "survivor_centered",
+      "lo": "319771609441952072921",
+      "hi": "319771609441953072920",
+      "width": 1000000,
+      "center_p": "319771609441952572921",
+      "center_min_e": 47,
+      "primes_total": 21204,
+      "primes_1mod24": 2634,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "319771609441952572921"
+          ],
+          "killed_by_lean_prime_cert": 2633,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "319771609441952572921"
+          ],
+          "killed_by_lean_prime_cert": 2633,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S17",
+      "cohort": "survivor_centered",
+      "lo": "405329547098926732721",
+      "hi": "405329547098927732720",
+      "width": 1000000,
+      "center_p": "405329547098927232721",
+      "center_min_e": 47,
+      "primes_total": 21031,
+      "primes_1mod24": 2666,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 2665,
+          "killed_by_lean_wheel_cert": 1,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "405329547098927232721"
+          ],
+          "killed_by_lean_prime_cert": 2665,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S18",
+      "cohort": "survivor_centered",
+      "lo": "415173771619627711961",
+      "hi": "415173771619628711960",
+      "width": 1000000,
+      "center_p": "415173771619628211961",
+      "center_min_e": 47,
+      "primes_total": 21131,
+      "primes_1mod24": 2531,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "415173771619628211961"
+          ],
+          "killed_by_lean_prime_cert": 2530,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "415173771619628211961"
+          ],
+          "killed_by_lean_prime_cert": 2530,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "cohort": "survivor_centered",
+      "lo": "441533133837082838801",
+      "hi": "441533133837083838800",
+      "width": 1000000,
+      "center_p": "441533133837083338801",
+      "center_min_e": 47,
+      "primes_total": 21052,
+      "primes_1mod24": 2633,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "441533133837083338801"
+          ],
+          "killed_by_lean_prime_cert": 2632,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "441533133837083338801"
+          ],
+          "killed_by_lean_prime_cert": 2632,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "S20",
+      "cohort": "survivor_centered",
+      "lo": "494140443875611573409",
+      "hi": "494140443875612573408",
+      "width": 1000000,
+      "center_p": "494140443875612073409",
+      "center_min_e": 47,
+      "primes_total": 21089,
+      "primes_1mod24": 2576,
+      "per_wheel": {
+        "g10_47_71": {
+          "survivors_verified": 0,
+          "survivor_ps": [],
+          "killed_by_lean_prime_cert": 2575,
+          "killed_by_lean_wheel_cert": 1,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        },
+        "g10_31_47": {
+          "survivors_verified": 1,
+          "survivor_ps": [
+            "494140443875612073409"
+          ],
+          "killed_by_lean_prime_cert": 2575,
+          "killed_by_lean_wheel_cert": 0,
+          "witness_invalid": 0,
+          "false_survivor_hit_cert": 0,
+          "non_prime_witness": 0,
+          "unexplained_missed": 0,
+          "errors": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,836 @@
+{
+  "stage": "25B",
+  "track": "1e21_titans_and_six_scale_invariance",
+  "source_summary": "stage25_1e21_two_wheel_union",
+  "is_partial": false,
+  "elapsed_s": 0.09,
+  "n_titans": 10,
+  "all_verified_prime_and_s7_301": true,
+  "all_matched_cuda_engine": true,
+  "totals": {
+    "prime_e_count": 80,
+    "composite_e_count": 45,
+    "prime_TI": {
+      "pure_QR_obstruction": 74,
+      "additive_avoidance": 6
+    },
+    "prime_TII": {
+      "pure_QR_obstruction": 70,
+      "additive_avoidance": 10
+    },
+    "comp_TI": {
+      "crt_cross_blocking": 27,
+      "prime_power_lift_obstruction": 4,
+      "inherited_3mod4_pure_QR": 6,
+      "killed_by_1mod4_factor": 6,
+      "inherited_3mod4_additive": 2
+    },
+    "comp_TII": {
+      "crt_cross_blocking": 32,
+      "inherited_3mod4_pure_QR": 11,
+      "inherited_3mod4_additive": 2
+    },
+    "prime_pure_QR_TI_pct": 92.5,
+    "prime_pure_QR_TII_pct": 87.5,
+    "comp_CRT_blk_TI_pct": 60.0,
+    "comp_CRT_blk_TII_pct": 71.11,
+    "comp_CRT_blk_comb_pct": 65.56,
+    "comp_CRT_blk_detail": "59/90"
+  },
+  "six_scale_invariance": [
+    {
+      "scale": "10^10-10^14 (Stage 6B/9)",
+      "prime_pure_QR_TI_pct": 88.2,
+      "prime_pure_QR_TII_pct": 81.7,
+      "comp_CRT_blk_comb_pct": 58.5,
+      "comp_CRT_blk_detail": "103/176"
+    },
+    {
+      "scale": "10^15 Top 3 (Stage 13B)",
+      "prime_pure_QR_TI_pct": 80.0,
+      "prime_pure_QR_TII_pct": 83.3,
+      "comp_CRT_blk_comb_pct": 59.5,
+      "comp_CRT_blk_detail": "TI=57.1%, TII=61.9%"
+    },
+    {
+      "scale": "10^18 #1 (min_e=59)",
+      "prime_pure_QR_TI_pct": 100.0,
+      "prime_pure_QR_TII_pct": 75.0,
+      "comp_CRT_blk_comb_pct": 75.0,
+      "comp_CRT_blk_detail": "9/12"
+    },
+    {
+      "scale": "10^19 Top 5 (Stage 16A)",
+      "prime_pure_QR_TI_pct": 92.6,
+      "prime_pure_QR_TII_pct": 92.6,
+      "comp_CRT_blk_comb_pct": 68.2,
+      "comp_CRT_blk_detail": "15/22"
+    },
+    {
+      "scale": "10^20 Top 9 (Stage 21B)",
+      "prime_pure_QR_TI_pct": 83.8,
+      "prime_pure_QR_TII_pct": 81.1,
+      "comp_CRT_blk_comb_pct": 62.5,
+      "comp_CRT_blk_detail": "65/104"
+    },
+    {
+      "scale": "10^21 Top 10 (Stage 25B)",
+      "prime_pure_QR_TI_pct": 92.5,
+      "prime_pure_QR_TII_pct": 87.5,
+      "comp_CRT_blk_comb_pct": 65.6,
+      "comp_CRT_blk_detail": "59/90"
+    }
+  ],
+  "champion_per_e": [
+    {
+      "e": 3,
+      "kind": "prime",
+      "TI": {
+        "e": 3,
+        "kind": "prime",
+        "type": "I",
+        "mech": "pure_QR_obstruction",
+        "omega": 5,
+        "Omega_distinct": 5,
+        "cov": 0.5
+      },
+      "TII": {
+        "e": 3,
+        "kind": "prime",
+        "type": "II",
+        "mech": "pure_QR_obstruction",
+        "omega": 3,
+        "Omega_distinct": 3,
+        "cov": 0.5
+      }
+    },
+    {
+      "e": 7,
+      "kind": "prime",
+      "TI": {
+        "e": 7,
+        "kind": "prime",
+        "type": "I",
+        "mech": "pure_QR_obstruction",
+        "omega": 6,
+        "Omega_distinct": 4,
+        "cov": 0.5
+      },
+      "TII": {
+        "e": 7,
+        "kind": "prime",
+        "type": "II",
+        "mech": "pure_QR_obstruction",
+        "omega": 8,
+        "Omega_distinct": 7,
+        "cov": 0.5
+      }
+    },
+    {
+      "e": 11,
+      "kind": "prime",
+      "TI": {
+        "e": 11,
+        "kind": "prime",
+        "type": "I",
+        "mech": "pure_QR_obstruction",
+        "omega": 2,
+        "Omega_distinct": 2,
+        "cov": 0.2
+      },
+      "TII": {
+        "e": 11,
+        "kind": "prime",
+        "type": "II",
+        "mech": "pure_QR_obstruction",
+        "omega": 4,
+        "Omega_distinct": 3,
+        "cov": 0.5
+      }
+    },
+    {
+      "e": 15,
+      "kind": "composite",
+      "TI": {
+        "e": 15,
+        "kind": "composite",
+        "type": "I",
+        "mech": "crt_cross_blocking",
+        "omega": 3,
+        "factors": "3*5"
+      },
+      "TII": {
+        "e": 15,
+        "kind": "composite",
+        "type": "II",
+        "mech": "crt_cross_blocking",
+        "omega": 3,
+        "factors": "3*5"
+      }
+    },
+    {
+      "e": 19,
+      "kind": "prime",
+      "TI": {
+        "e": 19,
+        "kind": "prime",
+        "type": "I",
+        "mech": "pure_QR_obstruction",
+        "omega": 5,
+        "Omega_distinct": 4,
+        "cov": 0.5
+      },
+      "TII": {
+        "e": 19,
+        "kind": "prime",
+        "type": "II",
+        "mech": "pure_QR_obstruction",
+        "omega": 5,
+        "Omega_distinct": 4,
+        "cov": 0.5
+      }
+    },
+    {
+      "e": 23,
+      "kind": "prime",
+      "TI": {
+        "e": 23,
+        "kind": "prime",
+        "type": "I",
+        "mech": "pure_QR_obstruction",
+        "omega": 7,
+        "Omega_distinct": 3,
+        "cov": 0.5
+      },
+      "TII": {
+        "e": 23,
+        "kind": "prime",
+        "type": "II",
+        "mech": "pure_QR_obstruction",
+        "omega": 9,
+        "Omega_distinct": 3,
+        "cov": 0.5
+      }
+    },
+    {
+      "e": 27,
+      "kind": "composite",
+      "TI": {
+        "e": 27,
+        "kind": "composite",
+        "type": "I",
+        "mech": "prime_power_lift_obstruction",
+        "omega": 3,
+        "factors": "3^3"
+      },
+      "TII": {
+        "e": 27,
+        "kind": "composite",
+        "type": "II",
+        "mech": "inherited_3mod4_pure_QR",
+        "omega": 1,
+        "factors": "3^3"
+      }
+    },
+    {
+      "e": 31,
+      "kind": "prime",
+      "TI": {
+        "e": 31,
+        "kind": "prime",
+        "type": "I",
+        "mech": "pure_QR_obstruction",
+        "omega": 3,
+        "Omega_distinct": 3,
+        "cov": 0.267
+      },
+      "TII": {
+        "e": 31,
+        "kind": "prime",
+        "type": "II",
+        "mech": "pure_QR_obstruction",
+        "omega": 3,
+        "Omega_distinct": 3,
+        "cov": 0.2
+      }
+    },
+    {
+      "e": 35,
+      "kind": "composite",
+      "TI": {
+        "e": 35,
+        "kind": "composite",
+        "type": "I",
+        "mech": "crt_cross_blocking",
+        "omega": 6,
+        "factors": "5*7"
+      },
+      "TII": {
+        "e": 35,
+        "kind": "composite",
+        "type": "II",
+        "mech": "crt_cross_blocking",
+        "omega": 5,
+        "factors": "5*7"
+      }
+    },
+    {
+      "e": 39,
+      "kind": "composite",
+      "TI": {
+        "e": 39,
+        "kind": "composite",
+        "type": "I",
+        "mech": "crt_cross_blocking",
+        "omega": 8,
+        "factors": "3*13"
+      },
+      "TII": {
+        "e": 39,
+        "kind": "composite",
+        "type": "II",
+        "mech": "crt_cross_blocking",
+        "omega": 4,
+        "factors": "3*13"
+      }
+    },
+    {
+      "e": 43,
+      "kind": "prime",
+      "TI": {
+        "e": 43,
+        "kind": "prime",
+        "type": "I",
+        "mech": "pure_QR_obstruction",
+        "omega": 4,
+        "Omega_distinct": 4,
+        "cov": 0.238
+      },
+      "TII": {
+        "e": 43,
+        "kind": "prime",
+        "type": "II",
+        "mech": "pure_QR_obstruction",
+        "omega": 1,
+        "Omega_distinct": 1,
+        "cov": 0.048
+      }
+    },
+    {
+      "e": 47,
+      "kind": "prime",
+      "TI": {
+        "e": 47,
+        "kind": "prime",
+        "type": "I",
+        "mech": "additive_avoidance",
+        "omega": 4,
+        "Omega_distinct": 4,
+        "cov": 0.304
+      },
+      "TII": {
+        "e": 47,
+        "kind": "prime",
+        "type": "II",
+        "mech": "pure_QR_obstruction",
+        "omega": 9,
+        "Omega_distinct": 7,
+        "cov": 0.5
+      }
+    },
+    {
+      "e": 51,
+      "kind": "composite",
+      "TI": {
+        "e": 51,
+        "kind": "composite",
+        "type": "I",
+        "mech": "crt_cross_blocking",
+        "omega": 4,
+        "factors": "3*17"
+      },
+      "TII": {
+        "e": 51,
+        "kind": "composite",
+        "type": "II",
+        "mech": "crt_cross_blocking",
+        "omega": 3,
+        "factors": "3*17"
+      }
+    },
+    {
+      "e": 55,
+      "kind": "composite",
+      "TI": {
+        "e": 55,
+        "kind": "composite",
+        "type": "I",
+        "mech": "crt_cross_blocking",
+        "omega": 3,
+        "factors": "5*11"
+      },
+      "TII": {
+        "e": 55,
+        "kind": "composite",
+        "type": "II",
+        "mech": "crt_cross_blocking",
+        "omega": 7,
+        "factors": "5*11"
+      }
+    }
+  ],
+  "titans": [
+    {
+      "rank": 1,
+      "p": "804131519032507436521",
+      "gt_u64": true,
+      "c_min_e": 59,
+      "c_type": "II",
+      "e_I": 59,
+      "e_II": 59,
+      "min_e_joint": 59,
+      "winning_track": "tie",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 14,
+      "prime_TI": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 8
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 5,
+        "prime_power_lift_obstruction": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 5,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "witness_I": {
+        "e": 59,
+        "type": "I",
+        "a": "1",
+        "b": "232635111",
+        "c": "3942968",
+        "d": "50985166661835"
+      },
+      "witness_II": {
+        "e": 59,
+        "type": "II",
+        "a": "25563",
+        "b": "81667927837",
+        "c": "1384202600",
+        "d": "96295"
+      }
+    },
+    {
+      "rank": 2,
+      "p": "279351422333603217361",
+      "gt_u64": true,
+      "c_min_e": 55,
+      "c_type": "I",
+      "e_I": 55,
+      "e_II": 59,
+      "min_e_joint": 55,
+      "winning_track": "I",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 13,
+      "prime_TI": {
+        "pure_QR_obstruction": 6,
+        "additive_avoidance": 2
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 6,
+        "additive_avoidance": 2
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 2,
+        "inherited_3mod4_pure_QR": 1,
+        "killed_by_1mod4_factor": 2
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 4,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "witness_I": {
+        "e": 55,
+        "type": "I",
+        "a": "1",
+        "b": "134309",
+        "c": "2442",
+        "d": "28598843391634546"
+      },
+      "witness_II": {
+        "e": 59,
+        "type": "II",
+        "a": "1",
+        "b": "857549576101",
+        "c": "14534738578",
+        "d": "81438855"
+      }
+    },
+    {
+      "rank": 3,
+      "p": "361099811947950300289",
+      "gt_u64": true,
+      "c_min_e": 55,
+      "c_type": "I",
+      "e_I": 55,
+      "e_II": 59,
+      "min_e_joint": 55,
+      "winning_track": "I",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 13,
+      "prime_TI": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 3,
+        "inherited_3mod4_pure_QR": 1,
+        "killed_by_1mod4_factor": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 4,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "witness_I": {
+        "e": 55,
+        "type": "I",
+        "a": "1",
+        "b": "177928849",
+        "c": "3235070",
+        "d": "27905100506126"
+      },
+      "witness_II": {
+        "e": 59,
+        "type": "II",
+        "a": "1",
+        "b": "553592931833297",
+        "c": "9382931048022",
+        "d": "163071"
+      }
+    },
+    {
+      "rank": 4,
+      "p": "649523044604088079681",
+      "gt_u64": true,
+      "c_min_e": 55,
+      "c_type": "I",
+      "e_I": 55,
+      "e_II": 59,
+      "min_e_joint": 55,
+      "winning_track": "I",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 13,
+      "prime_TI": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 6,
+        "additive_avoidance": 2
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 3,
+        "inherited_3mod4_pure_QR": 1,
+        "killed_by_1mod4_factor": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 2,
+        "inherited_3mod4_pure_QR": 2,
+        "inherited_3mod4_additive": 1
+      },
+      "witness_I": {
+        "e": 55,
+        "type": "I",
+        "a": "1",
+        "b": "45319",
+        "c": "824",
+        "d": "197068378898612306"
+      },
+      "witness_II": {
+        "e": 59,
+        "type": "II",
+        "a": "1",
+        "b": "875205",
+        "c": "14834",
+        "d": "185534544650707"
+      }
+    },
+    {
+      "rank": 5,
+      "p": "1137144589028115529",
+      "gt_u64": false,
+      "c_min_e": 51,
+      "c_type": "I",
+      "e_I": 51,
+      "e_II": 63,
+      "min_e_joint": 51,
+      "winning_track": "I",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 12,
+      "prime_TI": {
+        "pure_QR_obstruction": 8
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 2,
+        "inherited_3mod4_pure_QR": 1,
+        "inherited_3mod4_additive": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 3,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "witness_I": {
+        "e": 51,
+        "type": "I",
+        "a": "563",
+        "b": "862765",
+        "c": "16928",
+        "d": "29848668341"
+      },
+      "witness_II": {
+        "e": 63,
+        "type": "II",
+        "a": "1",
+        "b": "3194226373674482",
+        "c": "50702005931341",
+        "d": "89"
+      }
+    },
+    {
+      "rank": 6,
+      "p": "11193579786109855369",
+      "gt_u64": false,
+      "c_min_e": 51,
+      "c_type": "II",
+      "e_I": 51,
+      "e_II": 51,
+      "min_e_joint": 51,
+      "winning_track": "tie",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 12,
+      "prime_TI": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 2,
+        "prime_power_lift_obstruction": 1,
+        "inherited_3mod4_additive": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 3,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "witness_I": {
+        "e": 51,
+        "type": "I",
+        "a": "1",
+        "b": "1358435",
+        "c": "26636",
+        "d": "105060707558993"
+      },
+      "witness_II": {
+        "e": 51,
+        "type": "II",
+        "a": "1",
+        "b": "36005",
+        "c": "706",
+        "d": "77722398181571"
+      }
+    },
+    {
+      "rank": 7,
+      "p": "21531033777838403569",
+      "gt_u64": true,
+      "c_min_e": 51,
+      "c_type": "I",
+      "e_I": 51,
+      "e_II": 55,
+      "min_e_joint": 51,
+      "winning_track": "I",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 12,
+      "prime_TI": {
+        "pure_QR_obstruction": 8
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 2,
+        "prime_power_lift_obstruction": 1,
+        "killed_by_1mod4_factor": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 3,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "witness_I": {
+        "e": 51,
+        "type": "I",
+        "a": "5",
+        "b": "1584404954407",
+        "c": "31066763812",
+        "d": "34652843"
+      },
+      "witness_II": {
+        "e": 55,
+        "type": "II",
+        "a": "1694062",
+        "b": "40714843",
+        "c": "771071",
+        "d": "78041"
+      }
+    },
+    {
+      "rank": 8,
+      "p": "56584907533225722121",
+      "gt_u64": true,
+      "c_min_e": 51,
+      "c_type": "II",
+      "e_I": 55,
+      "e_II": 51,
+      "min_e_joint": 51,
+      "winning_track": "II",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 12,
+      "prime_TI": {
+        "pure_QR_obstruction": 8
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 3,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 3,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "witness_I": {
+        "e": 55,
+        "type": "I",
+        "a": "4",
+        "b": "1510937644751",
+        "c": "27471593541",
+        "d": "128735041"
+      },
+      "witness_II": {
+        "e": 51,
+        "type": "II",
+        "a": "1",
+        "b": "515303",
+        "c": "10104",
+        "d": "27452250197081"
+      }
+    },
+    {
+      "rank": 9,
+      "p": "102614186604652830409",
+      "gt_u64": true,
+      "c_min_e": 51,
+      "c_type": "II",
+      "e_I": 55,
+      "e_II": 51,
+      "min_e_joint": 51,
+      "winning_track": "II",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 12,
+      "prime_TI": {
+        "pure_QR_obstruction": 8
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 7,
+        "additive_avoidance": 1
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 3,
+        "prime_power_lift_obstruction": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 2,
+        "inherited_3mod4_pure_QR": 1,
+        "inherited_3mod4_additive": 1
+      },
+      "witness_I": {
+        "e": 55,
+        "type": "I",
+        "a": "1",
+        "b": "16642944327844",
+        "c": "302598987779",
+        "d": "84777371"
+      },
+      "witness_II": {
+        "e": 51,
+        "type": "II",
+        "a": "5",
+        "b": "2137",
+        "c": "42",
+        "d": "2400893462907179"
+      }
+    },
+    {
+      "rank": 10,
+      "p": "327728055210558546769",
+      "gt_u64": true,
+      "c_min_e": 51,
+      "c_type": "II",
+      "e_I": 67,
+      "e_II": 51,
+      "min_e_joint": 51,
+      "winning_track": "II",
+      "salez7_dodged_le_2000": "301/301",
+      "dodged_count": 12,
+      "prime_TI": {
+        "pure_QR_obstruction": 8
+      },
+      "prime_TII": {
+        "pure_QR_obstruction": 8
+      },
+      "comp_TI": {
+        "crt_cross_blocking": 2,
+        "inherited_3mod4_pure_QR": 1,
+        "killed_by_1mod4_factor": 1
+      },
+      "comp_TII": {
+        "crt_cross_blocking": 3,
+        "inherited_3mod4_pure_QR": 1
+      },
+      "witness_I": {
+        "e": 67,
+        "type": "I",
+        "a": "2131",
+        "b": "182387",
+        "c": "2754",
+        "d": "14123785153573"
+      },
+      "witness_II": {
+        "e": 51,
+        "type": "II",
+        "a": "1",
+        "b": "815",
+        "c": "16",
+        "d": "100530078285447407"
+      }
+    }
+  ]
+}

@@ -1,14 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this software, Lean 4 formalization, witness datasets, or preprints in your research, please cite it using the metadata below."
 type: software
-title: "Verified Computation to 10^20, Lean 4 Formalization, Lattice Phase Transitions, and Two-Track Quadratic-Residue Obstructions for the Erdős–Straus Conjecture"
-version: "1.3.0"
-date-released: "2026-12-29"
+title: "Verified Computation to 10^21, Lean 4 Formalization, Lattice Phase Transitions, and Two-Track Quadratic-Residue Obstructions for the Erdős–Straus Conjecture"
+version: "2.0.0"
+date-released: "2026-12-31"
 doi: "10.5281/zenodo.25713257"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25713257"
     description: "Zenodo Concept DOI (represents all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25748354"
+    description: "Zenodo Version DOI for release v1.3.0"
   - type: doi
     value: "10.5281/zenodo.25713258"
     description: "Zenodo Version DOI for release v1.2.1"
@@ -16,6 +19,7 @@ authors:
   - family-names: "Yan"
     given-names: "Wei"
     email: "wioyensun@gmail.com"
+    orcid: "https://orcid.org/0009-0008-1313-3546"
 repository-code: "https://github.com/wioyensun/erdos-straus-conjecture"
 url: "https://github.com/wioyensun/erdos-straus-conjecture"
 license: "MIT"
@@ -28,4 +32,4 @@ keywords:
   - "Coppersmith method"
   - "quadratic residues"
   - "Landau-Ramanujan density"
-abstract: "A computational, formal, and structural investigation of the open Erdős–Straus conjecture (4/n = 1/x + 1/y + 1/z in positive integers for all n >= 2). Includes 67 zero-sorry Lean 4.36.0 theorems (56 Mathlib 4 theorems across 12 families covering Mordell-24 reduction, all 7/7 Salez modular equations, Bradford maps, engine invariants, the 2-3 QR conspiracy, generalized <2,3>-subgroup zero additive-avoidance theorems, and Dahan (2026) involution and dual two-parameter criteria, plus 11 zero-Mathlib constructive soundness theorems with explicit 0 < d && rem < d anti-vacuity guards compiled into es_verified_checker, alongside a 10-theorem raw-type StatementAudit.lean); heterogeneous double-checked G_9(47)/G_9(31) verification to 10^19 (298,983,494 identical squares skipped, 9,859/9,859 infinite-class certificates and 522,782/522,782 witnesses Lean-verified); heterogeneous double-checked G_10(31, 47)/G_10(47, 71) verification to 10^20 (21.16 h / 20.58 h, bit-for-bit identical 932,912,177 squares skipped, zero unresolved, identical champion p = 93,111,194,519,588,931,841 with min_e = 71, 3,825,584 + 4,225,043 = 8,050,627 surviving witnesses and 206,233/206,233 all-wheels composite certificates across 416 divisors d <= 10^6 Lean-verified); 5-scale (10^10-10^20) titan QR/CRT invariance; Coppersmith/LLL trivial collapse and anti-collapse rho = 1 phase cliff analysis; zero-parameter Landau-Ramanujan density with a 5,500,000-pair (10^8 -> 10^18) two-track crossover; and bilingual English and Simplified Chinese A4 PDF preprints."
+abstract: "A computational, formal, and structural investigation of the open Erdős–Straus conjecture (4/n = 1/x + 1/y + 1/z in positive integers for all n >= 2). Includes 96 zero-sorry Lean 4.36.0 theorems (85 Mathlib 4 theorems across 15 families covering Mordell-24 reduction, all 7/7 Salez modular equations, Bradford maps, engine invariants, 2-3 QR conspiracy, generalized <2,3>-subgroup theorems, Dahan (2026) involution / Kneser stabilizer / dual criteria, finite-modulus covering impossibility, Dyachenko ED2 equivalence, and <2^84 two-limb mulmod128/Barrett/QR-mask soundness, plus 11 pure-Init executable soundness theorems with 0 < d && rem < d guards compiled into es_verified_checker, alongside a 21-theorem raw-type StatementAudit.lean); double-checked verification to 10^19 (298,983,494 identical squares skipped, 9,859/9,859 certs and 522,782/522,782 witnesses Lean-verified); three-way cross-architecture verification to 10^20 (CPU G_10(31,47), CPU G_10(47,71), and cloud NVIDIA L4 hardware-ECC G_10(47,71), identical 932,912,177 squares skipped, 14/14 counters and 20/20 Top-20 exact CPU-L4 parity, 8,050,627/8,050,627 witnesses Lean-verified); orthogonal dual-wheel cloud NVIDIA L4 hardware-ECC verification to 10^21 (G_10(47,71) 26.92 GPU-h, 1,629,091 witnesses, and G_10(31,47) 24.12 GPU-h, 1,473,504 witnesses; identical 3,072,347,109 squares skipped with diff=0, 0 unresolved, 3,102,595/3,102,595 witnesses, 1,422,570/1,422,570 composite wheel certs across all 1,101 divisors d <= 5e7 from G_8 through G_10, and 69,860/69,860 prime-filter certs q <= 16,000 Lean-verified, plus Stage 25D pure-Python/gmpy2 auditing of 40 windows / 157,481 Mordell-24 primes with 0 missed); 6-scale (10^10-10^21) titan QR/CRT invariance; Coppersmith/LLL rho = 1 phase cliff vs. Dyachenko Z^3 lattice; 5.5M-pair Kneser stabilizer census; Dahan dual-branch J_min probe across 858,581 primes and 126 unique six-scale titans (0 wild primes); Bradford exact S_1/S_2 to 10^9; and bilingual English and Simplified Chinese 16-page A4 PDF preprints."

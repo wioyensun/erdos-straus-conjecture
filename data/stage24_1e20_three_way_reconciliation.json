@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "stage": 24,
+  "receipt_type": "three_way_cross_architecture_1e20_reconciliation",
+  "n_max": "100000000000000000000",
+  "all_checks_passed": true,
+  "source_digests": {
+    "stage21_summary": {
+      "filename": "stage21_1e20_full_summary.json",
+      "sha256": "ccab59f6846bcce443c7456308b677e4c358dce66655facf1e443615ecc62586"
+    },
+    "stage23_summary": {
+      "filename": "stage23_1e20_doublecheck_summary.json",
+      "sha256": "bd92bee9a7a667d7be2b29aee05d8ef38a843a4984420d0769f69434e8e30da3"
+    },
+    "stage24_summary": {
+      "filename": "stage24_l4_1e20_summary.json",
+      "sha256": "4f4be723c65e888411c9e58f2b48d05d9febe9940e7cf2092b58a2aa549bbb94"
+    },
+    "lean_checker_binary": {
+      "filename": "es_verified_checker.exe",
+      "sha256": "304b3473c721efa0f40b651a74846fe769cecd0344f8f08874741b1aee18e8d0"
+    }
+  },
+  "runs": {
+    "run_A_stage21_cpu_G10_31_47": {
+      "stage": 21,
+      "campaign": "full_1e20_G10_31_47",
+      "architecture": "x86-64 CPU (GCC 16.2.0, non-ECC)",
+      "wheel": "wheel_G9_31.bin",
+      "G_10": 37705372144440,
+      "shards": 200,
+      "coverage": [
+        0,
+        31626086
+      ],
+      "params": {
+        "n_sieve": 56,
+        "q_pool": 800,
+        "q_cascade": 8000
+      },
+      "raw_cands": 2161489484077,
+      "squares_skipped": 932912177,
+      "after_cascade": 10754494,
+      "primes_solved": 3825584,
+      "primes_gt_u64": 3094080,
+      "type_I": 1558329,
+      "type_II": 2267255,
+      "unresolved": 0,
+      "total_wall_h": 21.1565,
+      "effective_ints_per_s": 1312963906254587.2,
+      "lean4_full_audit": {
+        "mode": "witnesses_dir",
+        "files": 200,
+        "passed": 3825584,
+        "failed": 0,
+        "type_I": 1558329,
+        "type_II": 2267255,
+        "max_e": 71,
+        "min_p": 56198968203361,
+        "max_p": 99999997586456145649,
+        "elapsed_ms": 18802
+      }
+    },
+    "run_B_stage23_cpu_G10_47_71": {
+      "stage": 23,
+      "campaign": "doublecheck_1e20_G10_47_71",
+      "architecture": "x86-64 CPU (GCC 16.2.0, non-ECC)",
+      "wheel": "wheel_G9_47.bin",
+      "G_10": 86357465234040,
+      "shards": 200,
+      "coverage": [
+        0,
+        50390158
+      ],
+      "params": {
+        "n_sieve": 64,
+        "first_n": 8,
+        "q_pool": 800,
+        "q_cascade": 8000
+      },
+      "raw_cands": 1553871959278,
+      "squares_skipped": 932912177,
+      "after_cascade": 11871770,
+      "primes_solved": 4225043,
+      "primes_gt_u64": 3416494,
+      "type_I": 1718847,
+      "type_II": 2506196,
+      "unresolved": 0,
+      "total_wall_h": 20.5755,
+      "effective_ints_per_s": 1350042988203834.8,
+      "lean4_full_audit": {
+        "mode": "witnesses_dir",
+        "files": 200,
+        "passed": 4225043,
+        "failed": 0,
+        "type_I": 1718847,
+        "type_II": 2506196,
+        "max_e": 71,
+        "min_p": 5893857994249,
+        "max_p": 99999997586456145649,
+        "elapsed_ms": 20727
+      }
+    },
+    "run_C_stage24_l4_ecc_G10_47_71": {
+      "stage": 24,
+      "campaign": "l4_ecc_1e20_G10_47_71",
+      "architecture": "NVIDIA L4 Ada Lovelace SM 8.9 (CUDA PTX, 24 GB Hardware ECC ON)",
+      "device": "NVIDIA L4",
+      "backend": "cuda_sm89",
+      "ecc_verified_all_shards": true,
+      "G_10": 86357465234040,
+      "shards": 50,
+      "coverage": [
+        0,
+        50390158
+      ],
+      "params": {
+        "n_sieve": 64,
+        "first_n": 8,
+        "q_pool": 800,
+        "q_cascade": 8000
+      },
+      "raw_cands": 1553871959278,
+      "squares_skipped": 932912177,
+      "after_cascade": 11871770,
+      "primes_solved": 4225043,
+      "primes_gt_u64": 3416494,
+      "type_I": 1718847,
+      "type_II": 2506196,
+      "unresolved": 0,
+      "tsv_witness_rows_verified_in_drive_summary": 4225043,
+      "mod840_distribution": {
+        "1": 833430,
+        "121": 708382,
+        "169": 686799,
+        "289": 601407,
+        "361": 748284,
+        "529": 646741
+      },
+      "high_e_histogram_ge31": {
+        "31": 5615,
+        "35": 1154,
+        "39": 338,
+        "43": 79,
+        "47": 50,
+        "51": 20,
+        "55": 3,
+        "59": 4,
+        "71": 1
+      },
+      "total_wall_h": 4.0484,
+      "total_lift_wall_s": 250.603,
+      "total_sieve_wall_s": 13474.053,
+      "total_solve_wall_s": 849.617,
+      "effective_ints_per_s": 6861405664204278.0
+    }
+  },
+  "three_way_invariants": {
+    "n_max_all_match": true,
+    "unresolved_all_zero": true,
+    "squares_skipped": 932912177,
+    "squares_skipped_three_way_exact_match": true,
+    "global_champion_three_way_exact_match": true,
+    "global_champion": {
+      "p": "93111194519588931841",
+      "min_e": 71,
+      "type": "II",
+      "a": "1",
+      "b": "4848163",
+      "c": "68284",
+      "d": "4801364688006"
+    }
+  },
+  "same_wheel_cross_arch_parity_B_vs_C": {
+    "all_counters_exact_match": true,
+    "counters": {
+      "G_10": {
+        "cpu_stage23": 86357465234040,
+        "l4_ecc_stage24": 86357465234040,
+        "exact_match": true
+      },
+      "coverage": {
+        "cpu_stage23": [
+          0,
+          50390158
+        ],
+        "l4_ecc_stage24": [
+          0,
+          50390158
+        ],
+        "exact_match": true
+      },
+      "n_sieve": {
+        "cpu_stage23": 64,
+        "l4_ecc_stage24": 64,
+        "exact_match": true
+      },
+      "first_n": {
+        "cpu_stage23": 8,
+        "l4_ecc_stage24": 8,
+        "exact_match": true
+      },
+      "q_pool": {
+        "cpu_stage23": 800,
+        "l4_ecc_stage24": 800,
+        "exact_match": true
+      },
+      "q_cascade": {
+        "cpu_stage23": 8000,
+        "l4_ecc_stage24": 8000,
+        "exact_match": true
+      },
+      "raw_cands": {
+        "cpu_stage23": 1553871959278,
+        "l4_ecc_stage24": 1553871959278,
+        "exact_match": true
+      },
+      "squares_skipped": {
+        "cpu_stage23": 932912177,
+        "l4_ecc_stage24": 932912177,
+        "exact_match": true
+      },
+      "after_cascade": {
+        "cpu_stage23": 11871770,
+        "l4_ecc_stage24": 11871770,
+        "exact_match": true
+      },
+      "primes_solved": {
+        "cpu_stage23": 4225043,
+        "l4_ecc_stage24": 4225043,
+        "exact_match": true
+      },
+      "primes_gt_u64": {
+        "cpu_stage23": 3416494,
+        "l4_ecc_stage24": 3416494,
+        "exact_match": true
+      },
+      "type_I": {
+        "cpu_stage23": 1718847,
+        "l4_ecc_stage24": 1718847,
+        "exact_match": true
+      },
+      "type_II": {
+        "cpu_stage23": 2506196,
+        "l4_ecc_stage24": 2506196,
+        "exact_match": true
+      },
+      "unresolved": {
+        "cpu_stage23": 0,
+        "l4_ecc_stage24": 0,
+        "exact_match": true
+      }
+    },
+    "global_top20_exact_field_matches": 20,
+    "global_top20_total": 20
+  },
+  "orthogonal_wheel_top20_comparison_A_vs_BC": {
+    "overlap_count": 18,
+    "union_distinct_count": 22,
+    "overlap_primes": [
+      "93111194519588931841",
+      "24618534766372816201",
+      "48797031179494761601",
+      "64617688621552717561",
+      "95967157370280984841",
+      "22631801496585817561",
+      "48946965195035569561",
+      "78197293527520273681",
+      "1137144589028115529",
+      "1972232970390450769",
+      "2985594351143422561",
+      "11193579786109855369",
+      "15770301080446665769",
+      "26984643613088321161",
+      "36333405681465973609",
+      "38509537237458459769",
+      "47432296432488359401",
+      "51201406506774512041"
+    ],
+    "only_in_run_A_G10_31_47": [
+      {
+        "p": "235691283578362921",
+        "min_e": 59,
+        "type": "I",
+        "a": "1",
+        "b": "632696035107",
+        "c": "10723661612",
+        "d": "5494655"
+      },
+      {
+        "p": "21531033777838403569",
+        "min_e": 51,
+        "type": "I",
+        "a": "5",
+        "b": "1584404954407",
+        "c": "31066763812",
+        "d": "34652843"
+      }
+    ],
+    "only_in_runs_BC_G10_47_71": [
+      {
+        "p": "39528838274333808409",
+        "min_e": 51,
+        "type": "II",
+        "a": "1",
+        "b": "20647145",
+        "c": "404846",
+        "d": "478623536987"
+      },
+      {
+        "p": "56584907533225722121",
+        "min_e": 51,
+        "type": "II",
+        "a": "1",
+        "b": "515303",
+        "c": "10104",
+        "d": "27452250197081"
+      }
+    ],
+    "overlap_min_e_all_match": true
+  },
+  "independent_witness_audits": {
+    "python_gmpy2_union_top20_checked": 22,
+    "python_gmpy2_union_top20_failed": 0,
+    "lean4_union_top20_audit": {
+      "mode": "witness_file",
+      "files": 1,
+      "passed": 22,
+      "failed": 0,
+      "type_I": 9,
+      "type_II": 13,
+      "max_e": 71,
+      "min_p": 235691283578362921,
+      "max_p": 95967157370280984841,
+      "elapsed_ms": 6
+    },
+    "lean4_stage24_top20_audit": {
+      "mode": "witness_file",
+      "files": 1,
+      "passed": 20,
+      "failed": 0,
+      "type_I": 7,
+      "type_II": 13,
+      "max_e": 71,
+      "min_p": 1137144589028115529,
+      "max_p": 95967157370280984841,
+      "elapsed_ms": 7
+    }
+  },
+  "performance_comparison": {
+    "run_C_l4_wall_h": 4.0484,
+    "run_A_cpu_wall_h": 21.1565,
+    "run_B_cpu_wall_h": 20.5755,
+    "speedup_l4_vs_run_A_wall": 5.226,
+    "speedup_l4_vs_run_B_wall": 5.082,
+    "speedup_l4_vs_run_A_rate": 5.226,
+    "speedup_l4_vs_run_B_rate": 5.082
+  },
+  "v4_engine_parity_audit": {
+    "source_file": "v4_parity_audit.json",
+    "source_sha256": "07ed31e3c5c9ad01aee5d373cf8625dc45d5fe0cb88a8b645c1961e590e801f8",
+    "v4_cu_bytes": 95050,
+    "v4_cu_lf_sha256": "8fa9b96e18e069d0a357b82de0246d8ae13252ab305b46d970a09cf1eb1bcd6c",
+    "cuda_syntax_check_passed": true,
+    "cpu_emulate_build_passed": true,
+    "all_cases_exact_match": true,
+    "cases": [
+      {
+        "case": "CaseA_1e20_0_500",
+        "n_max": "100000000000000000000",
+        "base_slice": [
+          0,
+          500
+        ],
+        "exact_match": true,
+        "primes_solved": 40,
+        "squares_skipped": 10041,
+        "unresolved": 0,
+        "sorted_tsv_sha256": "53b486ad6c9a307c4dff143d41af902b23947dfe01a49ac91600f7133342c214",
+        "lean4_passed": 40,
+        "lean4_failed": 0
+      },
+      {
+        "case": "CaseB_1e21_0_100",
+        "n_max": "1000000000000000000000",
+        "base_slice": [
+          0,
+          100
+        ],
+        "exact_match": true,
+        "primes_solved": 3,
+        "squares_skipped": 6613,
+        "unresolved": 0,
+        "sorted_tsv_sha256": "2d271cdd97c8b3449c7f5006bcc1bf84b5113dd9f6422b19889a913d468eb311",
+        "lean4_passed": 3,
+        "lean4_failed": 0
+      },
+      {
+        "case": "CaseC_1e21_25200000_25200080",
+        "n_max": "1000000000000000000000",
+        "base_slice": [
+          25200000,
+          25200080
+        ],
+        "exact_match": true,
+        "primes_solved": 4,
+        "squares_skipped": 4959,
+        "unresolved": 0,
+        "sorted_tsv_sha256": "b711c7e68a4b15fd54f0a1215b3fef53fc6ea7410d2647c57b19086e0d1c85cf",
+        "lean4_passed": 4,
+        "lean4_failed": 0
+      }
+    ]
+  },
+  "tcb_and_audit_scope": {
+    "local_cpu_lean4_full_witnesses_audited": 8050627,
+    "local_cpu_breakdown": {
+      "stage21_G10_31_47": 3825584,
+      "stage23_G10_47_71": 4225043,
+      "total_failed": 0
+    },
+    "stage24_l4_ecc_scope_note": "All 50 Stage 24 cloud NVIDIA L4 Hardware-ECC shards verified 4,225,043 TSV witness rows inside the Drive campaign summary and matched Stage 23 bit-for-bit across all 14 aggregate counters (including raw_cands=1,553,871,959,278, squares_skipped=932,912,177, after_cascade=11,871,770, primes_solved=4,225,043, type_I=1,718,847, type_II=2,506,196) and 20/20 global_top20 witnesses (all 20 + 22-prime union re-verified locally by es_verified_checker.exe). The 50 raw Stage 24 TSV shard files remain stored on Google Drive and were not re-downloaded locally.",
+    "remaining_tcb": [
+      "Search completeness over [2, 10^20] relies on the audited C/CUDA sieve and lift code (not extracted from Lean 4), cross-checked across two orthogonal wheels (G_10(31,47) vs G_10(47,71)) and two independent architectures (x86-64 GCC vs Ada Lovelace SM 8.9 CUDA PTX).",
+      "Verified checker Main.lean I/O and decimal parser lie outside Kernel.lean's pure-Init soundness theorems (11/11); Kernel.lean itself is proved sound without Mathlib."
+    ]
+  }
+}

@@ -5,6 +5,7 @@ archive_runtime/
 
 # Third-party downloaded papers (copyrighted arXiv PDFs/sources; do not redistribute)
 papers/
+.licenses/
 
 # Python
 __pycache__/

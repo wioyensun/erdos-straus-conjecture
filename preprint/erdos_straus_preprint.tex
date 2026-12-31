@@ -19,9 +19,9 @@
             linkcolor=NavyBlue,
             citecolor=TealGreen,
             urlcolor=NavyBlue,
-            pdftitle={Verified Computation to 10^20, Lean 4 Formalization, Lattice Phase Transitions, and Two-Track Quadratic-Residue Obstructions for the Erdos-Straus Conjecture},
+            pdftitle={Verified Computation to 10^21, Lean 4 Formalization, Lattice Phase Transitions, and Two-Track Quadratic-Residue Obstructions for the Erdos-Straus Conjecture},
             pdfauthor={Wei Yan},
-            pdfsubject={Preprint v1.3.0 (December 2026), DOI: 10.5281/zenodo.25713257}]{hyperref}
+            pdfsubject={Preprint v2.0.0 (December 2026), DOI: 10.5281/zenodo.25713257}]{hyperref}
 
 \definecolor{NavyBlue}{HTML}{003366}
 \definecolor{TealGreen}{HTML}{0E6B62}
@@ -59,7 +59,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\color{SlateGray} Erd\H{o}s--Straus Conjecture: $10^{20}$ Verification, Lean~4, Lattice Phase Cliff, and QR Obstructions}
+\fancyhead[L]{\footnotesize\color{SlateGray} Erd\H{o}s--Straus Conjecture: $10^{21}$ Verification, Lean~4, Lattice Phase Cliff, and QR Obstructions}
 \fancyhead[R]{\footnotesize\color{SlateGray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
@@ -81,22 +81,23 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Q}{\mathbb{Q}}
 
-\title{\Large\textbf{Verified Computation to $10^{20}$, Lean~4 Formalization,\\
+\title{\Large\textbf{Verified Computation to $10^{21}$, Lean~4 Formalization,\\
 Lattice Phase Transitions, and Two-Track Quadratic-Residue\\
 Obstructions for the Erd\H{o}s--Straus Conjecture}}
 
 \author{Wei Yan\\
-\small\texttt{wioyensun@gmail.com}\\
+\small\texttt{wioyensun@gmail.com} $\;\cdot\;$ ORCID: \href{https://orcid.org/0009-0008-1313-3546}{\texttt{0009-0008-1313-3546}}\\
 \small\url{https://github.com/wioyensun/erdos-straus-conjecture} $\;\cdot\;$
 DOI: \href{https://doi.org/10.5281/zenodo.25713257}{\texttt{10.5281/zenodo.25713257}}}
 
-\date{Version 1.3.0 $\;\cdot\;$ December 2026}
+\date{Version 2.0.0 $\;\cdot\;$ December 2026}
 
 \begin{document}
+\emergencystretch=1.5em
 \maketitle
 
 \begin{abstract}
-We report a four-part computational, formal, and structural investigation of the open Erd\H{o}s--Straus conjecture, $4/n = 1/x + 1/y + 1/z$ in positive integers for all $n \ge 2$. First, we construct $67$ zero-\texttt{sorry} Lean~4.36.0 theorems strictly within the standard axiom whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$: a Mathlib~4 library of $56$ theorems across $12$ families (including $7$ \texttt{propext}-only and $1$ zero-axiom theorem) formalizing Mordell-24 prime reduction, soundness of all $7/7$ Salez~(2014) modular equations, Bradford's~\cite{bradford2024} divisor-counting maps, engine invariants, the $2$--$3$ quadratic-residue conspiracy, generalized $\langle 2,3\rangle$-subgroup zero additive-avoidance theorems for all primes $q \equiv 7 \pmod 8$ where $2$ generates $\QR_q$, and Dahan's~(2026)~\cite{dahan2026} fixed-point-free involution bound and dual two-parameter iff criteria (backed by a $10$-theorem raw-type \texttt{StatementAudit.lean}), together with a zero-Mathlib constructive kernel of $11$ executable soundness theorems (guarded by explicit $0 < d \wedge \mathit{rem} < d$ anti-vacuity checks) compiled directly to the native binary \texttt{es\_verified\_checker}. Second, we complete heterogeneous double-checked campaigns to both $10^{19}$ ($G_9(47)$ and $G_9(31)$, $3.27\,\mathrm{h}$ and $3.24\,\mathrm{h}$, identical $298{,}983{,}494$ squares skipped, $9{,}859/9{,}859$ infinite-class certs and $522{,}782/522{,}782$ witnesses Lean-verified) and $10^{20}$ using orthogonal streaming tenth-level wheels $G_{10}(31,47)$ ($21.16\,\mathrm{h}$, $1.313 \times 10^{15}$ ints/s, $3{,}825{,}584$ primes) and Barrett-accelerated $G_{10}(47,71)$ ($20.58\,\mathrm{h}$, $1.350 \times 10^{15}$ ints/s, $4{,}225{,}043$ primes): both $10^{20}$ runs yield bit-for-bit identical $932{,}912{,}177$ squares skipped, zero unresolved primes, identical champion $p = 93{,}111{,}194{,}519{,}588{,}931{,}841$ ($\min e = 71$), and $18/20$ Top-$20$ overlap, with all $8{,}050{,}627/8{,}050{,}627$ combined $10^{20}$ witnesses and all $206{,}233/206{,}233$ composite Salez-7 certificates across all $416$ unique divisors $d \le 10^6$ of all four wheels verified inside the hardened Lean~4 native checker. Unbounded anatomy of the Top~$9$ $10^{20}$ survivors confirms $5$-scale QR/CRT invariance across $10^{10}\text{--}10^{20}$. Third, in the Coppersmith/LLL formulation of Type~II factors, we identify the trivial collapse $4cd(y+cp)-N = 4cdy-1$ and confirm an anti-collapse window recovering $11/12$ of $a=1$ instances with a sharp $\rho=1$ cliff ($9/10$ vs.\ $0/10$). Fourth, we formulate a zero-parameter Landau--Ramanujan density ($0.9836\text{--}1.0407$ at $10^{14}$) and a unified two-track model ($0.9795\text{--}1.0913$ at $10^{11}$), extending the finite-size crossover in $16$-core C across $5{,}500{,}000$ pairs ($10^8 \to 10^{18}$), where all three $q \equiv 7 \pmod 8$ moduli ($23, 47, 71$) already decay faster in additive avoidance than pure-QR. Throughout, we separate unconditional Lean-proved theorems, audited computation, and conditional heuristics, documenting the open analytic walls and honest hardware/extraction boundaries.
+We report a four-part computational, formal, and structural investigation of the open Erd\H{o}s--Straus conjecture, $4/n = 1/x + 1/y + 1/z$ in positive integers for all $n \ge 2$. First, we construct $96$ zero-\texttt{sorry} Lean~4.36.0 theorems strictly within the standard axiom whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$: a Mathlib~4 library of $85$ theorems across $15$ families (formalizing Mordell-24 prime reduction, soundness of all $7/7$ Salez~(2014) modular equations, Bradford's~\cite{bradford2024} divisor-counting maps, engine invariants, the $2$--$3$ quadratic-residue conspiracy, generalized $\langle 2,3\rangle$-subgroup zero additive-avoidance theorems, Dahan's~(2026)~\cite{dahan2026,dahan2026b} involution, Kneser stabilizer coset bounds, and dual criteria, a finite-modulus covering impossibility meta-theorem ruling out~\cite{bradford2026}, Dyachenko's~\cite{dyachenko2025} ED2 equivalence, and $128$-bit $<2^{84}$ two-limb \texttt{mulmod128}/Barrett/QR-mask arithmetic soundness, backed by a $21$-theorem raw-type \texttt{StatementAudit.lean}), together with a zero-Mathlib constructive kernel of $11$ executable soundness theorems (guarded by $0 < d \wedge \mathit{rem} < d$) compiled directly to the native binary \texttt{es\_verified\_checker}. Second, we complete heterogeneous double-checked campaigns to $10^{19}$ ($G_9(47)/G_9(31)$, identical $298{,}983{,}494$ squares skipped, $9{,}859/9{,}859$ certs and $522{,}782/522{,}782$ witnesses Lean-verified), three-way cross-architecture verification to $10^{20}$ (x86-64 CPU $G_{10}(31,47)$ and $G_{10}(47,71)$ plus cloud NVIDIA~L4 hardware-ECC $G_{10}(47,71)$ in $4.05\,\mathrm{h}$ at $6.861 \times 10^{15}$ ints/s, $14/14$ counters and $20/20$ Top-$20$ identical between CPU and L4, three-way identical $932{,}912{,}177$ squares skipped, champion $p = 93{,}111{,}194{,}519{,}588{,}931{,}841$ with $\min e = 71$, $8{,}050{,}627/8{,}050{,}627$ witnesses Lean-verified), and orthogonal dual-wheel hardware-ECC NVIDIA~L4 verification to $10^{21}$ ($G_{10}(47,71)$ in $26.92\,\mathrm{h}$ at $1.032 \times 10^{16}$ ints/s, $1{,}629{,}091$ witnesses, and $G_{10}(31,47)$ in $24.12\,\mathrm{h}$ at $1.152 \times 10^{16}$ ints/s, $1{,}473{,}504$ witnesses; bit-for-bit identical $3{,}072{,}347{,}109$ squares skipped, zero unresolved, $3{,}102{,}595/3{,}102{,}595$ witnesses, $1{,}422{,}570/1{,}422{,}570$ composite wheel certs across all $1{,}101$ divisors $d \le 5 \times 10^7$ from $G_8$ through $G_{10}$, and $69{,}860/69{,}860$ prime-filter certs $q \le 16{,}000$ Lean-verified, plus zero-missed independent pure-Python/\texttt{gmpy2} auditing across $40$ $10^{21}$ windows). Six-scale titan anatomy ($10^{10}\text{--}10^{21}$) confirms QR/CRT invariance ($10^{21}$ union Top~$10$: $92.5\%/87.5\%$ pure-QR, $65.6\% = 59/90$ CRT cross-blocking). Third, we confirm the Coppersmith/LLL trivial collapse $4cd(y+cp)-N = 4cdy-1$ and sharp $\rho=1$ cliff ($9/10$ vs.\ $0/10$), contrasted with Dyachenko's $\Z^3$ affine lattice. Fourth, we extend the two-track crossover and Kneser stabilizer census across $5.5\mathrm{M}$ pairs ($10^8 \to 10^{18}$), measure Dahan's dual-branch search depth $J_{\min}$ across $858{,}581$ primes ($10^3 \to 10^{20}$) and $126$ unique six-scale titans ($10^{14}\text{--}10^{21}$, zero wild primes), and extend Bradford's exact $S_1/S_2$ census to $10^9$ ($1.871 \to 2.368$). Throughout, we separate unconditional Lean-proved theorems, audited computation, and conditional heuristics, documenting remaining front-end extraction boundaries.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 11D68, 11Y55, 11N36, 11Y16, 68V20.\\
@@ -132,9 +133,9 @@ This paper distills four interconnected contributions produced during a systemat
 \toprule
 \textbf{Pillar} & \textbf{Key Result} & \textbf{Status} \\
 \midrule
-Lean~4 verification & $67/67$ zero-\texttt{sorry} theorems: $56$ Mathlib~4 lemmas across $12$ families (Mordell-24, all $7/7$ Salez eqs., $2$--$3$ QR conspiracy, general $\langle 2,3\rangle$, Dahan~(2026) involution \& dual iff) + $10$-thm.\ \texttt{StatementAudit.lean} + $11$ guarded zero-Mathlib executable theorems (\texttt{es\_verified\_checker}) & Unconditional (machine-checked) \\
+Lean~4 verification & $96/96$ zero-\texttt{sorry} theorems: $85$ Mathlib~4 lemmas across $15$ families (incl.\ Dahan~(2026) Kneser stabilizer, finite-covering impossibility, Dyachenko ED2, $<2^{84}$ \texttt{mulmod128}/Barrett/QR masks) + $21$-thm.\ \texttt{StatementAudit.lean} + $11$ pure-\texttt{Init} executable theorems (\texttt{es\_verified\_checker}) & Unconditional (machine-checked) \\
 \addlinespace[2pt]
-$10^{19}$--$10^{20}$ verification & Double-checked $10^{19}$ on $G_9(47)/G_9(31)$ ($298{,}983{,}494$ sq.; $522{,}782$ Lean PASS) and double-checked $10^{20}$ on orthogonal $G_{10}(31,47)/G_{10}(47,71)$ (identical $932{,}912{,}177$ sq., $0$ unres., $8{,}050{,}627$ witnesses \& $206{,}233$ all-wheels certs Lean PASS) & Dual-wheel audited (non-ECC host) \\
+$10^{19}$--$10^{21}$ verification & Double-checked $10^{19}$; three-way CPU + L4 ECC $10^{20}$ ($932{,}912{,}177$ sq., $14/14$ \& $20/20$ parity); orthogonal dual-wheel L4 ECC $G_{10}(47,71)/G_{10}(31,47)$ to $10^{21}$ ($3{,}072{,}347{,}109$ sq.\ diff~$0$, $3{,}102{,}595$ wits, $1{,}422{,}570$ $50\mathrm{M}$ wheel \& $69{,}860$ prime certs Lean PASS) & Dual-wheel ECC-verified \\
 \addlinespace[2pt]
 Coppersmith/LLL & Trivial collapse identity, anti-collapse window ($11/12$ at $a=1$), and sharp $\rho=1$ phase cliff ($9/10$ vs.\ $0/10$) & Theorem + empirical ($n=32$) \\
 \addlinespace[2pt]
@@ -143,15 +144,15 @@ QR \& two-track model & Zero-parameter $C_q^{\mathrm{M24}}/\sqrt{\ln M_q}$ ($0.9
 \end{tabular}
 \end{table}
 
-\section{Complete Lean~4.36.0 Formalization (67 Theorems)}
+\section{Complete Lean~4.36.0 Formalization (96 Theorems)}
 
-The companion module \texttt{artifacts/erdos\_straus\_lemmas.lean} ($2{,}250+$ lines) is verified under Lean~4.36.0 with Mathlib~4 via automated static auditing and kernel checking; the formal receipt is stored in \texttt{artifacts/lean4\_receipt.json} (\texttt{passed: true}, \texttt{trials: 56}, elapsed $38.87\,\mathrm{s}$). It contains zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{unsafe}, \texttt{native\_decide}, or custom axioms. Every theorem depends exclusively on a subset of the standard whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$; seven theorems depend only on $[\texttt{propext}]$, two depend on $[\texttt{Quot.sound},\texttt{propext}]$, and \texttt{sieve\_partition\_\allowbreak soundness} uses zero axioms ($[\,]$). A standalone $97$-line \texttt{artifacts/\allowbreak Statement\allowbreak Audit.lean} restates $10$ flagship theorems using raw Lean/Mathlib types only and verifies via \texttt{exact} anchoring and \texttt{\#print axioms}.
+The companion module \texttt{lean4/erdos\_straus\_lemmas.lean} ($191.8\,\mathrm{KB}$) is verified under Lean~4.36.0 with Mathlib~4 via automated static auditing and kernel checking; the formal receipt is stored in \texttt{lean4/lean4\_receipt.json} (\texttt{passed: true}, \texttt{trials: 85}, compile elapsed $25.81\,\mathrm{s}$). It contains zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{unsafe}, \texttt{native\_decide}, or custom axioms. Every theorem depends exclusively on a subset of the standard whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$ (\texttt{sieve\_partition\_\allowbreak soundness} uses zero axioms $[\,]$). A standalone \texttt{lean4/\allowbreak Statement\allowbreak Audit.lean} ($11.2\,\mathrm{KB}$) restates $21$ flagship theorems using raw Lean/Mathlib types only and verifies via \texttt{exact} anchoring and \texttt{\#print axioms} ($12.32\,\mathrm{s}$).
 
-Table~\ref{tab:lean} lists all twelve formalized theorem families.
+Table~\ref{tab:lean} lists all fifteen formalized theorem families.
 
 \begin{table}[htbp]
 \centering
-\caption{Twelve theorem families ($56$ theorems) in \texttt{erdos\_straus\_lemmas.lean}.}
+\caption{Fifteen theorem families ($85$ theorems) in \texttt{erdos\_straus\_lemmas.lean}.}
 \label{tab:lean}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -171,10 +172,13 @@ Table~\ref{tab:lean} lists all twelve formalized theorem families.
 10 & Mordell-24, Salez-7, $q=7$ & \texttt{es\_reduces\_to\_primes}, \texttt{es\_not\_1mod24}, \texttt{erdos\_straus\_reduces\_to\_primes\_1mod24}, \texttt{salez\_eq\{1a,1b,2a\}\_sound}, \texttt{q7\_zero\_additive\_avoidance} & 7 \\
 11 & $\langle 2,3\rangle$ \& $q{\equiv}7$~(8) zero add. & \texttt{two\_pow\_qnr\_coverage}, \texttt{two\_three\_subgroup\_coverage}, \texttt{two\_gen\_qr\_zero\_additive\_\allowbreak avoidance}, \texttt{q23\_2pow5\_zero\_additive\_\allowbreak avoidance} & 4 \\
 12 & Dahan~(2026)~\cite{dahan2026} dual criteria & \texttt{es\_prime\_iff\_typeI\_or\_typeII}, \texttt{dahan\_involution\_\{involutive,\allowbreak no\_fixed\_point,\allowbreak half\_card\}}, \texttt{dahan\_lemma42\_prime\_\allowbreak residues\_le\_half}, \texttt{dahan\_lemma310\_coprime\_\allowbreak reduction}, \texttt{dahan\_lemma312\_sieve\_\allowbreak disjoint}, \texttt{dahan\_thm\{39\_typeII,\allowbreak 314\_typeI\}\_iff} & 9 \\
+13 & Kneser stabilizer \& \cite{dahan2026b} & \texttt{two\_three\_gen\_qr\_zero\_additive\_avoidance}, \texttt{q23\_12dvd\_zero\_\allowbreak additive\_avoidance}, \texttt{kneser\_stabilizer\_coset\_bounds}, \texttt{avoid\_\allowbreak involution\_maximal\_2primary}, \texttt{twisted\_jacobi\_crt\_obstruction}, \texttt{dahan\_\{thm21,lemma62,prop63,lemma64,prop71\}} & 12 \\
+14 & Finite covering \& ED2 & \texttt{not\_es\_one}, \texttt{salez7\_all\_rules\_miss\_one}, \texttt{bradford\_2026\_modulus\_\allowbreak gt\_e\_succ}, \texttt{finite\_modular\_es\_covering\_impossible\_primes}, \texttt{finite\_non\_one\_covering\_impossible\_mordell24}, \texttt{dyachenko\_ed2\_\{sound,iff\_typeII\_factorization\}} & 9 \\
+15 & $128$-bit GPU/C arithmetic & \texttt{addmod128\_exact}, \texttt{mulmod128\_\{two\_limb\_gen,lt\_2p68\_exact,\allowbreak lt\_2p84\_exact,sym42\_lt\_2p84\_exact\}}, \texttt{mod128\_barrett\_split\_exact}, \texttt{is\_square128\_qr\_masks\_sound}, \texttt{is\_square\_bracket\_iff} & 8 \\
 \midrule
-\multicolumn{3}{r}{\textbf{Total verified theorems (zero \texttt{sorry}, whitelist axioms only)}} & \textbf{56} \\
+\multicolumn{3}{r}{\textbf{Total verified theorems (zero \texttt{sorry}, whitelist axioms only)}} & \textbf{85} \\
 \bottomrule
-\multicolumn{4}{@{}l}{\scriptsize $^{(*)}$ Zero axioms ($[\,]$). Seven theorems use only $[\texttt{propext}]$; two in Family~12 use $[\texttt{Quot.sound},\texttt{propext}]$.}
+\multicolumn{4}{@{}l}{\scriptsize $^{(*)}$ Zero axioms ($[\,]$). Together with $11$ pure-\texttt{Init} theorems in \texttt{Kernel.lean}, the full library totals \textbf{96/96}.}
 \end{tabular}
 \end{table}
 
@@ -212,18 +216,18 @@ By Theorem~\ref{thm:conspiracy}, $2 \mid M_7$. Since $\leg{2}{7} = +1$ and $7 \n
 Let $q$ be a prime with $q \equiv 7 \pmod 8$ such that $2$ generates $\QR_q$ (e.g., $q \in \{7, 23, 47, 71, \dots\}$). If $2^{(q-3)/4} \mid M$ and $q \nmid M$, then for \emph{every} prime $\ell \mid M$ with $\leg{\ell}{q} = -1$, there exist positive integers $a, b$ with $ab \mid M$ and $q \mid (a+b)$. In particular, for $q = 23$, $32 \mid M$ and $23 \nmid M$ enforce zero additive avoidance (Lean~\#47).
 \end{theorem}
 
-In addition, \texttt{salez\_eq1a\_sound}, \texttt{salez\_eq1b\_sound}, \texttt{salez\_eq1c\_sound}, \texttt{salez\_eq2a\_sound}, \texttt{salez\_eq2b\_sound}, \texttt{salez\_eq2c\_sound}, and \texttt{salez\_eq2d\_sound} close the soundness proof for all seven Salez~(2014) modular equations over $\N$. Family~12 closes the exhaustive prime split $\ES(p) \leftrightarrow \mathrm{ESTypeI}(p) \vee \mathrm{ESTypeII}(p)$, formalizes Dahan's~\cite{dahan2026} fixed-point-free involution $x \mapsto -x^{-1}$ on $(\Z/4m\Z)^\times$ yielding $2|S| \le \varphi(4m)$ whenever no divisor of $M$ satisfies $s \equiv -1 \pmod{4m}$, proves disjointness of sieve classes for $J^2 < p$, and establishes full bidirectional two-parameter criteria for both Type~I ($s \mid an+u,\; 4ua \mid s+n,\; u<n$) and Type~II ($s \mid an+u,\; 4ua \mid s+1$).
+In addition, \texttt{salez\_eq1a\_sound}--\texttt{salez\_eq2d\_sound} close the soundness proof for all seven Salez~(2014) modular equations over $\N$. Family~12 closes the exhaustive prime split $\ES(p) \leftrightarrow \mathrm{ESTypeI}(p) \vee \mathrm{ESTypeII}(p)$, Dahan's~\cite{dahan2026} fixed-point-free involution bound, and bidirectional two-parameter criteria. Families~13--15 further add: (i)~generalized $\langle 2,3\rangle$-subgroup zero additive avoidance (sharpening $q=23$ from $32 \mid M$ to $12 \mid M$), Kneser stabilizer coset bounds, maximal $2$-primary avoidance kernels, twisted Jacobi CRT obstruction, and the algebraic/combinatorial skeleton of~\cite{dahan2026b} (Family~13, \#57--\#68); (ii)~finite-modulus covering impossibility meta-theorems ruling out~\cite{bradford2026} and the algebraic equivalence between Dyachenko's~\cite{dyachenko2025} ED2 quadric and Type~II factorization (Family~14, \#69--\#77); and (iii)~exact $< 2^{84}$ two-limb \texttt{mulmod128} overflow freedom (including explicit $\bmod 2^{128}$ machine-word wraparound invariance), Barrett $128$-bit split exactness, and \texttt{decide}-checked GPU \texttt{is\_square128} QR masks (Family~15, \#78--\#85).
 
 \subsection*{Executable Verified Checker (\texttt{VerifiedChecker.Kernel}, 11 Theorems)}
 
-To move witness and composite-certificate auditing directly inside the Lean~4 trust base, the zero-Mathlib package \texttt{artifacts/\allowbreak verified\_checker/} implements a constructive \texttt{Init}-only kernel (\texttt{Kernel.lean}) that compiles via \texttt{lake build} to the native binary \texttt{es\_verified\_checker.exe} ($5.16\,\mathrm{MB}$). It contains zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{unsafe}, \texttt{native\_decide}, or custom axioms. All $11$ exported soundness theorems—for Type~I, Type~II, raw $\ES$, each of the seven Salez equations (\texttt{1a}--\texttt{2d}), and the unified dispatcher \texttt{checkCert\_sound}—depend strictly on the standard whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$ (\texttt{verified\_checker\_receipt.json}). In v1.3.0, \texttt{checkCert} explicitly enforces the anti-vacuity guard $0 < d \wedge \mathit{rem} < d$ (proven in the conclusion of \texttt{checkCert\_sound}), and by factoring every divisor $k = k_1 k_2$ with $k_1 \mid 24$, $k_2 \mid d$, and $\gcd(k_1,k_2)=1$, the checker certifies entire \emph{infinite} residue classes:
+To move witness and composite-certificate auditing directly inside the Lean~4 trust base, the zero-Mathlib package \texttt{lean4/\allowbreak verified\_checker/} implements a constructive \texttt{Init}-only kernel (\texttt{Kernel.lean}) that compiles via \texttt{lake build} to the native binary \texttt{es\_verified\_checker.exe} ($5.16\,\mathrm{MB}$). It contains zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{unsafe}, \texttt{native\_decide}, or custom axioms. All $11$ exported soundness theorems—for Type~I, Type~II, raw $\ES$, each of the seven Salez equations (\texttt{1a}--\texttt{2d}), and the unified dispatcher \texttt{checkCert\_sound}—depend strictly on the standard whitelist $\{\texttt{propext},\allowbreak\,\texttt{Classical.choice},\allowbreak\,\texttt{Quot.sound}\}$ (\texttt{verified\_checker\_receipt.json}). In v1.3.0, \texttt{checkCert} explicitly enforces the anti-vacuity guard $0 < d \wedge \mathit{rem} < d$ (proven in the conclusion of \texttt{checkCert\_sound}), and by factoring every divisor $k = k_1 k_2$ with $k_1 \mid 24$, $k_2 \mid d$, and $\gcd(k_1,k_2)=1$, the checker certifies entire \emph{infinite} residue classes:
 \[\begin{aligned}
   &\texttt{checkCert}\;\mathit{eq}\;d\;\mathit{rem}\;p_1\;p_2\;p_3\;p_4 = \texttt{true} \\
   &\qquad\Longrightarrow\;
   0 < d \wedge \mathit{rem} < d \wedge \bigl(\forall p > 0,\; (p \bmod 24 = 1 \wedge p \bmod d = \mathit{rem}) \to \ES(p)\bigr).
 \end{aligned}\]
 
-\section{Audited Double-Checked Verification to $10^{20}$}
+\section{Audited Verification to $10^{21}$}
 
 \subsection{Heterogeneous $G_9$ Wheels and 4-Way Fused Word-OR Architecture}
 
@@ -237,31 +241,32 @@ For each progression class, the search engine applies: (i) \textbf{Stage~A}: den
 
 \subsection{Full $10^{18}$, Double-Checked $10^{19}$, and Double-Checked $10^{20}$ Campaign Results}
 
-Table~\ref{tab:campaigns} compares our completed full $10^{18}$ run, both independent full $10^{19}$ campaigns, and both orthogonal full $10^{20}$ campaigns executed on a single $16$-thread CPU (WinLibs GCC~16.2.0, \texttt{-O3 -march=native -pthread -static}).
+Table~\ref{tab:campaigns} compares our double-checked $10^{19}$ run ($G_9(31)$; Stage~15 $G_9(47)$ reached $618{,}604$ primes and identical $298{,}983{,}494$ squares in $3.27\,\mathrm{h}$, Stage~14 $G_8(29)$ reached $10^{18}$ with $91{,}542{,}174$ squares in $44.2\,\mathrm{min}$), our three-way cross-architecture $10^{20}$ runs (CPU Stages~21/23 and cloud NVIDIA~L4 hardware-ECC Stage~24), and our full hardware-ECC NVIDIA~L4 $10^{21}$ verification (Stage~25, V4 CUDA engine).
 
 \begin{table}[htbp]
 \centering
 \caption{Completed full-range verification campaigns (all $2 \le n \le N_{\max}$, zero counterexamples).}
 \label{tab:campaigns}
 \footnotesize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{2.6pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Metric} & \textbf{$10^{18}$ (St.~14)} & \textbf{$10^{19}$ \#1 (St.~15)} & \textbf{$10^{19}$ \#2 (St.~18)} & \textbf{$10^{20}$ \#1 (St.~21)} & \textbf{$10^{20}$ \#2 (St.~23)} \\
+\textbf{Metric} & \textbf{$10^{19}$ \#2 (St.~18)} & \textbf{$10^{20}$ \#1 (St.~21)} & \textbf{$10^{20}$ \#2 (St.~23)} & \textbf{$10^{20}$ L4 (St.~24)} & \textbf{$10^{21}$ L4 (St.~25)} \\
 \midrule
-Progression wheel & $G_8(29)$ & $G_9(47)$ & $G_9(31)$ & Streaming $G_{10}(31,47)$ & Streaming $G_{10}(47,71)$ \\
-Modulus / $|R|$ / gap & $2.59{\times}10^{10}$ / $2.10{\times}10^6$ / $12{,}314$ & $1.22{\times}10^{12}$ / $5.04{\times}10^7$ / $24{,}138$ & $8.02{\times}10^{11}$ / $3.16{\times}10^7$ / $25{,}366$ & $3.77{\times}10^{13}$ / ${\approx}7.54{\times}10^8$ / $50{,}014$ & $8.64{\times}10^{13}$ / ${\approx}1.92{\times}10^9$ / $45{,}030$ \\
-Shards (seamless) & $100/100$ & $200/200$ & $200/200$ & $200/200$ & $200/200$ \\
-Raw candidates & $4.92{\times}10^{10}$ & $3.52{\times}10^{11}$ & $2.98{\times}10^{11}$ & $2.16{\times}10^{12}$ & $1.55{\times}10^{12}$ \\
-Squares skipped & $91{,}542{,}174$ & $\mathbf{298{,}983{,}494}$ & $\mathbf{298{,}983{,}494}$ & $\mathbf{932{,}912{,}177}$ & $\mathbf{932{,}912{,}177}$ \\
-Post-cascade cands. & $212{,}781$ & $1{,}650{,}783$ & $1{,}396{,}198$ & $10{,}754{,}494$ & $11{,}871{,}770$ \\
-Primes solved & $84{,}368$ & $618{,}604$ & $522{,}782$ (II:$325{,}745$, I:$197{,}037$) & $3{,}825{,}584$ ($3.09{\times}10^6 > 2^{64}$) & $4{,}225{,}043$ ($3.42{\times}10^6 > 2^{64}$) \\
-Witness audit & Py Top $20/20$ & Py Top $20/20$ & Lean $522{,}782/522{,}782$ & \textbf{Lean $3{,}825{,}584/3{,}825{,}584$} & \textbf{Lean $4{,}225{,}043/4{,}225{,}043$} \\
+Backend / ECC & CPU / non-ECC & CPU / non-ECC & CPU / non-ECC & NVIDIA L4 / ECC ON & NVIDIA L4 / ECC ON \\
+Progression wheel & $G_9(31)$ & $G_{10}(31,47)$ & $G_{10}(47,71)$ & $G_{10}(47,71)$ & $G_{10}(47,71)$ ($q_c{=}16\mathrm{k}$) \\
+Shards (seamless) & $200/200$ & $200/200$ & $200/200$ & $50/50$ & $200/200$ ($+4$ ovlp.) \\
+Raw candidates & $2.98{\times}10^{11}$ & $2.16{\times}10^{12}$ & $1.55{\times}10^{12}$ & $1.55{\times}10^{12}$ & $4.091{\times}10^{13}$ \\
+Squares skipped & $298{,}983{,}494$ & $\mathbf{932{,}912{,}177}$ & $\mathbf{932{,}912{,}177}$ & $\mathbf{932{,}912{,}177}$ & $\mathbf{3{,}072{,}347{,}109}$ \\
+Post-cascade cands. & $1{,}396{,}198$ & $10{,}754{,}494$ & $11{,}871{,}770$ & $11{,}871{,}770$ & $4{,}466{,}034$ \\
+Primes solved & $522{,}782$ & $3{,}825{,}584$ & $4{,}225{,}043$ & $4{,}225{,}043$ & $1{,}629{,}091$ ($1.60{\times}10^6 > 2^{64}$) \\
+Witness audit & Lean $522{,}782$ & Lean $3{,}825{,}584$ & Lean $4{,}225{,}043$ & $14/14$ vs.\ St.~23$^{(a)}$ & \textbf{Lean $1{,}629{,}091/1{,}629{,}091$} \\
 Unresolved & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ \\
-Wall time & $44.2\,\mathrm{min}$ & $3.27\,\mathrm{h}$ & $3.24\,\mathrm{h}$ & $21.16\,\mathrm{h}$ (lift $136\,\mathrm{s}$) & $20.58\,\mathrm{h}$ (lift $178\,\mathrm{s}$) \\
-Avg.\ rate (ints/s) & $3.77{\times}10^{14}$ & $8.49{\times}10^{14}$ & $8.59{\times}10^{14}$ & $1.313{\times}10^{15}$ & $\mathbf{1.350{\times}10^{15}}$ \\
+Wall time & $3.24\,\mathrm{h}$ & $21.16\,\mathrm{h}$ & $20.58\,\mathrm{h}$ & $4.05\,\mathrm{h}$ & $26.92\,\mathrm{h}$ (GPU-h) \\
+Avg.\ rate (ints/s) & $8.59{\times}10^{14}$ & $1.313{\times}10^{15}$ & $1.350{\times}10^{15}$ & $6.861{\times}10^{15}$ & $\mathbf{1.032{\times}10^{16}}$ \\
 \bottomrule
+\multicolumn{6}{@{}l}{\scriptsize $^{(a)}$ All $4{,}225{,}043$ rows checked in Drive summary; $14/14$ counters \& $20/20$ Top-$20$ match Lean-audited Stage~23 bit-for-bit.}
 \end{tabular}}
 \end{table}
 
@@ -298,7 +303,7 @@ To eliminate silent false kills in the $G_9$ wheel generators, we instrumented t
 \end{center}
 Furthermore, the hardened Stage~18 engine compiled cleanly under \texttt{-Wall -Wextra -Werror}, passed a \texttt{-ftrapv} signed-overflow trap build on a $10^{19}$ shard ($118/118$ witnesses), reproduced Stage~14 bit-for-bit on full $10^{16}$ (\texttt{raw} $=499{,}045{,}211$, \texttt{sq} $=9{,}195{,}937$, \texttt{primes} $=7{,}763$), and dumped all $522{,}782$ witnesses of the $G_9(31)$ $10^{19}$ run for independent arbitrary-precision verification in Python/\texttt{gmpy2} ($9.7\,\mathrm{s}$, $0$ failures).
 
-In Stage~20, we additionally executed the \emph{Lean-compiled native binary} \texttt{es\_verified\_checker.exe} across both full audit sets (\texttt{artifacts/stage20\_lean\_native\_audit.json}):
+In Stage~20, we additionally executed the \emph{Lean-compiled native binary} \texttt{es\_verified\_checker.exe} across both full audit sets (\texttt{data/\allowbreak stage20\_lean\_native\_audit.json}):
 \begin{itemize}
   \item \textbf{All $9{,}859/9{,}859$ legacy composite Salez-7 certificates ($38$ divisors):} passed with $0$ failures in $\mathbf{34\,\mathrm{ms}}$ ($\mathbf{42\,\mathrm{ms}}$ with the v1.3.0 $0<d \wedge \mathit{rem}<d$ guard), upgrading each certificate from a single-prime check ($p > 10^{12}$) to a machine-checked theorem covering all infinitely many $p \equiv 1 \pmod{24},\, p \equiv \mathit{rem} \pmod d$.
   \item \textbf{All $206{,}233/206{,}233$ all-wheels composite certificates ($416$ unique divisors $d \le 10^6$ across $G_9(47)$, $G_9(31)$, $G_{10}(31,47)$, and $G_{10}(47,71)$):} generated via \texttt{audit\_composite\_kills.c --all-wheels} and verified inside the hardened Lean~4 native checker in $\mathbf{739\,\mathrm{ms}}$ with $0$ failures (\texttt{1a}:$13{,}396$, \texttt{1b}:$12{,}479$, \texttt{1c}:$51{,}095$, \texttt{2a}:$12{,}540$, \texttt{2b}:$37{,}433$, \texttt{2c}:$48{,}594$, \texttt{2d}:$30{,}696$; see \texttt{stage23\_\allowbreak all\_wheels\_\allowbreak cert\_audit.json}).
@@ -318,8 +323,23 @@ Because $10^{20} > 2^{64}-1$ by $5.42\times$ and flat tenth-level wheels would o
 
 Independently auditing the Top~$9$ unbounded joint survivors ($\min e \ge 55$; Stage~21B) matches the C engine $9/9$ and confirms $301/301$ Salez-7 ($q \le 2{,}000$) avoidance. The global $10^{20}$ champion is $p = 93{,}111{,}194{,}519{,}588{,}931{,}841$ ($\min e = 71$, Type~II, $e_{\mathrm{I}}=79$, dodging $17$ consecutive $e = 3,7,\dots,67$: $10$ primes and $7$ composites; $9/10$ TI and $7/10$ TII prime-$e$ failures are pure $\QR_q$, while $11/14$ composite-$e$ failures are CRT cross-blocking). Across five scales—$10^{10}\text{--}10^{14}$ ($88.2\%/81.7\%$ pure-QR, $58.5\%$ CRT), $10^{15}$ ($80.0\%/83.3\%$, $59.5\%$), $10^{18}$ \#1 ($100.0\%/75.0\%$, $75.0\%$), $10^{19}$ Top~$5$ ($92.6\%/92.6\%$, $68.2\%$), and $10^{20}$ Top~$9$ ($83.8\%/81.1\%$, $62.5\% = 65/104$)—the obstruction anatomy remains invariant over ten orders of magnitude.
 
+\subsection{Cross-Architecture L4 ECC $10^{20}$, Full $[2, 10^{21}]$, Prime-Filter Certificates, and 6-Scale Invariance}
+
+\textbf{Stage~24 three-way $10^{20}$ reconciliation:} Re-running full $[2, 10^{20}]$ on a cloud NVIDIA~L4 (Ada Lovelace SM~8.9, $24\,\mathrm{GB}$ hardware ECC enabled, $50/50$ shards, $4.0484\,\mathrm{h}$ at $6.861 \times 10^{15}$ ints/s—a $5.226\times / 5.082\times$ speedup over CPU Stages~21 and~23) matches CPU Stage~23 ($G_{10}(47,71)$) bit-for-bit across all $14/14$ aggregate counters (\texttt{raw\_cands} $= 1{,}553{,}871{,}959{,}278$, \texttt{squares\_skipped} $= 932{,}912{,}177$, \texttt{after\_cascade} $= 11{,}871{,}770$, \texttt{primes\_solved} $= 4{,}225{,}043$, \texttt{type\_I} $= 1{,}718{,}847$, \texttt{type\_II} $= 2{,}506{,}196$, \texttt{unresolved} $= 0$) and all $20/20$ Top-$20$ witnesses (union of $22$ distinct Top-$20$ primes across Stages~21/23/24 Lean-verified in $6\,\mathrm{ms}$, receipt \texttt{stage24\_1e20\_three\_way\_reconciliation.json}).
+
+\textbf{Stage~25 orthogonal dual-wheel $[2, 10^{21}]$ hardware-ECC verification:} Using the V4 CUDA engine ($n_{\mathrm{sieve}} = 48$, $\mathit{first\_n} = 8$, $q_{\mathrm{pool}} = 800$, $q_{\mathrm{cascade}} = 16{,}000$), two independent orthogonal-wheel campaigns on dual cloud NVIDIA~L4 GPUs completed $200/200$ contiguous shards each with overlapping boundary shards cross-checked bit-for-bit (\texttt{stage25\_1e21\_two\_wheel\_\allowbreak reconciliation.json}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Primary $G_{10}(47,71)$} ($4$ overlaps, $26.9186\,\mathrm{GPU\text{-}h}$ at $1.0319 \times 10^{16}$ ints/s): \texttt{raw\_\allowbreak cands} $= 40{,}913{,}871{,}510{,}230$, \texttt{squares\_\allowbreak skipped} $= \mathbf{3{,}072{,}347{,}109}$, \texttt{after\_\allowbreak cascade} $= 4{,}466{,}034$, \texttt{primes\_\allowbreak solved} $= \mathbf{1{,}629{,}091}$ ($1{,}596{,}592 > 2^{64}$; I: $665{,}310$, II: $963{,}781$), zero unresolved, $1{,}629{,}091/1{,}629{,}091$ witnesses Lean-verified (\texttt{failed} $= 0$, \texttt{manifest} \texttt{30db247fe791be29}).
+  \item \textbf{Orthogonal $G_{10}(31,47)$} ($2$ overlaps, $24.1231\,\mathrm{GPU\text{-}h}$ at $1.1515 \times 10^{16}$ ints/s): \texttt{raw\_cands} $= 37{,}068{,}334{,}822{,}862$, \texttt{squares\_skipped} $= \mathbf{3{,}072{,}347{,}109}$ (\textbf{diff~$= 0$}), \texttt{after\_cascade} $= 4{,}042{,}400$, \texttt{primes\_solved} $= \mathbf{1{,}473{,}504}$ ($1{,}444{,}098 > 2^{64}$; I: $602{,}856$, II: $870{,}648$), zero unresolved, $1{,}473{,}504/1{,}473{,}504$ witnesses Lean-verified (\texttt{failed} $= 0$, \texttt{manifest} \texttt{5ea4a6881a5ef31d}).
+\end{itemize}
+Combined, $\mathbf{3{,}102{,}595/3{,}102{,}595}$ witnesses pass Lean~4 native checking. The $10^{20}$ champion $93{,}111{,}194{,}519{,}588{,}931{,}841$ ($\min e = 71$) is eliminated by $q_{\mathrm{cascade}} = 16{,}000$ (eq.~\texttt{1a} at $q \in \{8233, 8543, 14479\}$). Top-$20$ lists overlap on $15/20$ primes (all $\min e$ identical; union of $25/25$ passes Lean~4): the union post-cascade champion is $804{,}131{,}519{,}032{,}507{,}436{,}521$ ($\min e = 59$, Type~II; eliminated in $G_{10}(47,71)$ by Lean certs $d \in \{13277, 92939\}$), followed by $279{,}351{,}422{,}333{,}603{,}217{,}361$ ($\min e = 55$, Type~I; eliminated in $G_{10}(31,47)$ by $d \in \{899, 53599\}$), $361{,}099{,}811{,}947{,}950{,}300{,}289$, and $649{,}523{,}044{,}604{,}088{,}079{,}681$ (both $\min e = 55$).
+
+\textbf{Stage~25C/25D exhaustive certificates and independent micro-interval audit:} Exporting all nonzero Salez-7 classes across $1{,}860$ primes $5 \le q \le 16{,}000$ ($1{,}859$ nonzero; $q = 3361$ singleton $\{0\}$; $301/301$ vs.\ Stage~12) yields $69{,}860/69{,}860$ passing certs (\texttt{1a}:$43{,}230$, \texttt{1b}:$8{,}594$, \texttt{2a}:$8{,}594$, \texttt{2c}:$9{,}442$; $258\,\mathrm{ms}$). Extending composite wheel auditing to include the shared ancestor $G_8(29)$ and all divisors $d \le 5 \times 10^7$ across all five wheels ($G_8(29)$, $G_9(47)$, $G_9(31)$, $G_{10}(31,47)$, $G_{10}(47,71)$) yields $\mathbf{1{,}101}$ distinct divisors and $\mathbf{1{,}422{,}570/1{,}422{,}570}$ passing certs in $9.73\,\mathrm{s}$ (\texttt{failed} $= 0$; \texttt{stage25\_all\_wheels\_50m\_cert\_audit.json}). Furthermore, an independent pure-Python/\texttt{gmpy2} script sharing zero code with C/CUDA (\texttt{stage25d\_independent\_microslice\_audit.py}) enumerates all $157{,}481$ primes $p \equiv 1 \pmod{24}$ across $40$ deterministic intervals in $[10^{20}, 10^{21}]$ (span $6 \times 10^7$, $20$ random + $20$ union-survivor-centered) and verifies exact partitions on both wheels ($14$ and $19$ survivors, $157{,}461$ prime-cert kills, $6$ and $1$ wheel-cert kills, \textbf{zero missed primes}, $12.87\,\mathrm{s}$).
+
+\textbf{Stage~25B six-scale invariance ($10^{10}\text{--}10^{21}$):} Independent arbitrary-precision \texttt{python-flint} unbounded joint $(e_{\mathrm{I}}, e_{\mathrm{II}})$ anatomy on the Top~$10$ dual-wheel union $10^{21}$ survivors confirms $10/10$ exact parity with CUDA, $301/301$ Salez-7 avoidance ($q \le 2{,}000$), and stable obstruction proportions across eleven orders of magnitude: $10^{21}$ union Top~$10$ yields $92.5\%$ (TI) / $87.5\%$ (TII) pure-QR on prime~$e$ ($80$ instances) and $65.6\%$ ($59/90$) CRT cross-blocking on composite~$e$ ($45$ instances).
+
 \begin{remark}[Honest TCB Boundary]
-With Stages~20--23, witness checking ($8{,}050{,}627$ combined $10^{20}$ witnesses and $522{,}782$ $10^{19}$ witnesses), all-wheels composite-certificate validation ($206{,}233/206{,}233$ across $416$ divisors $d \le 10^6$ with explicit $0 < d \wedge \mathit{rem} < d$ anti-vacuity guards), and infinite residue-class soundness all execute inside Lean~4.36.0-compiled code. The remaining trust boundary outside formal extraction consists of: (1)~completeness of the front-end C sieve (no skipped candidates, \texttt{is\_square64/128()} precision), (2)~the thin \texttt{Main.lean} string-parsing I/O wrapper, and (3)~execution of both double-checked campaigns on a single non-ECC consumer host (eliminating silent hardware bit-flips strictly requires an independent remote/ECC rerun).
+With Stages~20--25D, witness checking ($522{,}782$ at $10^{19}$, $8{,}050{,}627$ at $10^{20}$, and $3{,}102{,}595$ across both $10^{21}$ wheels), all composite-divisor wheel certificates ($1{,}422{,}570/1{,}422{,}570$ across $1{,}101$ divisors $d \le 5 \times 10^7$ covering $G_8 \to G_9 \to G_{10}$), and all Stage~A/B prime-filter certificates ($69{,}860/69{,}860$ across $q \le 16{,}000$) execute inside Lean~4.36.0-compiled pure-\texttt{Init} code guarded by $0 < d \wedge \mathit{rem} < d$. Hardware ECC is enabled on $100\%$ of Stages~24 and~25 shards, CPU vs.\ L4 parity is closed at $10^{20}$, and orthogonal dual-wheel parity is closed at $10^{21}$ alongside $40$ zero-code-sharing micro-intervals. The remaining TCB outside formal extraction comprises: (1)~global completeness proof of the front-end C/CUDA sieve loops and wheel-lift indexing (not extracted from Lean~4), and (2)~the thin \texttt{Main.lean} string-parsing I/O wrapper.
 \end{remark}
 
 \section{Coppersmith/LLL Trivial Collapse and the $\rho=1$ Phase Cliff}
@@ -343,6 +363,28 @@ In standard scaling ($X \approx 2b$) on minimal-$(c,d)$ instances with $\rho \in
   \caption{Coppersmith/LLL anti-collapse phase transition across $32$ Type~II instances ($12$ with $a=1$, $20$ with $a>1$). Recovery terminates sharply at $\rho = 1$ ($a / a_{\mathrm{thresh}} = 1$).}
   \label{fig:coppersmith}
 \end{figure}
+
+\subsection*{Comparison with Dyachenko's $\mathbb{Z}^3$ Affine Lattice Framework}
+
+Dyachenko~\cite{dyachenko2025} studies primes $p \equiv 1 \pmod 4$ via method~ED2, encoding solutions as integer triples $(\delta, B, C)$ on the quadric $(4B - 1)(4C - 1) = 4p\delta + 1$ with $\delta \mid BC$, leading to $4/p = 1/A + 1/(Bp) + 1/(Cp)$ where $A = BC/\delta$. Our Lean~4 theorems \texttt{dyachenko\_ed2\_sound} and \texttt{dyachenko\_ed2\_iff\_\allowbreak typeII\_factorization} (Family~14, \#76--\#77) prove formally that this quadric system is algebraically equivalent to the Type~II shift-divisor system $4A = p + (B + C)/\delta$ with $\delta \mid (B + C)$, and specializes directly to our Coppersmith factorization $N = 4dc^2 p + 1 = (4cda - 1)(4cdb - 1)$ under the substitution $\delta = c^2 d$, $B = cda$, $C = cdb$. Table~\ref{tab:dyachenko_vs_coppersmith} contrasts the exact structural and analytic boundaries of the two lattice approaches.
+
+\begin{table}[htbp]
+\centering
+\caption{Theoretical boundary comparison between Dyachenko's ED2 $\mathbb{Z}^3$ affine lattice~\cite{dyachenko2025} and the Coppersmith shift-polynomial lattice (Proposition~\ref{prop:coppersmith}).}
+\label{tab:dyachenko_vs_coppersmith}
+\small
+\begin{tabular}{@{}p{2.7cm}p{5.5cm}p{5.8cm}@{}}
+\toprule
+Dimension & Dyachenko ED2 ($\mathbb{Z}^3$ Affine Lattice) & Coppersmith Shift Lattice ($\mathcal{L}_{m,t}(X)$) \\
+\midrule
+Ambient lattice & Finite-index congruence sublattice $\Lambda_{\mathrm{ED2}} \subset \mathbb{Z}^3$ ($[\mathbb{Z}^3:\Lambda_{\mathrm{ED2}}] = m_3 g^2$) & Univariate shift-polynomial lattice for $g(y) = y + cp \pmod N$ with $N = uv$ \\
+What is linearized & Local modular congruences on $(\delta, B, C)$ only (shift $u_0(p)$ depends linearly on $p$) & Modular root $b + cp = av \equiv 0 \pmod v$ via Howgrave-Graham norm bound \\
+Nonlinear bottleneck & Intersecting $u_0(p) + \Lambda_{\mathrm{ED2}}$ with the quadric $F(\delta, B, C) = 0$ (explicitly noted in Remark~9.4 of~\cite{dyachenko2025}) & Trivial-collapse vector $-(My - 1)^m$; avoided inside the anti-collapse window $b < X < N^{\beta^2 - \varepsilon}$ \\
+Existence / recovery guarantee & Box-density estimates count congruence points, not guaranteed quadric zeros; unconditional existence remains unclosed & Deterministic LLL recovery iff $\rho = \ln b / (\beta^2 \ln N) < 1$ (exact cliff: $9/10$ vs.\ $0/10$) \\
+Asymptotic fate ($p \to \infty$) & Unclosed quadric-intersection existence gap for growing boxes & $\beta^* = \frac{1}{2}(1 + \sqrt{1 - 4\ln M/\ln N}) \to 1^-$ compresses $a_{\mathrm{thresh}} \to 1^+$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{The 2--3 QR Conspiracy and Zero-Parameter Density}
 
@@ -451,12 +493,20 @@ $71$ & $0.3318 / 0.3198$ & $0.1136 / 0.0883$ & $0.4454 / 0.4081$ ($1.091$) & $74
 
 Porting the exact $(\Z/q\Z)^\times$ bitmask DP to $16$-core C (\texttt{stage22\_additive\_crossover.c}) matches Stage~19 identically ($20/20$, $0$ mismatches on $40\mathrm{k}$ primes at $10^8$ and $10^{11}$) and scales to $5{,}500{,}000$ $(p, q)$ pairs in $11.67\,\mathrm{s}$ ($200\mathrm{k}$ at $10^8$, $200\mathrm{k}$ at $10^{11}$, $100\mathrm{k}$ at $10^{14}$, $50\mathrm{k}$ at $10^{18}$; zero invariant violations). Theorem~\ref{thm:gen2} holds with $0$ violations across every $2^{(q-3)/4} \mid M_q$ hit ($q=7$: $365{,}090$; $q=23$: $24{,}021$; $q=47$: $350$; $q=71$: $4$). Over $10^8 \to 10^{18}$ ($\ln\ln X: 2.91 \to 3.72$), all three $q \equiv 7 \pmod 8$ moduli where $2$ generates $\QR_q$ decay faster in additive avoidance than pure-QR ($q=23$: $0.571$ vs.\ $0.670$; $q=47$: $0.610$ vs.\ $0.674$; $q=71$: $0.658$ vs.\ $0.679$), $q=11$ crosses over on $10^{14}\to 10^{18}$ ($0.875$ vs.\ $0.889$), and $\{19, 31, 43, 59, 67\}$ remain in a multi-decade pre-peak transient ($0.782\text{--}0.887$ vs.\ $0.681\text{--}0.707$).
 
+\subsection*{Stage~26: Kneser Stabilizer $5.5\mathrm{M}$-Pair Census and Composite-$e$ CRT Model}
+
+Motivated by Dahan~\cite{dahan2026b}, we audited the Kneser stabilizer $K(M_q)$ across the $5{,}500{,}000$ $(p,q)$ pairs ($10^8 \to 10^{18}$; \texttt{stage26\_kneser\_stabilizer\_5m5.json}), finding zero mismatches against Stage~22 and zero violations of all eight structural invariants—including $196{,}729/196{,}729$ hits of our sharpened $q=23$ theorem $12 \mid M$ (Lean~\#58, an $8.19\times$ coverage gain over $32 \mid M$'s $24{,}021$ hits). Across the five historical titan cohorts ($10^{10}\text{--}10^{20}$), our zero-parameter composite-$e$ CRT model predicts $42.28\%\text{--}57.94\%$ CRT cross-blocking versus observed $58.52\%\text{--}75.00\%$ (ratio $1.18\text{--}1.61\times$), with twisted-Jacobi obstruction explaining $88.0\%\text{--}94.2\%$ of CRT cases (vs.\ predicted $74.9\%\text{--}95.3\%$).
+
+\subsection*{Stage~27: Dahan Dual-Branch Search Depth $J_{\min}$ ($10^3 \to 10^{21}$)}
+
+Following Dahan~\cite{dahan2026}, our $128$-bit Montgomery C probe (\texttt{stage27\_dahan\_search\_depth.c}) measured the exact divisor-free search depths $J_{\min}^{\mathrm{I}}(p)$ and $J_{\min}^{\mathrm{II}}(p)$ across $858{,}581$ primes spanning $14$ slices from $10^3$ to $10^{20}$ in $9.44\,\mathrm{s}$ (zero factor/coincidence/containment errors; matching all $14$ Dahan wild primes $J_{\min}^{\mathrm{II}} \le 5$). Cross-checking against arbitrary-precision \texttt{python-flint} on all $126$ unique extreme titans across six scales ($10^{14}$, $10^{15}$, $10^{18}$, $10^{19}$, $10^{20}$, and $10^{21}$ dual-wheel Top~$20$ union, $n=25$) gives $126/126$ exact matches ($378/378$ Egyptian-fraction identities, zero wild titans, zero violations of the $u \equiv 3 \pmod 4$ coupling law, pooled $u_{\min} \bmod 4 = \{0{:}16, 1{:}68, 2{:}42, 3{:}0\}$). On the $10^{21}$ union Top~$20$ cohort, mean and max depths are $\overline{J}_{\min}^{\mathrm{I}} = \overline{J}_{\min}^{\mathrm{II}} = 2.08$ and $\max J_{\min} = 5$ (max $u_{\min} = 20$, zero censored).
+
 \section{Beyond $10^{18}$: Three Structural Barriers and Open Walls}
 
 Synthesizing our $f(p)$ census ($3{,}458$ Mordell-840 primes up to $1.5 \times 10^6$), Salez-7 density measurements ($301$ primes $5 \le q \le 2{,}000$), and lattice scaling isolates three structural barriers facing any unconditional proof beyond $10^{18}$:
 \begin{enumerate}
-  \item \textbf{Bradford $f(p)$ lower tail:} Using Bradford's exact solution-counting map~\cite{bradford2024}, the mean count follows $\overline{f(p)} \approx 0.0270 (\ln p)^{3.292}$ with $f_1/f_2$ rising from $1.871$ to $2.064$ (approaching $2.186$ at $3.5 \times 10^7$~\cite{mihnea2025}). Normalized $f(p)$ correlates strongly negatively with the number of dodged filters $S_{11}\dots S_{97}$ (Spearman $\rho = -0.5207$, $p = 9.57 \times 10^{-238}$), and a zero-parameter Euler suppression product yields $0.7589$ versus the observed $0.7348$ for primes dodging all $21/21$ filters.
-  \item \textbf{Quasi-polynomial Salez-7 covering wall:} Measured densities give $|S_q|/(\ln q)^2 \approx 0.553$ (mean $0.0624$ for $q \equiv 3 \pmod 4$ vs.\ $0.0448$ for $q \equiv 1 \pmod 4$), yielding $\Pi_7(Q) = \prod_{5 \le q \le Q}(1 - |S_q|/q) \approx 0.214 \exp(-0.2855(\ln Q)^2)$ ($R^2 = 0.999342$). Under independence, pushing $\Pi_7(Q) \sim (\ln X)/X$ requires $Q_{\mathrm{cover}}(X) \approx \exp(1.87\sqrt{\ln X})$ ($7.74 \times 10^4$ at $10^{18}$, $1.40 \times 10^{12}$ at $10^{100}$).
+  \item \textbf{Bradford $f(p)$ lower tail and $10^9$ extension:} Using Bradford's exact solution-counting map~\cite{bradford2024}, our exact $O(p^{2/3})$ sieve-powered engine extends the census from $3.5 \times 10^7$~\cite{mihnea2025} ($S_1/S_2 = 2.1862$) to $10^9$ across nine Mordell-840 slices (exhaustive on $[10^3, 2 \times 10^6]$ with $4{,}519$ primes, plus contiguous slices of $600$, $400$, $300$, $150$, and $96$ primes at $10^7$, $3.5 \times 10^7$, $10^8$, $3 \times 10^8$, and $10^9$; $0$ divisor overflows). Mean counts scale as $\overline{f(p)} \approx 0.0221 (\ln p)^{3.377}$ ($R^2 = 0.9996$), with $\overline{f_1(p)} \approx 0.0119 (\ln p)^{3.465}$ outpacing $\overline{f_2(p)} \approx 0.0116 (\ln p)^{3.194}$ ($\Delta\gamma = +0.271$), driving $S_1/S_2$ monotonically from $1.871$ ($10^3\text{--}10^4$) and $2.224$ ($3.5 \times 10^7$) to $\mathbf{2.368}$ ($10^9$). Normalized $f(p)$ at $\le 1.5 \times 10^6$ correlates strongly negatively with dodged filters $S_{11}\dots S_{97}$ (Spearman $\rho = -0.5207$, $p = 9.57 \times 10^{-238}$); at $10^9$, $20$ primes dodging all $21/21$ filters yield suppression ratios $0.7727$ (vs.\ $20$ matched controls) and $0.7791$ (vs.\ $96$-prime slice; $f_1$: $0.7653$ vs.\ zero-parameter Euler prediction $0.7646$, total Euler $0.7589$).
+  \item \textbf{Quasi-polynomial Salez-7 covering wall and finite-covering impossibility:} Measured densities give $|S_q|/(\ln q)^2 \approx 0.553$ (mean $0.0624$ for $q \equiv 3 \pmod 4$ vs.\ $0.0448$ for $q \equiv 1 \pmod 4$), yielding $\Pi_7(Q) = \prod_{5 \le q \le Q}(1 - |S_q|/q) \approx 0.214 \exp(-0.2855(\ln Q)^2)$ ($R^2 = 0.999342$). Under independence, pushing $\Pi_7(Q) \sim (\ln X)/X$ requires $Q_{\mathrm{cover}}(X) \approx \exp(1.87\sqrt{\ln X})$ ($7.74 \times 10^4$ at $10^{18}$, $1.40 \times 10^{12}$ at $10^{100}$). Unconditionally, our Lean~4 Family~14 meta-theorem \texttt{finite\_modular\_es\_\allowbreak covering\_impossible\_primes} (with \texttt{bradford\_2026\_\allowbreak modulus\_gt\_e\_succ}) proves that no finite collection of sound modular Erd\H{o}s--Straus congruence rules can cover all primes (every rule misses $1 \bmod m$), ruling out finite covering systems such as~\cite{bradford2026}.
   \item \textbf{Lattice boundary shrinkage:} For fixed $M = 1{,}000$, the critical Coppersmith exponent $\beta^* = \frac{1}{2}(1 + \sqrt{1 - 4\ln M/\ln N})$ climbs from $0.7236$ ($10^{15}$) to $0.7887$ ($10^{18}$), $0.9053$ ($10^{35}$), and $0.9359$ ($10^{50}$), compressing $a_{\mathrm{thresh}} \to 1^+$.
 \end{enumerate}
 
@@ -476,32 +526,42 @@ This standalone preprint bundle reproduces all PDF figures, Lean~4 proofs, and l
 
 \begin{table}[htbp]
 \centering
-\caption{Core verification artifacts and truncated SHA-256 digests.}
+\caption{Core verification artifacts and truncated SHA-256 digests (\texttt{v2.0.0}).}
 \label{tab:manifest}
-\footnotesize
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
 \begin{tabular}{@{}lrl@{}}
 \toprule
 \textbf{File} & \textbf{Bytes} & \textbf{SHA-256 (prefix)} \\
 \midrule
-\texttt{artifacts/erdos\_straus\_lemmas.lean} & $110{,}893$ & \texttt{b67fbd7a6fe896d5} \\
-\texttt{artifacts/StatementAudit.lean} & $4{,}798$ & \texttt{9c77f5427cb52953} \\
-\texttt{artifacts/lean4\_receipt.json} & $9{,}054$ & \texttt{788868c3a2423c74} \\
-\texttt{artifacts/verified\_checker/.../Kernel.lean} & $33{,}726$ & \texttt{0c12a0e08f46a5ed} \\
-\texttt{artifacts/verified\_checker/Main.lean} & $6{,}791$ & \texttt{49da27078e7c7faa} \\
-\texttt{artifacts/verified\_checker\_receipt.json} & $2{,}409$ & \texttt{a24ac14d2dd86df1} \\
-\texttt{artifacts/stage20\_lean\_native\_audit.json} & $1{,}284$ & \texttt{4faf3e6158c2c9a0} \\
-\texttt{artifacts/stage21\_1e20\_full\_summary.json} & $4{,}865$ & \texttt{ccab59f6846bcce4} \\
-\texttt{artifacts/stage21b\_1e20\_titans\_anatomy.json} & $19{,}648$ & \texttt{d27eaa506765af38} \\
-\texttt{artifacts/stage23\_1e20\_doublecheck\_summary.json} & $5{,}313$ & \texttt{bd92bee9a7a667d7} \\
-\texttt{artifacts/stage23\_all\_wheels\_cert\_audit.json} & $1{,}639$ & \texttt{a9de5d7472438eaf} \\
-\texttt{verify\_1e19\_sample.py} & $12{,}506$ & \texttt{ccc250c291d4ae80} \\
-\texttt{stage21\_g10\_1e20\_engine.c}$^{(\dagger)}$ & $65{,}150$ & \texttt{5f4dddb13b87a28d} \\
-\texttt{stage22\_additive\_crossover.c}$^{(\dagger)}$ & $21{,}473$ & \texttt{223b8e6f1c298e56} \\
-\texttt{stage23\_g10\_doublecheck\_engine.c}$^{(\dagger)}$ & $69{,}074$ & \texttt{7bd3b6dc777b4c23} \\
-\texttt{audit\_composite\_kills.c}$^{(\dagger)}$ & $21{,}880$ & \texttt{3e00f5da926ad0a6} \\
-\texttt{stage22\_additive\_crossover.json}$^{(\dagger)}$ & $14{,}894$ & \texttt{8ca419f819c332d3} \\
+\texttt{lean4/erdos\_straus\_lemmas.lean} & $191{,}778$ & \texttt{6914bad3d7fe4d11} \\
+\texttt{lean4/StatementAudit.lean} & $11{,}150$ & \texttt{684fc7f4be12204d} \\
+\texttt{lean4/lean4\_receipt.json} & $14{,}157$ & \texttt{142f1ae53605eb1a} \\
+\texttt{lean4/verified\_checker/.../Kernel.lean} & $33{,}726$ & \texttt{0c12a0e08f46a5ed} \\
+\texttt{lean4/verified\_checker/Main.lean} & $6{,}791$ & \texttt{49da27078e7c7faa} \\
+\texttt{lean4/verified\_checker\_receipt.json} & $2{,}409$ & \texttt{a24ac14d2dd86df1} \\
+\texttt{data/stage21\_1e20\_full\_summary.json} & $4{,}865$ & \texttt{ccab59f6846bcce4} \\
+\texttt{data/stage23\_1e20\_doublecheck\_summary.json} & $5{,}313$ & \texttt{bd92bee9a7a667d7} \\
+\texttt{data/stage23\_all\_wheels\_cert\_audit.json} & $1{,}639$ & \texttt{a9de5d7472438eaf} \\
+\texttt{data/stage24\_1e20\_three\_way\_reconciliation.json} & $12{,}771$ & \texttt{9d1cab27d20e1e57} \\
+\texttt{data/stage25\_1e21\_full\_summary.json} & $16{,}273$ & \texttt{04bffa2fade7c38c} \\
+\texttt{data/stage25\_1e21\_lean\_audit.json} & $71{,}575$ & \texttt{7d4cdb526a19accd} \\
+\texttt{data/stage25\_1e21\_doublecheck\_g10\_31\_47\_summary.json} & $17{,}160$ & \texttt{b4ab2a0f43f6d564} \\
+\texttt{data/stage25\_1e21\_two\_wheel\_reconciliation.json} & $7{,}157$ & \texttt{d940fe63dee53733} \\
+\texttt{data/stage25b\_1e21\_six\_scale\_titans\_anatomy.json} & $19{,}302$ & \texttt{3b86ded4d904dac0} \\
+\texttt{data/stage25\_all\_wheels\_50m\_cert\_audit.json} & $1{,}222$ & \texttt{f71187b7216fd27a} \\
+\texttt{data/stage25\_prime\_filters\_16000\_cert\_audit.json} & $1{,}230$ & \texttt{b0fca7a9b9bd66e1} \\
+\texttt{data/stage25d\_independent\_microslice\_audit.json} & $47{,}820$ & \texttt{63bb9937aaad9165} \\
+\texttt{data/stage26\_kneser\_stabilizer\_5m5.json} & $30{,}960$ & \texttt{da4bc3b0b797c54e} \\
+\texttt{data/stage27\_dahan\_depth\_slices.json} & $19{,}530$ & \texttt{6603d289b748261f} \\
+\texttt{data/stage27\_dahan\_titans\_and\_scaling.json} & $222{,}548$ & \texttt{c6bb98ebd03fe733} \\
+\texttt{data/stage28\_bradford\_1e9\_analysis.json} & $11{,}666$ & \texttt{2bcc2756df28b47f} \\
+\texttt{preprint/verify\_1e19\_sample.py} & $14{,}557$ & \texttt{b4144d6e52c1cc4f} \\
+\texttt{src/c/audit\_composite\_kills.c} & $24{,}364$ & \texttt{2291357e299cb689} \\
+\texttt{src/c/stage26\_kneser\_stabilizer.c} & $28{,}387$ & \texttt{eb19ed9359a92384} \\
+\texttt{src/c/stage27\_dahan\_search\_depth.c} & $40{,}011$ & \texttt{9795eb8bd3c72e72} \\
+\texttt{src/c/stage28\_bradford\_1e9.c} & $37{,}642$ & \texttt{420eddfdf71d7abc} \\
 \bottomrule
-\multicolumn{3}{@{}l}{\scriptsize $^{(\dagger)}$ In \url{https://github.com/wioyensun/erdos-straus-conjecture} (\texttt{src/}, \texttt{data/}); Lean files \& verifier are bundled.}
 \end{tabular}
 \end{table}
 
@@ -514,19 +574,21 @@ This standalone preprint bundle reproduces all PDF figures, Lean~4 proofs, and l
 
 To allow any reader to spot-check the $10^{19}$ campaign without compiling C code or installing third-party packages (\texttt{gmpy2}/\texttt{python-flint}), the bundle includes \texttt{verify\_1e19\_sample.py} using only the Python~3 standard library. It performs three independent checks: (i)~reconstructs and verifies all $20$ global Top-20 survivors from the $G_9(47)$ run via exact arbitrary-precision $4xyz = p(xy+xz+yz)$; (ii)~verifies the Top-3 unbounded Type~I overrides from Table~\ref{tab:top5}; and (iii)~samples $N$ Mordell-24 primes $p \equiv 1 \pmod{24}$ across $[5\times 10^{18}, 10^{19}]$ (with $10\%$ concentrated in the final $[10^{19}-10^6, 10^{19}]$ tail) and solves each from scratch using Brent's Pollard-rho factorization and exact coprime-ratio dynamic programming over $(\Z/e\Z)^\times$.
 
-Executing \texttt{python verify\_1e19\_sample.py --samples 200 --seed 2026} completes in $\mathbf{0.40\,\mathrm{s}}$ with zero failures (also auditing the $10^{20}$ Top~$10$ record tuples and $50$ random Mordell-24 primes in $[5{\times}10^{19}, 10^{20}]$):
+Executing \texttt{python verify\_1e19\_sample.py --samples 200 --seed 2026} completes in $\mathbf{0.41\,\mathrm{s}}$ with zero failures (also auditing the $10^{20}$ and dual-wheel union $10^{21}$ Top~$10$ record tuples and random Mordell-24 primes up to $10^{21}$):
 \begin{quote}\footnotesize\ttfamily
 GLOBAL\_TOP20\_1E19\phantom{XX}: 20/20 PASS (0 failures)\\
 TOP3\_UNBOUNDED\_TYPE\_I : 3/3 PASS (0 failures)\\
 RANDOM\_SLICE\_1E19\phantom{XX}: 200/200 PASS (II=165, I=35, max\_e=11, seed=2026)\\
 GLOBAL\_TOP10\_1E20\phantom{XX}: 10/10 PASS (0 failures)\\
 RANDOM\_SLICE\_1E20\phantom{XX}: 50/50 PASS (II=39, I=11, max\_e=7, seed=2027)\\
-ELAPSED\phantom{XXXXXXXXXXXX}: 0.40s
+GLOBAL\_TOP10\_1E21\phantom{XX}: 10/10 PASS (0 failures)\\
+RANDOM\_SLICE\_1E21\phantom{XX}: 20/20 PASS (II=15, I=5, max\_e=3, seed=2028)\\
+ELAPSED\phantom{XXXXXXXXXXXX}: 0.41s
 \end{quote}
 
 Listing~\ref{lst:verifier} reproduces the core routines verbatim from \texttt{verify\_1e19\_sample.py} (the full file additionally embeds all $20+3$ verified tuples and the CLI driver).
 
-\begin{lstlisting}[style=pypaper,caption={Core zero-dependency verification and solver routines from \texttt{verify\_1e19\_sample.py}.},label={lst:verifier}]
+\begin{lstlisting}[style=pypaper,basicstyle=\ttfamily\fontsize{6.6}{7.8}\selectfont,aboveskip=3pt,belowskip=2pt,caption={Core zero-dependency verification and solver routines from \texttt{verify\_1e19\_sample.py}.},label={lst:verifier}]
 MR_BASES_12 = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 
 def is_prime_64(n: int) -> bool:

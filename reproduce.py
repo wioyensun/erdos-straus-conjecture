@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -106,7 +107,7 @@ def main() -> None:
 
     t_start = time.perf_counter()
     results: list[tuple[str, str, str]] = []
-    print(f"=== Erdos-Straus 10^19 / 10^20 Reproducibility Check ({REPO_ROOT}) ===", flush=True)
+    print(f"=== Erdos-Straus 10^19 / 10^20 / 10^21 Reproducibility Check ({REPO_ROOT}) ===", flush=True)
 
     # 1. Zero-dependency Python spot-check
     proc = run_cmd([sys.executable, str(PREPRINT_DIR / "verify_1e19_sample.py"), "--samples", "200", "--seed", "2026"], REPO_ROOT)
@@ -223,7 +224,95 @@ def main() -> None:
                     "full 200 TSV shards not present locally; pass --witnesses-archive witnesses_1e19_g9_m31_522782.tar.gz",
                 )
 
-    # 6. Cross-platform C compilation check
+        # Stage 25C prime-filter certificates (q <= 16,000, 69,860 certs):
+        # use cached local TSV when present, otherwise generate in a temp dir via gcc so CI verifies too.
+        pfilt_tsv = REPO_ROOT / "archive_runtime" / "audit_prime_filters_16000_certs.tsv"
+        if pfilt_tsv.is_file():
+            pfp = run_cmd([str(checker_exe), "--certs", str(pfilt_tsv)], REPO_ROOT)
+            pf_out = (pfp.stdout + pfp.stderr).strip()
+            if pfp.returncode == 0 and re.search(r'"passed":69860,"failed":0', pf_out):
+                pf_ln = [ln.strip() for ln in pf_out.splitlines() if ln.strip()][-1]
+                record(results, "lean_prime_certs_69860", "PASS", pf_ln)
+            else:
+                record(results, "lean_prime_certs_69860", "FAIL", f"rc={pfp.returncode} | {pf_out[-260:]}")
+        else:
+            gcc_pf = find_gcc()
+            if gcc_pf is None:
+                record(results, "lean_prime_certs_69860", "SKIP", "no cached TSV and gcc not found to regenerate")
+            else:
+                exe_sfx = ".exe" if os.name == "nt" else ""
+                with tempfile.TemporaryDirectory(prefix="es_p16k_") as td:
+                    td_p = Path(td)
+                    gen_bin = td_p / f"audit_composite_kills{exe_sfx}"
+                    gen_tsv = td_p / "p16k.tsv"
+                    cr = run_cmd(
+                        [str(gcc_pf), "-O3", "-Wall", "-Wextra", "-pthread", str(SRC_C_DIR / "audit_composite_kills.c"), "-o", str(gen_bin), "-lm"],
+                        SRC_C_DIR,
+                    )
+                    if cr.returncode != 0:
+                        record(results, "lean_prime_certs_69860", "FAIL", f"compile failed: {(cr.stdout + cr.stderr).strip()[-240:]}")
+                    else:
+                        gr = run_cmd([str(gen_bin), "--primes-up-to", "16000", str(gen_tsv)], td_p)
+                        if gr.returncode != 0:
+                            record(results, "lean_prime_certs_69860", "FAIL", f"gen failed: {(gr.stdout + gr.stderr).strip()[-240:]}")
+                        else:
+                            pfp = run_cmd([str(checker_exe), "--certs", str(gen_tsv)], REPO_ROOT)
+                            pf_out = (pfp.stdout + pfp.stderr).strip()
+                            if pfp.returncode == 0 and re.search(r'"passed":69860,"failed":0', pf_out):
+                                pf_ln = [ln.strip() for ln in pf_out.splitlines() if ln.strip()][-1]
+                                record(results, "lean_prime_certs_69860", "PASS", f"{pf_ln} (generated on-the-fly)")
+                            else:
+                                record(results, "lean_prime_certs_69860", "FAIL", f"rc={pfp.returncode} | {pf_out[-260:]}")
+
+        # Exhaustive 50M composite wheel certificates (G_8->G_9->G_10, 1,101 divisors) when present locally
+        w50_tsv = REPO_ROOT / "archive_runtime" / "audit_all_wheels_50m_certs.tsv"
+        if w50_tsv.is_file():
+            wp50 = run_cmd([str(checker_exe), "--certs", str(w50_tsv)], REPO_ROOT)
+            w50_out = (wp50.stdout + wp50.stderr).strip()
+            if wp50.returncode == 0 and re.search(r'"distinct_d":1101,"passed":1422570,"failed":0', w50_out):
+                w50_ln = [ln.strip() for ln in w50_out.splitlines() if ln.strip()][-1]
+                record(results, "lean_all_wheels_50m_certs", "PASS", w50_ln)
+            else:
+                record(results, "lean_all_wheels_50m_certs", "FAIL", f"rc={wp50.returncode} | {w50_out[-260:]}")
+
+    # 5b. Lightweight v2.0.0 data & Lean receipt internal consistency check (stdlib JSON)
+    try:
+        r24 = json.loads((DATA_DIR / "stage24_1e20_three_way_reconciliation.json").read_text(encoding="utf-8"))
+        r25 = json.loads((DATA_DIR / "stage25_1e21_full_summary.json").read_text(encoding="utf-8"))
+        r25_dc = json.loads((DATA_DIR / "stage25_1e21_doublecheck_g10_31_47_summary.json").read_text(encoding="utf-8"))
+        r25_rec = json.loads((DATA_DIR / "stage25_1e21_two_wheel_reconciliation.json").read_text(encoding="utf-8"))
+        r25w50 = json.loads((DATA_DIR / "stage25_all_wheels_50m_cert_audit.json").read_text(encoding="utf-8"))
+        r25c = json.loads((DATA_DIR / "stage25_prime_filters_16000_cert_audit.json").read_text(encoding="utf-8"))
+        r25d = json.loads((DATA_DIR / "stage25d_independent_microslice_audit.json").read_text(encoding="utf-8"))
+        rl4 = json.loads((REPO_ROOT / "lean4" / "lean4_receipt.json").read_text(encoding="utf-8"))
+        assert r24["all_checks_passed"] is True
+        assert int(r24["three_way_invariants"]["squares_skipped"]) == 932912177
+        assert int(r25["shards_completed"]) == 200 and int(r25["unresolved"]) == 0
+        assert int(r25["squares_skipped"]) == 3072347109 and int(r25["primes_solved"]) == 1629091
+        assert int(r25["lean_final_audit"]["failed"]) == 0 and int(r25["lean_final_audit"]["passed"]) == 1629091
+        assert int(r25_dc["shards_completed"]) == 200 and int(r25_dc["unresolved"]) == 0
+        assert int(r25_dc["squares_skipped"]) == 3072347109 and int(r25_dc["primes_solved"]) == 1473504
+        assert int(r25_dc["lean_final_audit"]["failed"]) == 0 and int(r25_dc["lean_final_audit"]["passed"]) == 1473504
+        assert r25_rec["reconciled"] is True and int(r25_rec["cross_check"]["squares_diff"]) == 0
+        assert int(r25_rec["combined_witnesses_lean_passed"]) == 3102595
+        assert int(r25w50["distinct_d"]) == 1101 and int(r25w50["lean_checker_output"]["failed"]) == 0
+        assert int(r25w50["lean_checker_output"]["passed"]) == 1422570
+        assert int(r25c["lean_checker_output"]["passed"]) == 69860 and int(r25c["lean_checker_output"]["failed"]) == 0
+        assert r25d["passed"] is True
+        for wk in ("g10_47_71", "g10_31_47"):
+            assert int(r25d["per_wheel_totals"][wk]["unexplained_missed"]) == 0
+        assert rl4["passed"] is True and int(rl4["trials"]) == 85 and int(rl4["statement_audit_theorems"]) == 21
+        record(
+            results,
+            "v2_data_receipts",
+            "PASS",
+            "Stage 24 3-way (932,912,177 sq), Stage 25 dual-wheel 10^21 (3,072,347,109 sq diff=0, 3,102,595 wits), "
+            "50M wheels (1,101d/1,422,570 certs), 16k prime certs (69,860), Stage 25D (2 wheels 0 missed), Lean 4 (85/85+21/21) OK",
+        )
+    except Exception as exc:
+        record(results, "v2_data_receipts", "FAIL", str(exc))
+
+    # 6. Cross-platform C compilation check (all 11 Makefile targets + stage18 -ftrapv -Werror = 12 builds)
     if args.skip_c:
         record(results, "c_cross_platform_build", "SKIP", "skipped via --skip-c")
     else:
@@ -233,13 +322,18 @@ def main() -> None:
         else:
             exe_sfx = ".exe" if os.name == "nt" else ""
             c_targets = [
+                ("stage14_g8_1e18_engine.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
+                ("build_g9_wheel.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
+                ("stage15_g9_1e19_engine.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
                 ("stage18_hardened_1e19_engine.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
                 ("stage18_hardened_1e19_engine.c", ["-O3", "-ftrapv", "-Wall", "-Wextra", "-Werror", "-pthread"], ["-lm"]),
-                ("build_g9_wheel.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
                 ("audit_composite_kills.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
                 ("stage21_g10_1e20_engine.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
                 ("stage22_additive_crossover.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
                 ("stage23_g10_doublecheck_engine.c", ["-O3", "-Wall", "-Wextra", "-pthread"], ["-lm"]),
+                ("stage26_kneser_stabilizer.c", ["-O3", "-Wall", "-Wextra", "-Werror", "-pthread"], ["-lm"]),
+                ("stage27_dahan_search_depth.c", ["-O3", "-Wall", "-Wextra", "-Werror", "-pthread"], ["-lm"]),
+                ("stage28_bradford_1e9.c", ["-O3", "-Wall", "-Wextra", "-Werror", "-pthread"], ["-lm"]),
             ]
             ok_c = True
             err_msg = ""

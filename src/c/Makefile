@@ -21,7 +21,10 @@ TARGETS := \
 	audit_composite_kills \
 	stage21_g10_1e20_engine \
 	stage22_additive_crossover \
-	stage23_g10_doublecheck_engine
+	stage23_g10_doublecheck_engine \
+	stage26_kneser_stabilizer \
+	stage27_dahan_search_depth \
+	stage28_bradford_1e9
 
 .PHONY: all stage18-trapv clean
 

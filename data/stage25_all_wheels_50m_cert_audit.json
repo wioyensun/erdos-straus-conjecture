@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "stage": "25C_wheels_50m",
+  "track": "all_wheels_composite_certs_50m",
+  "wheels_covered": [
+    "G_8(29)",
+    "G_9(47)",
+    "G_9(31)",
+    "G_10(31,47)",
+    "G_10(47,71)"
+  ],
+  "max_kill_d": 50000000,
+  "anti_vacuity_guard": "0 < d && rem < d",
+  "distinct_d": 1101,
+  "total_nonzero_certs": 1422570,
+  "certs_tsv": "archive_runtime/audit_all_wheels_50m_certs.tsv",
+  "certs_tsv_bytes": 62077163,
+  "certs_tsv_sha256": "5eceb1e25df009288f8f21aa33f9fa93f4d2d11f5b74def0aac12ba51b444b00",
+  "checker_filename": "es_verified_checker.exe",
+  "checker_sha256": "304b3473c721efa0f40b651a74846fe769cecd0344f8f08874741b1aee18e8d0",
+  "export_wall_s": 5.671,
+  "lean_wall_s": 9.999,
+  "total_wall_s": 15.74,
+  "lean_checker_output": {
+    "mode": "certs",
+    "distinct_d": 1101,
+    "passed": 1422570,
+    "failed": 0,
+    "elapsed_ms": 9725,
+    "per_eq_pass": {
+      "1a": 37126,
+      "1b": 68870,
+      "1c": 392130,
+      "2a": 69058,
+      "2b": 308660,
+      "2c": 276506,
+      "2d": 270220
+    },
+    "per_eq_fail": {
+      "1a": 0,
+      "1b": 0,
+      "1c": 0,
+      "2a": 0,
+      "2b": 0,
+      "2c": 0,
+      "2d": 0
+    }
+  }
+}
