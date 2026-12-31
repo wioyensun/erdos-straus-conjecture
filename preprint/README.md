@@ -15,7 +15,7 @@ Standalone bilingual (English & Simplified Chinese) A4 LaTeX preprints and Lean 
 ## Contents
 - `erdos_straus_preprint.tex` / `erdos_straus_preprint.pdf` — Complete A4 manuscript (`v2.0.0`, English, 16 pages)
 - `erdos_straus_preprint_zh.tex` / `erdos_straus_preprint_zh.pdf` — Complete A4 manuscript (`v2.0.0`, Simplified Chinese / 简体中文版, 16 pages)
-- `references.bib` — Verified BibTeX bibliography (19 entries, incl. Dahan 2026a/b, Dyachenko 2025, Bradford 2026)
+- `references.bib` — Verified BibTeX bibliography (21 entries, incl. Pomerance–Weingartner 2025, Dahan 2026a/b, Trybushnyi 2026, Dyachenko 2025, Bradford 2026)
 - `figures/fig{1..4}*.pdf` — 4 publication-grade vector PDF figures
 - `generate_figures.py` — Script that builds all 4 vector PDFs from `../data/`
 - `verify_1e19_sample.py` — Zero-dependency Python 3 stdlib spot-check verifier up to `10^21` (`0.41 s`)

@@ -121,7 +121,7 @@ DOI: \href{https://doi.org/10.5281/zenodo.25713257}{\texttt{10.5281/zenodo.25713
     && (x,y,z) = (dab,\, pdca,\, pdcb). \label{eq:t2}
 \end{align}
 
-计算验证边界历史上由 Swett~\cite{swett1999} 推进至 $10^{14}$，Salez~\cite{salez2014} 提出完整的七条模方程并推进至 $10^{17}$，Mihnea 与 Dumitru~\cite{mihnea2025} 基于第 $8$ 级进度轮 $G_8$ 推进至 $10^{18}$。在解析数论方面，Vaughan~\cite{vaughan1970} 证明了例外集合密度为零，Elsholtz 与 Tao~\cite{elsholtz2013} 给出了解计数函数 $f(p)$ 关于 $(\ln p)^3$ 量级的锐利上界与均值界。
+计算验证边界历史上由 Swett~\cite{swett1999} 推进至 $10^{14}$，Salez~\cite{salez2014} 提出完整的七条模方程并推进至 $10^{17}$，Mihnea 与 Dumitru~\cite{mihnea2025} 基于第 $8$ 级进度轮 $G_8$ 推进至 $10^{18}$。在解析数论方面，Vaughan~\cite{vaughan1970} 证明例外集上界 $N\exp(-c(\ln N)^{2/3})$（Pomerance 与 Weingartner~\cite{pomerance2025} 将其对 $K/n$ 一致化至 $K \le (\ln N)^2$ 并给出反例下界 $\exp(K^{1/3+o(1)})$），Elsholtz 与 Tao~\cite{elsholtz2013} 给出解计数函数 $f(p)$ 的 $(\ln p)^3$ 阶界；2026 年末两项合数见证筛工作相继突破 $2/3$ 指数：Dahan~\cite{dahan2026,dahan2026b} 推进至 $5/7$，Trybushnyi~\cite{trybushnyi2026} 在 $4 \le K \le (\ln N)^3/B$ 上一致推进至 $3/4$（全显式常数并经 Lean~4 形式化验证）。
 
 本文凝练了一项系统性实验与形式化研究中的四项核心贡献，表~\ref{tab:overview} 总结了各支柱的关键结论及其严格的认识论/证据状态。
 
@@ -512,7 +512,7 @@ $71$ & $0.3318 / 0.3198$ & $0.1136 / 0.0883$ & $0.4454 / 0.4081$ ($1.091$) & $74
   \item \textbf{格边界收缩：} 固定 $M = 1{,}000$ 时，临界 Coppersmith 指数 $\beta^* = \frac{1}{2}(1 + \sqrt{1 - 4\ln M/\ln N})$ 从 $10^{15}$ 处的 $0.7236$ 攀升至 $10^{18}$ 的 $0.7887$、$10^{35}$ 的 $0.9053$ 与 $10^{50}$ 的 $0.9359$，将 $a_{\mathrm{thresh}}$ 持续压缩至 $1^+$。
 \end{enumerate}
 
-尽管条件纯 QR 阈值 $Q_{\mathrm{QR}}(X) \ll Q_{\mathrm{cover}}(X)$ 表明几乎所有素数都会快速逃逸，但将这一启发式图景升级为无条件证明仍受制于三堵开放解析高墙：(i)~随 $q \le Q_{\mathrm{QR}}(X)$ 增长的一致平移线性形式 Landau--Ramanujan 渐近定理；(ii)~纯 QR 逃逸后对加法规避与合数 $e$ CRT 跨模封锁的无条件控制；(iii)~在同时条件化全部 $q \le Q_{\mathrm{QR}}(X)$ 时对极端尾部跨模相关性的严格上界。
+尽管近期合数见证筛已将无条件例外集指数推至 $5/7$~\cite{dahan2026b} 与 $3/4$~\cite{trybushnyi2026}，但 Trybushnyi 的全显式上界仅在 $N_0 \ge 2^{2^{39}}$ 之上生效（且 $3/4$ 构成 Type~II 同余类平方筛权重的自然屏障~\cite[Prop.~9.1]{trybushnyi2026}），与 $10^{21}$ 穷尽计算之间仍隔着天文量级鸿沟。与此同时，虽然条件纯 QR 阈值 $Q_{\mathrm{QR}}(X) \ll Q_{\mathrm{cover}}(X)$ 预示快速逃逸，但将微观 QR/CRT 图景升级为无条件证明仍受制于三堵开放解析高墙：(i)~随 $q \le Q_{\mathrm{QR}}(X)$ 增长的一致平移线性形式 Landau--Ramanujan 渐近定理；(ii)~纯 QR 逃逸后对加法规避与合数 $e$ CRT 跨模封锁的无条件控制；(iii)~同时条件化全部 $q \le Q_{\mathrm{QR}}(X)$ 时对极端尾部跨模相关性的严格上界。
 
 \section{可复现性与交付物清单}
 
@@ -564,8 +564,9 @@ $71$ & $0.3318 / 0.3198$ & $0.1136 / 0.0883$ & $0.4454 / 0.4081$ ($1.091$) & $74
 \end{table}
 
 \bibliographystyle{plainnat}
-{\setlength{\bibsep}{1.5pt}\bibliography{references}}
+{\footnotesize\setlength{\bibsep}{0.8pt}\bibliography{references}}
 
+\clearpage
 \appendix
 \section{轻量级独立 $10^{19}$/$10^{20}$ 抽样复现脚本}
 \label{app:verifier}
@@ -588,7 +589,7 @@ ELAPSED\phantom{XXXXXXXXXXXX}: 0.41s
 
 清单~\ref{lst:verifier} 原样摘录了 \texttt{verify\_1e19\_sample.py} 中的核心校验与求解函数（完整文件另内置全部 $20+3+10$ 组已验证元组及命令行入口）。
 
-\begin{lstlisting}[style=pypaper,basicstyle=\ttfamily\fontsize{6.0}{6.8}\selectfont,aboveskip=2pt,belowskip=0pt,caption={\texttt{verify\_1e19\_sample.py} 中的零依赖核心校验与求解代码。},label={lst:verifier}]
+\begin{lstlisting}[style=pypaper,basicstyle=\ttfamily\linespread{1.0}\fontsize{6.0}{6.9}\selectfont,aboveskip=2pt,belowskip=0pt,caption={\texttt{verify\_1e19\_sample.py} 中的零依赖核心校验与求解代码。},label={lst:verifier}]
 MR_BASES_12 = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 
 def is_prime_64(n: int) -> bool:

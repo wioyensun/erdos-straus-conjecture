@@ -119,7 +119,7 @@ We write $\ES(n)$ for the solvability of~\eqref{eq:es} in positive integers. Cla
     && (x,y,z) = (dab,\, pdca,\, pdcb). \label{eq:t2}
 \end{align}
 
-Computational verification reached $10^{14}$ via Swett~\cite{swett1999}, $10^{17}$ via Salez's complete set of seven modular equations~\cite{salez2014}, and $10^{18}$ via Mihnea and Dumitru's eighth-level wheel $G_8$~\cite{mihnea2025}. Analytically, Vaughan~\cite{vaughan1970} proved that the exceptional set has density zero, and Elsholtz and Tao~\cite{elsholtz2013} established sharp upper and average bounds on the solution count $f(p)$ of order $(\ln p)^3$.
+Computational verification reached $10^{14}$ via Swett~\cite{swett1999}, $10^{17}$ via Salez's complete set of seven modular equations~\cite{salez2014}, and $10^{18}$ via Mihnea and Dumitru's eighth-level wheel $G_8$~\cite{mihnea2025}. Analytically, Vaughan~\cite{vaughan1970} bounded the exceptional set by $N\exp(-c(\ln N)^{2/3})$ (made uniform in $K/n$ up to $K \le (\ln N)^2$ with lower thresholds $\exp(K^{1/3+o(1)})$ by Pomerance and Weingartner~\cite{pomerance2025}), Elsholtz and Tao~\cite{elsholtz2013} established $(\ln p)^3$-order bounds on the solution count $f(p)$, and composite-witness sieves in late~2026 crossed the $2/3$ exponent to $5/7$ via Dahan~\cite{dahan2026,dahan2026b} and to $3/4$ (uniformly for $4 \le K \le (\ln N)^3/B$, with explicit constants and a Lean~4 proof) via Trybushnyi~\cite{trybushnyi2026}.
 
 This paper distills four interconnected contributions produced during a systematic experimental and formal investigation. Table~\ref{tab:overview} summarizes each pillar and its exact epistemic status.
 
@@ -510,7 +510,7 @@ Synthesizing our $f(p)$ census ($3{,}458$ Mordell-840 primes up to $1.5 \times 1
   \item \textbf{Lattice boundary shrinkage:} For fixed $M = 1{,}000$, the critical Coppersmith exponent $\beta^* = \frac{1}{2}(1 + \sqrt{1 - 4\ln M/\ln N})$ climbs from $0.7236$ ($10^{15}$) to $0.7887$ ($10^{18}$), $0.9053$ ($10^{35}$), and $0.9359$ ($10^{50}$), compressing $a_{\mathrm{thresh}} \to 1^+$.
 \end{enumerate}
 
-Even though the conditional pure-QR threshold $Q_{\mathrm{QR}}(X) \ll Q_{\mathrm{cover}}(X)$ suggests rapid escape for almost all primes, upgrading the heuristic to an unconditional proof remains blocked by three open analytic walls: (i)~uniform shifted-linear-form Landau--Ramanujan asymptotics across growing $q \le Q_{\mathrm{QR}}(X)$; (ii)~unconditional control of additive avoidance and composite-$e$ CRT cross-blocking once pure-QR fails; and (iii)~bounding extreme-tail inter-modulus correlation when conditioning simultaneously on all $q \le Q_{\mathrm{QR}}(X)$.
+Even though recent composite-witness sieves push the unconditional exceptional-set exponent to $5/7$~\cite{dahan2026b} and $3/4$~\cite{trybushnyi2026}, Trybushnyi's fully explicit bounds take effect only above $N_0 \ge 2^{2^{39}}$ (with $3/4$ forming a square-sieve barrier for Type~II residue classes~\cite[Prop.~9.1]{trybushnyi2026}), leaving an astronomical gap above exhaustive verification at $10^{21}$. Meanwhile, although our conditional threshold $Q_{\mathrm{QR}}(X) \ll Q_{\mathrm{cover}}(X)$ suggests rapid escape, upgrading this microscopic QR/CRT picture to an unconditional proof remains blocked by three open analytic walls: (i)~uniform shifted-linear-form Landau--Ramanujan asymptotics across growing $q \le Q_{\mathrm{QR}}(X)$; (ii)~unconditional control of additive avoidance and composite-$e$ CRT cross-blocking once pure-QR fails; and (iii)~bounding extreme-tail inter-modulus correlation across all $q \le Q_{\mathrm{QR}}(X)$.
 
 \section{Reproducibility and Artifact Manifest}
 
@@ -566,8 +566,9 @@ This standalone preprint bundle reproduces all PDF figures, Lean~4 proofs, and l
 \end{table}
 
 \bibliographystyle{plainnat}
-\bibliography{references}
+{\small\setlength{\bibsep}{1.5pt}\bibliography{references}}
 
+\clearpage
 \appendix
 \section{Lightweight Standalone $10^{19}$ Spot-Check Script}
 \label{app:verifier}
@@ -575,6 +576,7 @@ This standalone preprint bundle reproduces all PDF figures, Lean~4 proofs, and l
 To allow any reader to spot-check the $10^{19}$ campaign without compiling C code or installing third-party packages (\texttt{gmpy2}/\texttt{python-flint}), the bundle includes \texttt{verify\_1e19\_sample.py} using only the Python~3 standard library. It performs three independent checks: (i)~reconstructs and verifies all $20$ global Top-20 survivors from the $G_9(47)$ run via exact arbitrary-precision $4xyz = p(xy+xz+yz)$; (ii)~verifies the Top-3 unbounded Type~I overrides from Table~\ref{tab:top5}; and (iii)~samples $N$ Mordell-24 primes $p \equiv 1 \pmod{24}$ across $[5\times 10^{18}, 10^{19}]$ (with $10\%$ concentrated in the final $[10^{19}-10^6, 10^{19}]$ tail) and solves each from scratch using Brent's Pollard-rho factorization and exact coprime-ratio dynamic programming over $(\Z/e\Z)^\times$.
 
 Executing \texttt{python verify\_1e19\_sample.py --samples 200 --seed 2026} completes in $\mathbf{0.41\,\mathrm{s}}$ with zero failures (also auditing the $10^{20}$ and dual-wheel union $10^{21}$ Top~$10$ record tuples and random Mordell-24 primes up to $10^{21}$):
+\vspace{-3pt}
 \begin{quote}\footnotesize\ttfamily
 GLOBAL\_TOP20\_1E19\phantom{XX}: 20/20 PASS (0 failures)\\
 TOP3\_UNBOUNDED\_TYPE\_I : 3/3 PASS (0 failures)\\
@@ -585,10 +587,11 @@ GLOBAL\_TOP10\_1E21\phantom{XX}: 10/10 PASS (0 failures)\\
 RANDOM\_SLICE\_1E21\phantom{XX}: 20/20 PASS (II=15, I=5, max\_e=3, seed=2028)\\
 ELAPSED\phantom{XXXXXXXXXXXX}: 0.41s
 \end{quote}
+\vspace{-3pt}
 
 Listing~\ref{lst:verifier} reproduces the core routines verbatim from \texttt{verify\_1e19\_sample.py} (the full file additionally embeds all $20+3$ verified tuples and the CLI driver).
 
-\begin{lstlisting}[style=pypaper,basicstyle=\ttfamily\fontsize{6.6}{7.8}\selectfont,aboveskip=3pt,belowskip=2pt,caption={Core zero-dependency verification and solver routines from \texttt{verify\_1e19\_sample.py}.},label={lst:verifier}]
+\begin{lstlisting}[style=pypaper,basicstyle=\ttfamily\linespread{1.0}\fontsize{5.8}{6.5}\selectfont,aboveskip=2pt,belowskip=0pt,caption={Core zero-dependency verification and solver routines from \texttt{verify\_1e19\_sample.py}.},label={lst:verifier}]
 MR_BASES_12 = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 
 def is_prime_64(n: int) -> bool:
