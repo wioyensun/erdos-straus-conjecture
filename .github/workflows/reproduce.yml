@@ -252,4 +252,6 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Build Mathlib 4 library + StatementAudit, audit all declarations, and replay via leanchecker
-        run: python3 reproduce.py --full-lean-only
+        run: |
+          nproc; free -m
+          python3 reproduce.py --full-lean-only

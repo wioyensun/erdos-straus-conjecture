@@ -559,20 +559,21 @@ def main() -> None:
                             )
                             record(results, "lean_mathlib_axiom_audit", "PASS" if ok_mad else "FAIL", f"{msg_sa}; {msg_mad}")
 
-                    mlc = run_cmd(
-                        [str(lake), "env", "leanchecker", "erdos_straus_lemmas", "StatementAudit"],
-                        LEAN4_DIR,
-                        env=lean_env,
-                    )
-                    if mlc.returncode == 0:
+                    replay_errs: list[str] = []
+                    for mod in ("erdos_straus_lemmas", "StatementAudit"):
+                        mlc = run_cmd([str(lake), "env", "leanchecker", mod], LEAN4_DIR, env=lean_env)
+                        if mlc.returncode != 0:
+                            out = (mlc.stdout + mlc.stderr).strip()[-240:]
+                            replay_errs.append(f"{mod} rc={mlc.returncode}" + (f": {out}" if out else ""))
+                    if not replay_errs:
                         record(
                             results,
                             "lean_mathlib_kernel_replay",
                             "PASS",
-                            "leanchecker kernel replay OK: erdos_straus_lemmas, StatementAudit",
+                            "leanchecker kernel replay OK (sequential): erdos_straus_lemmas, StatementAudit",
                         )
                     else:
-                        record(results, "lean_mathlib_kernel_replay", "FAIL", (mlc.stdout + mlc.stderr).strip()[-300:])
+                        record(results, "lean_mathlib_kernel_replay", "FAIL", " | ".join(replay_errs))
 
     # 6. Cross-platform C compilation check (all 11 Makefile targets + stage18 -ftrapv -Werror = 12 builds)
     if args.full_lean_only or args.skip_c:
