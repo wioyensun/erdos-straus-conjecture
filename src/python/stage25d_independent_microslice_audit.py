@@ -9,7 +9,7 @@ or es_paths), and verifies complete partition coverage against:
      69,860 certs from archive_runtime/audit_prime_filters_16000_certs.tsv)
   2. Lean-verified composite wheel-divisor certificates (d | G_10/24, d <= 10^6,
      from archive_runtime/audit_all_wheels_1m_certs.tsv + data/audit_composite_certs.tsv)
-  3. Surviving witness files (witnesses_XXXX.tsv.gz) for each audited wheel.
+  3. Surviving witness files (witnesses_XXXX.tsv or witnesses_XXXX.tsv.gz) for each audited wheel.
 
 Every surviving witness in the intervals is independently checked for:
   - primality (gmpy2.is_prime, BPSW) and p == 1 (mod 24)
@@ -23,6 +23,9 @@ Usage:
 
   Tomorrow (both orthogonal wheels after G_10(31, 47) completes):
     python -u src/python/stage25d_independent_microslice_audit.py --wheels g10_47_71,g10_31_47 --workers 16
+  Extracted Release archives (plain .tsv):
+    python -u src/python/stage25d_independent_microslice_audit.py --wheels g10_47_71,g10_31_47 \
+      --certs-dir <dir> --g10-47-71-dir <dir> --g10-31-47-dir <dir> --out <report.json>
 """
 
 from __future__ import annotations
@@ -81,7 +84,7 @@ WHEELS: dict[str, dict[str, Any]] = {
     },
 }
 
-WIT_RE = re.compile(r"^witnesses_(\d+)\.tsv\.gz$")
+WIT_RE = re.compile(r"^witnesses_(\d+)\.tsv(?:\.gz)?$")
 
 
 def sha256_file(path: Path) -> str:
@@ -190,28 +193,34 @@ def build_slices(random_slices: int, random_width: int, survivor_slices: int, su
     return slices
 
 
-def discover_witness_files(rel_dirs: list[str], expected_shards: int) -> list[tuple[int, Path]]:
+def discover_witness_files(dirs: list[Path | str], expected_shards: int) -> list[tuple[int, Path]]:
     found: dict[int, Path] = {}
-    for rel in rel_dirs:
-        d = REPO_ROOT / rel
+    for entry in dirs:
+        d = Path(entry)
+        if not d.is_absolute():
+            d = REPO_ROOT / d
         if not d.is_dir():
             continue
         for p in sorted(d.iterdir()):
             m = WIT_RE.match(p.name)
             if m and p.stat().st_size > 0:
                 idx = int(m.group(1))
-                found.setdefault(idx, p)
+                prev = found.get(idx)
+                # Prefer .tsv.gz if both compressed and uncompressed shards exist for the same index.
+                if prev is None or (p.suffix == ".gz" and prev.suffix != ".gz"):
+                    found[idx] = p
     if len(found) != expected_shards:
         missing = sorted(set(range(expected_shards)) - set(found.keys()))
-        raise RuntimeError(f"Expected {expected_shards} witness shards in {rel_dirs}, found {len(found)}; missing={missing[:10]}")
+        raise RuntimeError(f"Expected {expected_shards} witness shards in {[str(x) for x in dirs]}, found {len(found)}; missing={missing[:10]}")
     return sorted(found.items())
 
 
-def _scan_one_gz(path: Path, starts: list[int], ends: list[int]) -> dict[int, tuple[int, str, int, int, int, int]]:
+def _scan_one_witness_file(path: Path, starts: list[int], ends: list[int]) -> dict[int, tuple[int, str, int, int, int, int]]:
     hits: dict[int, tuple[int, str, int, int, int, int]] = {}
     lo_min = starts[0]
     hi_max = ends[-1]
-    with gzip.open(path, "rt", encoding="utf-8") as f:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as f:
         header = f.readline()
         if not header:
             return hits
@@ -253,7 +262,7 @@ def load_interval_witnesses(files: list[tuple[int, Path]], slices: list[dict[str
 
     combined: dict[int, tuple[int, str, int, int, int, int]] = {}
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = [ex.submit(_scan_one_gz, p, starts, ends) for _, p in files]
+        futs = [ex.submit(_scan_one_witness_file, p, starts, ends) for _, p in files]
         for fut in as_completed(futs):
             part = fut.result()
             if part:
@@ -412,6 +421,9 @@ def main() -> int:
     ap.add_argument("--survivor-width", type=int, default=1000000)
     ap.add_argument("--seed", type=int, default=20261230)
     ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--certs-dir", default=None, help="Directory containing extracted prime-16k and wheel-50m/1m cert TSVs")
+    ap.add_argument("--g10-47-71-dir", default=None, help="Override directory containing G_10(47,71) witness shards (.tsv or .tsv.gz)")
+    ap.add_argument("--g10-31-47-dir", default=None, help="Override directory containing G_10(31,47) witness shards (.tsv or .tsv.gz)")
     ap.add_argument("--out", default="data/stage25d_independent_microslice_audit.json")
     args = ap.parse_args()
 
@@ -424,26 +436,29 @@ def main() -> int:
     print(f"=== Stage 25D Independent Micro-Interval Audit | wheels={wheel_names} | seed={args.seed} ===")
 
     # 1. Load and SHA-256 verify Lean-audited certificate sets.
+    certs_override = Path(args.certs_dir) if args.certs_dir else None
+    prime_cert_path = (certs_override / Path(PRIME_CERT_REL).name) if certs_override else (REPO_ROOT / PRIME_CERT_REL)
     prime_cert_map, prime_cert_cnt, prime_cert_sha = load_cert_map(
-        REPO_ROOT / PRIME_CERT_REL, PRIME_CERT_SHA256, PRIME_CERT_COUNT
+        prime_cert_path, PRIME_CERT_SHA256, PRIME_CERT_COUNT
     )
     prime_certs_sorted = sorted(prime_cert_map.items(), key=lambda kv: kv[0])
 
     # Prefer exhaustive 50M wheel cert set (G_8->G_9->G_10, 1,101 divisors) when available.
-    wheel_50m_path = REPO_ROOT / WHEEL_50M_REL
+    wheel_50m_path = (certs_override / Path(WHEEL_50M_REL).name) if certs_override else (REPO_ROOT / WHEEL_50M_REL)
     wheel_50m_audit_path = REPO_ROOT / WHEEL_50M_AUDIT_REL
     if wheel_50m_path.is_file() and wheel_50m_audit_path.is_file():
         w50_meta = json.loads(wheel_50m_audit_path.read_text(encoding="utf-8"))
-        wheel_cert_rel_used = WHEEL_50M_REL
+        wheel_cert_rel_used = str(wheel_50m_path) if certs_override else WHEEL_50M_REL
         wheel_cert_map, wheel_cert_cnt, wheel_cert_sha = load_cert_map(
             wheel_50m_path,
             w50_meta["certs_tsv_sha256"],
             int(w50_meta["total_nonzero_certs"]),
         )
     else:
-        wheel_cert_rel_used = WHEEL_CERT_REL
+        wheel_1m_path = (certs_override / Path(WHEEL_CERT_REL).name) if certs_override else (REPO_ROOT / WHEEL_CERT_REL)
+        wheel_cert_rel_used = str(wheel_1m_path) if certs_override else WHEEL_CERT_REL
         wheel_cert_map, wheel_cert_cnt, wheel_cert_sha = load_cert_map(
-            REPO_ROOT / WHEEL_CERT_REL, WHEEL_CERT_SHA256, WHEEL_CERT_COUNT
+            wheel_1m_path, WHEEL_CERT_SHA256, WHEEL_CERT_COUNT
         )
     legacy_cert_map, legacy_cert_cnt, legacy_cert_sha = load_cert_map(
         REPO_ROOT / LEGACY_CERT_REL
@@ -475,10 +490,15 @@ def main() -> int:
     print(f"[SLICES] total={len(slices)} (random={args.random_slices}x{args.random_width}, survivor={args.survivor_slices}x{args.survivor_width}) | span={total_span:,}")
 
     # 3. Stream-load witnesses inside target intervals for each wheel.
+    dir_overrides = {
+        "g10_47_71": [args.g10_47_71_dir] if args.g10_47_71_dir else None,
+        "g10_31_47": [args.g10_31_47_dir] if args.g10_31_47_dir else None,
+    }
     wheel_wits: dict[str, dict[int, tuple[int, str, int, int, int, int]]] = {}
     for wn in wheel_names:
         tw = time.perf_counter()
-        files = discover_witness_files(WHEELS[wn]["dirs"], EXPECTED_SHARDS)
+        dirs_use = dir_overrides[wn] if dir_overrides[wn] is not None else WHEELS[wn]["dirs"]
+        files = discover_witness_files(dirs_use, EXPECTED_SHARDS)
         wmap = load_interval_witnesses(files, slices, args.workers)
         wheel_wits[wn] = wmap
         print(f"[WITS {wn}] shards={len(files)} | hits_in_slices={len(wmap)} | {time.perf_counter() - tw:.2f}s")
@@ -662,7 +682,9 @@ def main() -> int:
         "slices": slice_results,
     }
 
-    out_path = REPO_ROOT / args.out
+    out_path = Path(args.out)
+    if not out_path.is_absolute():
+        out_path = REPO_ROOT / out_path
     atomic_write_json(out_path, report)
     print(f"[DONE] wrote {args.out} | passed={all_passed} | wall={total_wall_s:.2f}s")
     return 0 if all_passed else 1

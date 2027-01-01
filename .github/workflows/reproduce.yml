@@ -2,31 +2,219 @@ name: Linux Reproducibility CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - "release/**"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - "release/**"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  verify-metadata-and-hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Check UTF-8 no-BOM, workstation path hygiene, and tracked file allowlist
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys
+
+          SCAN_EXTS = {
+              ".lean", ".json", ".tex", ".py", ".c", ".cu", ".h",
+              ".md", ".cff", ".yml", ".yaml", ".bib", ".toml", ".ps1", ".txt", ".sh",
+          }
+          BOM_EXTS = SCAN_EXTS - {".txt", ".sh"}
+          ALLOWED_TOP_DOT = {".github", ".gitignore", ".gitattributes", ".zenodo.json"}
+          PATH_LEAK_RE = re.compile(
+              r"(?<![A-Za-z0-9_])[A-Z]:[\\/]Users\b"
+              r"|(?<![A-Za-z0-9_])[A-Z]:\\(?=[A-Za-z])"
+              + r"|file" + r":///"
+              + r"|(?<![A-Za-z0-9_])/home/(?!runner\b)[A-Za-z0-9_-]+/",
+              re.I,
+          )
+
+          files = [
+              ln.strip()
+              for ln in subprocess.check_output(["git", "ls-files"], text=True, encoding="utf-8").splitlines()
+              if ln.strip()
+          ]
+          errors = []
+          for rel in files:
+              top = rel.split("/", 1)[0]
+              if top.startswith(".") and top not in ALLOWED_TOP_DOT:
+                  errors.append(f"unexpected hidden top-level path tracked: {rel}")
+              p = pathlib.Path(rel)
+              if p.suffix.lower() not in SCAN_EXTS or not p.is_file():
+                  continue
+              raw = p.read_bytes()
+              if p.suffix.lower() in BOM_EXTS and raw.startswith(b"\xef\xbb\xbf"):
+                  errors.append(f"UTF-8 BOM detected: {rel}")
+              txt = raw.decode("utf-8", errors="replace")
+              hits = sorted(set(m.group(0) for m in PATH_LEAK_RE.finditer(txt)))
+              if hits:
+                  errors.append(f"workstation path leak in {rel}: {hits[:4]}")
+          if errors:
+              for e in errors:
+                  print(f"[FAIL] {e}", file=sys.stderr)
+              sys.exit(1)
+          print(f"[PASS] hygiene scan clean across {len(files)} tracked files")
+          PY
+
+      - name: Check requirements.txt exact pinning
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          lines = [
+              ln.strip()
+              for ln in pathlib.Path("requirements.txt").read_text(encoding="utf-8").splitlines()
+              if ln.strip() and not ln.strip().startswith("#")
+          ]
+          bad = [ln for ln in lines if not re.match(r"^[A-Za-z0-9_.-]+==[A-Za-z0-9_.+-]+$", ln)]
+          if not lines or bad:
+              print(f"[FAIL] unpinned/invalid requirements.txt entries: {bad}", file=sys.stderr)
+              sys.exit(1)
+          print(f"[PASS] requirements.txt strictly pinned ({len(lines)} packages)")
+          PY
+
+      - name: Verify version parity, Table 8 hashes, and bilingual EN/ZH parity
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          cff = (root / "CITATION.cff").read_text(encoding="utf-8")
+          m_ver = re.search(r'^version:\s*"([^"]+)"', cff, re.M)
+          assert m_ver, "CITATION.cff missing version"
+          ver = m_ver.group(1)
+
+          ver_checks = {
+              ".zenodo.json": f"Release v{ver}",
+              "README.md": f"v{ver}",
+              "preprint/README.md": f"(v{ver})",
+              "preprint/erdos_straus_preprint.tex": f"Version {ver}",
+              "preprint/erdos_straus_preprint_zh.tex": f"预印本 v{ver}",
+          }
+          for rel, needle in ver_checks.items():
+              assert needle in (root / rel).read_text(encoding="utf-8"), f"version mismatch in {rel} (expected {needle!r})"
+          print(f"[PASS] version parity: {ver} across CITATION.cff + {len(ver_checks)} files")
+
+          en = (root / "preprint/erdos_straus_preprint.tex").read_text(encoding="utf-8")
+          zh = (root / "preprint/erdos_straus_preprint_zh.tex").read_text(encoding="utf-8")
+          bib = (root / "preprint/references.bib").read_text(encoding="utf-8")
+
+          for label, txt in (("EN", en), ("ZH", zh)):
+              m_tab = re.search(r"\\label\{tab:manifest\}(.*?)\\end\{table\}", txt, re.S)
+              assert m_tab, f"{label} missing tab:manifest"
+              rows = re.findall(r"\\texttt\{([^}]+)\}\s*&\s*\$([0-9{},]+)\$\s*&\s*\\texttt\{([0-9a-f]{16})\}", m_tab.group(1))
+              assert rows, f"{label} empty tab:manifest"
+              crlf_compat = 0
+              for raw_p, raw_b, sha_pref in rows:
+                  rel = raw_p.replace(r"\_", "_").replace("...", "VerifiedChecker")
+                  fp = root / rel
+                  assert fp.is_file(), f"{label} Table 8 missing file: {rel}"
+                  exp_b = int(raw_b.replace("{,}", "").replace(",", ""))
+                  raw_bytes = fp.read_bytes()
+                  got_b = len(raw_bytes)
+                  got_sha = hashlib.sha256(raw_bytes).hexdigest()[:16]
+                  if got_b == exp_b and got_sha == sha_pref:
+                      continue
+                  # Table 8 and Release assets record Windows CRLF bytes for files stored as LF in git index.
+                  if b"\r\n" not in raw_bytes:
+                      crlf_bytes = raw_bytes.replace(b"\n", b"\r\n")
+                      cb = len(crlf_bytes)
+                      cs = hashlib.sha256(crlf_bytes).hexdigest()[:16]
+                      if cb == exp_b and cs == sha_pref:
+                          crlf_compat += 1
+                          continue
+                  raise AssertionError(
+                      f"{label} Table 8 mismatch for {rel}: exp=({exp_b},{sha_pref}) got=({got_b},{got_sha})"
+                  )
+              print(f"[PASS] {label} Table 8 manifest verified: {len(rows)}/{len(rows)} (crlf_release_asset_match={crlf_compat})")
+
+          def struct(t):
+              return re.findall(r"\\(section\*?|subsection\*?|appendix)\b", t.split(r"\begin{document}", 1)[1])
+
+          assert struct(en) == struct(zh), "EN/ZH section structure mismatch"
+          assert re.findall(r"\\label\{(eq:[^}]+)\}", en) == re.findall(r"\\label\{(eq:[^}]+)\}", zh), "eq label mismatch"
+          assert sorted(set(re.findall(r"\\ref\{([^}]+)\}", en))) == sorted(set(re.findall(r"\\ref\{([^}]+)\}", zh))), "\\ref mismatch"
+          cite_en = sorted(set(c.strip() for m in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", en) for c in m.split(",")))
+          cite_zh = sorted(set(c.strip() for m in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", zh) for c in m.split(",")))
+          bib_keys = sorted(set(re.findall(r"@\w+\{([^,\s]+)", bib)))
+          assert cite_en == cite_zh, "\\cite mismatch"
+          assert set(bib_keys) == set(cite_en), f"bib mismatch: diff={set(bib_keys) ^ set(cite_en)}"
+          fig_en = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", en)
+          fig_zh = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", zh)
+          assert fig_en == fig_zh and len(fig_en) >= 4, f"figure mismatch: {fig_en} vs {fig_zh}"
+          print(f"[PASS] bilingual EN/ZH structural parity (eq/ref/cite/bib={len(bib_keys)}/figs={len(fig_en)})")
+          PY
+
+      - name: Check compiled PDF metadata hygiene and Type 3 font count
+        run: |
+          python3 -m pip install --no-cache-dir pymupdf
+          python3 - <<'PY'
+          import json, re, sys
+          import pymupdf
+
+          meta_leak_re = re.compile(
+              r"(?<![A-Za-z0-9_])[A-Z]:[\\/]Users\b"
+              + r"|file" + r":///"
+              + r"|(?<![A-Za-z0-9_])/home/(?!runner\b)[A-Za-z0-9_-]+/",
+              re.I,
+          )
+          for p in ("preprint/erdos_straus_preprint.pdf", "preprint/erdos_straus_preprint_zh.pdf"):
+              doc = pymupdf.open(p)
+              try:
+                  pages = len(doc)
+                  type3 = sum(1 for pg in doc for f in pg.get_fonts() if "Type3" in str(f[2]))
+                  meta_s = json.dumps(doc.metadata, ensure_ascii=False)
+                  hits = sorted(set(m.group(0) for m in meta_leak_re.finditer(meta_s)))
+                  assert type3 == 0, f"{p} contains {type3} Type 3 fonts"
+                  assert not hits, f"{p} metadata leak: {hits}"
+                  assert doc.metadata.get("title"), f"{p} missing PDF title"
+                  assert doc.metadata.get("keywords"), f"{p} missing PDF keywords"
+                  print(f"[PASS] PDF QA {p}: pp={pages}, type3={type3}, meta_leak=False")
+              finally:
+                  doc.close()
+          PY
+
+      - name: Smoke-test standalone verification scripts (stdlib)
+        run: |
+          python3 -m py_compile src/python/stage25d_independent_microslice_audit.py
+          python3 preprint/verify_1e19_sample.py --samples 20 --seed 2026
+
   verify-ubuntu:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
-      - name: Install elan and Lean 4.36.0
+      - name: Install elan and Lean 4.36.0 (SHA-pinned)
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          curl -sSfL "https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh" -o /tmp/elan-init.sh
+          echo "4e745b036b1b79a11c88efd607032cf10bf81ed51eada7a8428078975cb26727  /tmp/elan-init.sh" | sha256sum -c -
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          rm -f /tmp/elan-init.sh
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Download and verify 522,782-witness archive from Release v1.1.0
@@ -48,16 +236,19 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
-      - name: Install elan and Lean 4.36.0
+      - name: Install elan and Lean 4.36.0 (SHA-pinned)
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          curl -sSfL "https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh" -o /tmp/elan-init.sh
+          echo "4e745b036b1b79a11c88efd607032cf10bf81ed51eada7a8428078975cb26727  /tmp/elan-init.sh" | sha256sum -c -
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          rm -f /tmp/elan-init.sh
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Build Mathlib 4 library + StatementAudit, audit all declarations, and replay via leanchecker

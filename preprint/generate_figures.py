@@ -18,6 +18,8 @@ plt.rcParams.update({
     "font.family": "serif",
     "font.serif": ["DejaVu Serif", "Times New Roman", "STIXGeneral"],
     "mathtext.fontset": "stix",
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
     "font.size": 9.5,
     "axes.titlesize": 10.5,
     "axes.labelsize": 9.5,
@@ -161,7 +163,7 @@ def make_fig2_qr_density(lab: Path, out: Path) -> None:
     ax2.plot(xs_exp, q_qr, marker="o", markersize=5.2, linewidth=1.6, color=C_BLUE,
              label=r"Pure-QR threshold $Q_{\mathrm{QR}}(X)$")
     ax2.set_yscale("log")
-    ax2.set_xlabel(r"Scale exponent $\log_{10} X$")
+    ax2.set_xlabel(r"Scale $X$")
     ax2.set_ylabel(r"Modulus threshold $Q$")
     ax2.set_xticks([15, 30, 50, 100])
     ax2.set_xticklabels([r"$10^{15}$", r"$10^{30}$", r"$10^{50}$", r"$10^{100}$"])
@@ -169,13 +171,25 @@ def make_fig2_qr_density(lab: Path, out: Path) -> None:
     ax2.set_title(r"(b) Conditional $Q_{\mathrm{QR}}(X)$ vs. Cover Wall")
     ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, edgecolor=C_LIGHT)
 
-    # Annotate exact ratios at 10^19 and 10^100
-    ax2.annotate(r"$610\times$", xy=(19, (q_cov[2] * q_qr[2]) ** 0.5),
-                 xytext=(24, 3.0e3), fontsize=7.6, color=C_SLATE,
-                 arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=0.7))
-    ax2.annotate(r"$1.72{\times}10^9\times$", xy=(100, 3e7),
-                 xytext=(56, 1.5e6), fontsize=7.6, color=C_SLATE,
-                 arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=0.7))
+    # Annotate exact vertical gap ratios at 10^19 and 10^100
+    idx19 = xs_exp.index(19)
+    idx100 = xs_exp.index(100)
+    ax2.annotate(
+        "", xy=(19, q_cov[idx19]), xytext=(19, q_qr[idx19]),
+        arrowprops=dict(arrowstyle="<->", color=C_SLATE, lw=0.85, shrinkA=3, shrinkB=3),
+    )
+    ax2.text(
+        21.0, (q_cov[idx19] * q_qr[idx19]) ** 0.5, r"$610\times$",
+        fontsize=7.6, color=C_SLATE, va="center", ha="left",
+    )
+    ax2.annotate(
+        "", xy=(100, q_cov[idx100]), xytext=(100, q_qr[idx100]),
+        arrowprops=dict(arrowstyle="<->", color=C_SLATE, lw=0.85, shrinkA=3, shrinkB=3),
+    )
+    ax2.text(
+        97.8, (q_cov[idx100] * q_qr[idx100]) ** 0.5, r"$1.72{\times}10^9\times$",
+        fontsize=7.6, color=C_SLATE, va="center", ha="right",
+    )
 
     fig.savefig(out / "fig2_qr_density_and_scaling.pdf")
     plt.close(fig)
@@ -259,21 +273,25 @@ def make_fig4_trivial_qr_and_crossover(lab: Path, out: Path) -> None:
     ax1.bar(xp, p_act, width=w, color=C_TEAL, label=r"Active-QR $\exp(-\lambda_{\mathrm{act}})$", zorder=3)
     ax1.bar(xp + w, p_naive, width=w, color=C_RED, alpha=0.85, label=r"Naive $\exp(-\lambda)$", zorder=3)
     ax1.set_yscale("log")
-    ax1.set_ylim(1e-5, 0.25)
+    ax1.set_ylim(8e-6, 1.4)
     ax1.set_xticks(xp)
     ax1.set_xticklabels(labels_a)
     ax1.set_ylabel("Additive-avoidance rate (log scale)")
     ax1.set_title(r"(a) Trivial-QR ($r \equiv 1 \mathrm{mod}\ q$) Fat-Tail Fix")
-    ax1.legend(loc="lower left", fontsize=7.0, frameon=True,
+    ax1.legend(loc="upper right", fontsize=6.6, frameon=True,
                facecolor="white", framealpha=0.93, edgecolor=C_LIGHT)
 
     # Annotate exact r≡1|fail %
     for i, r in enumerate(picked):
         pct = 100.0 * r["frac_fail_has_r1modq"]
-        ax1.text(i - w, p_obs[i] * 1.24, f"{pct:.0f}%", ha="center", va="bottom",
-                 fontsize=5.8, color=C_BLUE, fontweight="bold")
-    ax1.text(0.98, 0.97, "Bar labels: % of failures with " + r"$r \equiv 1\ (\mathrm{mod}\ q)$",
-             transform=ax1.transAxes, ha="right", va="top", fontsize=6.4, color=C_SLATE)
+        y_off = 1.40 if (r["q"] == 11 and r["class"] == [2, 3]) else 1.28
+        ax1.text(i - 1.12 * w, p_obs[i] * y_off, f"{pct:.0f}%", ha="center", va="bottom",
+                 fontsize=5.5, color=C_BLUE, fontweight="bold")
+        if r["P_exp"] < 1e-4:
+            ax1.text(i + w, p_naive[i] * 1.45, "2e-5", ha="center", va="bottom",
+                     fontsize=4.8, color=C_RED, fontweight="bold")
+    ax1.text(0.02, 0.97, "Labels: % failures\nwith " + r"$r \equiv 1\ (\mathrm{mod}\ q)$",
+             transform=ax1.transAxes, ha="left", va="top", fontsize=6.1, color=C_SLATE)
 
     # Panel (b): 10^8 -> 10^18 decay ratio from Stage 22 (5.5M pairs) for the 9 active moduli
     s22_path = lab / "stage22_additive_crossover.json"
@@ -327,8 +345,10 @@ def make_fig4_trivial_qr_and_crossover(lab: Path, out: Path) -> None:
 
 def main() -> None:
     bundle = Path(__file__).resolve().parent
-    data_dir = bundle.parent / "data"
-    lab = data_dir if (data_dir / "stage4_lll_phase.json").exists() else bundle.parent
+    lab = next(
+        (d for d in (bundle.parent / "data", bundle / "artifacts", bundle.parent) if (d / "stage4_lll_phase.json").exists()),
+        bundle.parent,
+    )
     out = bundle / "figures"
     out.mkdir(parents=True, exist_ok=True)
     make_fig1_coppersmith(lab, out)

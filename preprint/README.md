@@ -1,4 +1,4 @@
-# Erdős–Straus Conjecture Preprint Bundle (v2.0.0)
+# Erdős–Straus Conjecture Preprint Bundle (v2.0.1)
 
 **Author:** 严伟 (Wei Yan) · `wioyensun@gmail.com` · ORCID: [`0009-0008-1313-3546`](https://orcid.org/0009-0008-1313-3546)  
 **Repository:** <https://github.com/wioyensun/erdos-straus-conjecture>  
@@ -13,12 +13,12 @@ Standalone bilingual (English & Simplified Chinese) A4 LaTeX preprints and Lean 
 3. **Six-Scale (`10^10–10^21`) Titan Invariance, Coppersmith/LLL vs. Dyachenko Lattice Cliff, and Stages 26–28 Benchmarks**: `10^21` union Top 10 (`92.5%/87.5%` pure-QR, `65.6% = 59/90` CRT), `5.5M`-pair Kneser stabilizer census, Dahan `J_min` across `858,581` primes (`10^3→10^20`) & `126` unique 6-scale titans (`10^14–10^21`, `0` wild primes), and Bradford exact `S_1/S_2` to `10^9` (`1.871 → 2.368`).
 
 ## Contents
-- `erdos_straus_preprint.tex` / `erdos_straus_preprint.pdf` — Complete A4 manuscript (`v2.0.0`, English, 16 pages)
-- `erdos_straus_preprint_zh.tex` / `erdos_straus_preprint_zh.pdf` — Complete A4 manuscript (`v2.0.0`, Simplified Chinese / 简体中文版, 16 pages)
+- `erdos_straus_preprint.tex` / `erdos_straus_preprint.pdf` — Complete A4 manuscript (`v2.0.1`, English master, zero Type 3 fonts, Table 8 pinned before References)
+- `erdos_straus_preprint_zh.tex` / `erdos_straus_preprint_zh.pdf` — Complete A4 manuscript (`v2.0.1`, Simplified Chinese / 简体中文版, zero Type 3 fonts, Table 8 pinned before References)
 - `references.bib` — Verified BibTeX bibliography (21 entries, incl. Pomerance–Weingartner 2025, Dahan 2026a/b, Trybushnyi 2026, Dyachenko 2025, Bradford 2026)
-- `figures/fig{1..4}*.pdf` — 4 publication-grade vector PDF figures
+- `figures/fig{1..4}*.pdf` — 4 publication-grade vector PDF figures (TrueType/Type 0 fonts, zero Type 3)
 - `generate_figures.py` — Script that builds all 4 vector PDFs from `../data/`
-- `verify_1e19_sample.py` — Zero-dependency Python 3 stdlib spot-check verifier up to `10^21` (`0.41 s`)
+- `verify_1e19_sample.py` — Zero-dependency Python 3 stdlib spot-check verifier up to `10^21` (`0.40 s`, `20+3+10+10 = 43` embedded tuples)
 - `build.ps1` / `Makefile` — Reproducible build scripts
 
 ## Rebuild Instructions
