@@ -3,12 +3,12 @@
 Works identically on Windows, Linux, and macOS after `git clone`.
 
 Checks:
-  1. `preprint/verify_1e19_sample.py` (Top 20 + Type-I overrides + 200 random primes in [5e18, 1e19]).
+  1. `preprint/verify_1e19_sample.py` (embedded Top survivors for 10^19, 10^20, 10^21 + random primes in [5e18, 1e19], [5e19, 1e20], [5e20, 1e21]).
   2. Pure-Lean 4 native verifier (`lean4/verified_checker`) build / locate, source scan, all-declaration axiom audit, and built-in `leanchecker` kernel replay.
   3. Infinite-class composite certificate audit: `9,859 / 9,859 PASS` on `data/audit_composite_certs.tsv`.
   4. Negative tamper tests: altered witness (`d-1`) and altered cert (`rem-1`) MUST both exit non-zero.
   5. Full `522,782 / 522,782` witness check (via `--witnesses-archive`, `--witnesses-dir`, or local `archive_runtime/campaign_shards/1e19_g9_m31_doublecheck`).
-  6. Cross-platform C compilation check of core engines (plus `-ftrapv -Werror` for `stage18_hardened_1e19_engine.c`).
+  6. Cross-platform C compilation check of core engines (plus `-ftrapv -Werror` for `stage18_hardened_1e19_engine.c`) and CUDA v4 host syntax/CPU-emulation self-test (`src/cuda/stage24_l4_cuda_v4.cu`).
   7. Optional `--full-lean` / `--full-lean-only` (builds `lean4/` Mathlib 4 library + `StatementAudit.lean`, runs `Lean.collectAxioms` over every declaration, and replays `.olean` files with built-in `leanchecker`).
   8. Optional `--figures` (regenerates 4 vector PDFs via `preprint/generate_figures.py`) and `--pdf` (compiles English & Chinese LaTeX preprints).
 """
@@ -32,6 +32,7 @@ REPO_ROOT = Path(__file__).resolve().parent
 DATA_DIR = REPO_ROOT / "data"
 PREPRINT_DIR = REPO_ROOT / "preprint"
 SRC_C_DIR = REPO_ROOT / "src" / "c"
+SRC_CUDA_DIR = REPO_ROOT / "src" / "cuda"
 CHECKER_DIR = REPO_ROOT / "lean4" / "verified_checker"
 LEAN4_DIR = REPO_ROOT / "lean4"
 RUNTIME_BIN = REPO_ROOT / "archive_runtime" / "bin"
@@ -61,6 +62,20 @@ def find_gcc() -> Path | None:
         wg = Path.home() / "AppData" / "Local" / "Microsoft" / "WinGet" / "Packages"
         if wg.is_dir():
             matches = sorted(wg.glob("*WinLibs*/mingw64/bin/gcc.exe"))
+            if matches:
+                return matches[-1]
+    return None
+
+
+def find_gpp() -> Path | None:
+    for cand in ("g++", "c++"):
+        w = shutil.which(cand)
+        if w:
+            return Path(w)
+    if os.name == "nt":
+        wg = Path.home() / "AppData" / "Local" / "Microsoft" / "WinGet" / "Packages"
+        if wg.is_dir():
+            matches = sorted(wg.glob("*WinLibs*/mingw64/bin/g++.exe"))
             if matches:
                 return matches[-1]
     return None
@@ -376,7 +391,16 @@ def main() -> None:
                         if hasattr(tarfile, "data_filter"):
                             tf.extractall(td_p, filter="data")
                         else:
-                            tf.extractall(td_p)
+                            root_resolved = td_p.resolve()
+                            safe_members = []
+                            for m in tf.getmembers():
+                                if m.issym() or m.islnk() or not (m.isfile() or m.isdir()):
+                                    raise ValueError(f"Unsafe tar member type rejected: {m.name!r}")
+                                dest = (root_resolved / m.name).resolve()
+                                if dest != root_resolved and root_resolved not in dest.parents:
+                                    raise ValueError(f"Unsafe tar member path rejected: {m.name!r}")
+                                safe_members.append(m)
+                            tf.extractall(td_p, members=safe_members)
                     wp = run_cmd([str(checker_exe), "--witnesses-dir", str(td_p)], REPO_ROOT)
                     w_out = (wp.stdout + wp.stderr).strip()
                     if wp.returncode == 0 and "522782" in w_out:
@@ -463,6 +487,7 @@ def main() -> None:
             r25w50 = json.loads((DATA_DIR / "stage25_all_wheels_50m_cert_audit.json").read_text(encoding="utf-8"))
             r25c = json.loads((DATA_DIR / "stage25_prime_filters_16000_cert_audit.json").read_text(encoding="utf-8"))
             r25d = json.loads((DATA_DIR / "stage25d_independent_microslice_audit.json").read_text(encoding="utf-8"))
+            r26 = json.loads((DATA_DIR / "stage26_kneser_crt_titans_model.json").read_text(encoding="utf-8"))
             rl4 = json.loads((REPO_ROOT / "lean4" / "lean4_receipt.json").read_text(encoding="utf-8"))
             assert r24["all_checks_passed"] is True
             assert int(r24["three_way_invariants"]["squares_skipped"]) == 932912177
@@ -480,13 +505,14 @@ def main() -> None:
             assert r25d["passed"] is True
             for wk in ("g10_47_71", "g10_31_47"):
                 assert int(r25d["per_wheel_totals"][wk]["unexplained_missed"]) == 0
+            assert "part_c_zero_param_crt_model" in r26
             assert rl4["passed"] is True and int(rl4["trials"]) == 85 and int(rl4["statement_audit_theorems"]) == 21
             record(
                 results,
                 "v2_data_receipts",
                 "PASS",
                 "Stage 24 3-way (932,912,177 sq), Stage 25 dual-wheel 10^21 (3,072,347,109 sq diff=0, 3,102,595 wits), "
-                "50M wheels (1,101d/1,422,570 certs), 16k prime certs (69,860), Stage 25D (2 wheels 0 missed), Lean 4 (85/85+21/21) OK",
+                "50M wheels (1,101d/1,422,570 certs), 16k prime certs (69,860), Stage 25D (2 wheels 0 missed), Stage 26 CRT JSON, Lean 4 (85/85+21/21) OK",
             )
         except Exception as exc:
             record(results, "v2_data_receipts", "FAIL", str(exc))
@@ -588,6 +614,41 @@ def main() -> None:
                 record(results, "c_cross_platform_build", "PASS", f"{len(c_targets)}/{len(c_targets)} builds OK (incl. stage18 -ftrapv -Werror, stage21-23) using {gcc.name}")
             else:
                 record(results, "c_cross_platform_build", "FAIL", err_msg)
+
+        # 6b. CUDA v4 host syntax check + CPU-emulation self-test
+        gpp = find_gpp()
+        cuda_src = SRC_CUDA_DIR / "stage24_l4_cuda_v4.cu"
+        if gpp is None:
+            record(results, "cuda_v4_check", "SKIP", "g++/c++ not found on PATH")
+        elif not cuda_src.is_file():
+            record(results, "cuda_v4_check", "FAIL", f"missing {cuda_src}")
+        else:
+            exe_sfx = ".exe" if os.name == "nt" else ""
+            with tempfile.TemporaryDirectory(prefix="es_cudav4_") as td:
+                td_p = Path(td)
+                # Syntax-only check (ignores CUDA #pragma unroll warnings under g++)
+                syn_obj = td_p / "stage24_syn.o"
+                sr = run_cmd(
+                    [str(gpp), "-x", "c++", "-std=c++17", "-O2", "-DSTAGE24_CUDA_SYNTAX_CHECK", "-Wall", "-Wextra", "-Wno-unknown-pragmas", "-Werror", "-c", str(cuda_src), "-o", str(syn_obj)],
+                    SRC_CUDA_DIR,
+                )
+                if sr.returncode != 0:
+                    record(results, "cuda_v4_check", "FAIL", f"syntax check failed: {(sr.stdout + sr.stderr).strip()[-240:]}")
+                else:
+                    emu_bin = td_p / f"stage24_emu{exe_sfx}"
+                    er = run_cmd(
+                        [str(gpp), "-x", "c++", "-std=c++17", "-O2", "-DSTAGE24_CPU_EMULATE", "-Wall", "-Wextra", "-Werror", "-pthread", str(cuda_src), "-o", str(emu_bin), "-lm"],
+                        SRC_CUDA_DIR,
+                    )
+                    if er.returncode != 0:
+                        record(results, "cuda_v4_check", "FAIL", f"cpu emulate build failed: {(er.stdout + er.stderr).strip()[-240:]}")
+                    else:
+                        tr = run_cmd([str(emu_bin), "--self-test"], td_p)
+                        if tr.returncode == 0:
+                            last_ln = [ln.strip() for ln in (tr.stdout + tr.stderr).splitlines() if ln.strip()][-1]
+                            record(results, "cuda_v4_check", "PASS", f"2/2 builds + --self-test OK ({last_ln}) using {gpp.name}")
+                        else:
+                            record(results, "cuda_v4_check", "FAIL", f"--self-test rc={tr.returncode}: {(tr.stdout + tr.stderr).strip()[-240:]}")
 
     # 7. Optional figures / PDF rebuild
     if args.figures:

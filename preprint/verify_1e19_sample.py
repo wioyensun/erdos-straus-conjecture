@@ -1,11 +1,14 @@
-"""Standalone zero-dependency Python 3 spot-check verifier for the 10^19
-Erdos-Straus conjecture campaign (uses Python standard library only).
+"""Standalone zero-dependency Python 3 spot-check verifier for the 10^19--10^21
+Erdos-Straus conjecture campaigns (uses Python standard library only).
 
 Checks:
   1. All 20 global Top-20 post-cascade survivors from the G_9(47) 10^19 run.
   2. Top-3 unbounded Type-I overrides from the joint (e_I, e_II) anatomy.
   3. Random sample of N Mordell-24 primes p == 1 (mod 24) in [5*10^18, 10^19],
      solved from scratch via pure-Python Brent Pollard's rho + exact divisor DP.
+  4. Top-10 unbounded 10^20 survivors (incl. > 2^64) + 50 random primes in [5*10^19, 10^20].
+  5. Top-10 post-cascade 10^21 dual-wheel union survivors (G_10(47,71) U G_10(31,47))
+     + 20 random primes in [5*10^20, 10^21].
 
 Usage:
   python verify_1e19_sample.py --samples 200 --seed 2026
@@ -82,7 +85,7 @@ GLOBAL_TOP10_1E21 = [
 
 
 def is_prime_64(n: int) -> bool:
-    """Deterministic Miller-Rabin for all n < 3.317e24 (Sorenson-Webster 2017)."""
+    """Deterministic Miller-Rabin for all n < 3.186e23 (Sorenson-Webster 2017)."""
     if n < 2:
         return False
     for b in MR_BASES_12:
@@ -184,10 +187,13 @@ def factor_int(n: int) -> dict[int, int]:
 def find_ab_mod_e(M: int, e: int) -> tuple[int, int] | None:
     """Exact coprime-ratio DP over (Z/eZ)* with witness backtracking:
     finds (a, b) with a, b > 0, a*b | M, and (a + b) % e == 0, or None.
+    Requires gcd(M, e) == 1 (guaranteed in solve_es_prime for prime p > max_e)
+    and M < 3.186e23 (for deterministic is_prime_64 inside factor_int).
     """
     fac = factor_int(M)
     # Map residue r in (Z/eZ)* -> (a_rep, b_rep) achieving a_rep / b_rep == r (mod e)
-    # Only include prime factors coprime to e (for Type I, gcd(M, e)=1 always).
+    # Only include prime factors coprime to e (always holds for Type I; holds for
+    # Type II whenever prime p > e, so gcd(M, e) = 1).
     states: dict[int, tuple[int, int]] = {1: (1, 1)}
     target = e - 1
     for ell, ex in sorted(fac.items()):
@@ -261,7 +267,7 @@ def sample_primes_1mod24_range(lo: int, hi: int, n: int, seed: int) -> list[int]
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Standalone 10^19 Erdos-Straus spot-check verifier.")
+    ap = argparse.ArgumentParser(description="Standalone 10^19--10^21 Erdos-Straus spot-check verifier.")
     ap.add_argument("--samples", type=int, default=200, help="Number of random Mordell-24 primes in [5e18, 1e19]")
     ap.add_argument("--seed", type=int, default=2026, help="PRNG seed for reproducibility")
     args = ap.parse_args()
@@ -310,7 +316,7 @@ def main() -> None:
         if e > max_e20:
             max_e20 = e
 
-    # 6. Verify embedded Top-10 global 10^21 survivors (Stage 25, G_10(47, 71), incl. > 2^64)
+    # 6. Verify embedded Top-10 global 10^21 dual-wheel union survivors (Stage 25, G_10(47,71) U G_10(31,47), incl. > 2^64)
     for p, typ, e, a, b, c, d in GLOBAL_TOP10_1E21:
         assert p <= 10**21 and is_prime_64(p) and (p % 840 in MORDELL_840), f"Bad 10^21 prime {p}"
         x, y, z = reconstruct_xyz(p, typ, e, a, b, c, d)

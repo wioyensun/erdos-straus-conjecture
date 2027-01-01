@@ -19,7 +19,7 @@ $$
 \frac{4}{n} = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}, \qquad n \ge 2,\quad x, y, z \in \mathbb{Z}_{>0}.
 $$
 
-Release **`v2.0.0`** integrates **Lean 4.36.0** formal verification (**`96/96`** zero-`sorry` theorems + **`21/21`** raw-type `StatementAudit.lean`), **three-way cross-architecture `10^20` verification** (CPU + cloud NVIDIA L4 hardware ECC), **orthogonal dual-wheel hardware-ECC NVIDIA L4 verification to `10^21`** (`G_10(47, 71)` and `G_10(31, 47)`, bit-for-bit identical **`3,072,347,109`** squares skipped with `diff = 0`, **`3,102,595/3,102,595`** witnesses, **`1,422,570/1,422,570`** composite wheel certs across all `1,101` divisors `d <= 5×10^7` from `G_8` through `G_10`, and **`69,860/69,860`** prime-filter certs `q <= 16,000` Lean 4 verified, plus **Stage 25D** zero-code-sharing pure-Python/`gmpy2` micro-interval auditing across `40` `10^21` windows with `0` missed primes), **6-scale (`10^10–10^21`) titan QR/CRT invariance**, **Coppersmith/LLL vs. Dyachenko lattice phase-transition analysis**, **Kneser stabilizer `5.5M`-pair census**, **Dahan dual-branch search depth `J_min` (`10^3 -> 10^21`)**, and **Bradford exact `S_1/S_2` to `10^9`**.
+Release **`v2.0.1`** integrates **Lean 4.36.0** formal verification (**`96/96`** zero-`sorry` theorems + **`21/21`** raw-type `StatementAudit.lean`), **three-way cross-architecture `10^20` verification** (CPU + cloud NVIDIA L4 hardware ECC), **orthogonal dual-wheel hardware-ECC NVIDIA L4 verification to `10^21`** (`G_10(47, 71)` and `G_10(31, 47)`, bit-for-bit identical **`3,072,347,109`** squares skipped with `diff = 0`, **`3,102,595/3,102,595`** witnesses, **`1,422,570/1,422,570`** composite wheel certs across all `1,101` divisors `d <= 5×10^7` from `G_8` through `G_10`, and **`69,860/69,860`** prime-filter certs `q <= 16,000` Lean 4 verified, plus **Stage 25D** zero-code-sharing pure-Python/`gmpy2` micro-interval auditing across `40` `10^21` windows with `0` missed primes), **tracked V4 CUDA source** (`src/cuda/stage24_l4_cuda_v4.cu`), **6-scale (`10^10–10^21`) titan QR/CRT invariance**, **exact shifted Coppersmith/LLL vs. Dyachenko lattice phase-transition analysis**, **Kneser stabilizer `5.5M`-pair census**, **Dahan dual-branch search depth `J_min` (`10^3 -> 10^21`)**, and **Bradford exact `S_1/S_2` to `10^9`**.
 
 ### Repository Layout
 
@@ -27,9 +27,9 @@ Release **`v2.0.0`** integrates **Lean 4.36.0** formal verification (**`96/96`**
 erdos-straus-conjecture/
 ├── reproduce.py               # Cross-platform one-command verifier (stdlib-only Python 3, Win/Linux/macOS)
 ├── requirements.txt           # Pinned Python dependencies for analysis, plotting, and preprint build
-├── CITATION.cff               # CFF 1.2.0 citation metadata (v2.0.0, ORCID, Zenodo Concept & Version DOIs)
+├── CITATION.cff               # CFF 1.2.0 citation metadata (v2.0.1, ORCID, Zenodo Concept & Version DOIs)
 ├── .zenodo.json               # Automated CERN/Zenodo archival metadata
-├── preprint/                  # Standalone A4 preprints (v2.0.0: EN & ZH 16-pp PDFs, LaTeX, Bib, 4 vector figs)
+├── preprint/                  # Standalone A4 preprints (v2.0.1: EN & ZH A4 PDFs, LaTeX, Bib, 4 vector figs)
 ├── lean4/                     # Standalone Lean 4.36.0 project: Mathlib 4 (85/85), StatementAudit.lean (21 thms),
 │                              # and pure-Init checker (11/11, guarded by 0 < d && rem < d)
 │   ├── lakefile.toml          # Locked to Mathlib 4 v4.36.0
@@ -41,12 +41,13 @@ erdos-straus-conjecture/
 ├── src/
 │   ├── c/                     # Cross-platform 64/128-bit C sieves (stage14–stage28),
 │   │                          # audit_composite_kills.c (--all-wheels 50M / --primes-up-to 16000), Makefile
+│   ├── cuda/                  # V4 CUDA L4 hardware-ECC engine (stage24_l4_cuda_v4.cu; 13-base MR, host CPU-emulate self-test)
 │   └── python/                # Experiment scripts, Stage 24–28 orchestrators/audits, Stage 25D microslice audit
 ├── data/                      # Aggregated JSON/CSV/TSV outputs (Stages 1–28, dual-wheel & cert receipts)
 └── archive_runtime/           # Local runtime cache (.bin wheels, .exe binaries, CUDA L4 lab; .gitignore'd)
 ```
 
-### Key Milestones (`v2.0.0`, Stages 1–29)
+### Key Milestones (`v2.0.1`, Stages 1–28)
 
 | Pillar | Core Result | Epistemic Status |
 | :--- | :--- | :--- |
@@ -63,7 +64,7 @@ erdos-straus-conjecture/
 # 1. One-command quick check (stdlib-only Python 3: Lean source scan + sampling check up to 10^21 +
 #    Lean checker build + all-declaration collectAxioms audit + built-in leanchecker kernel replay +
 #    9,859/9,859 legacy certs + 69,860/69,860 prime-filter certs [auto-generated if uncached] +
-#    negative/vacuous tamper tests + v2.0.0 dual-wheel receipt checks + 12/12 C builds)
+#    negative/vacuous tamper tests + v2.0.1 data/Stage-26 receipt checks + 14/14 C+CUDA builds/self-tests)
 python reproduce.py --quick
 
 # 1b. Full Lean 4 Mathlib 4 verification (parallel CI job verify-lean4-mathlib):
@@ -81,7 +82,10 @@ python reproduce.py --witnesses-archive witnesses_1e19_g9_m31_522782.tar.gz
 ./lean4/verified_checker/.lake/build/bin/es_verified_checker --witnesses-dir <g10_31_47_dir> --max-n 1000000000000000000000
 
 # 4. Run zero-code-sharing pure-Python/gmpy2 micro-interval audit across 40 windows in [10^20, 10^21]
+#    (supports both .tsv.gz and plain .tsv extracted from Release archives)
 python src/python/stage25d_independent_microslice_audit.py --wheels g10_47_71,g10_31_47 --workers 16
+python src/python/stage25d_independent_microslice_audit.py --wheels g10_47_71,g10_31_47 \
+  --certs-dir <certs_dir> --g10-47-71-dir <g10_47_71_dir> --g10-31-47-dir <g10_31_47_dir> --out <audit.json>
 
 # 5. Build the zero-Mathlib Lean 4 native checker or the 85-theorem Mathlib 4 library + StatementAudit (requires elan)
 cd lean4/verified_checker && lake build
@@ -115,9 +119,9 @@ $$
 \frac{4}{n} = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}, \qquad n \ge 2,\quad x, y, z \in \mathbb{Z}_{>0}.
 $$
 
-**`v2.0.0`** 版本集成了 **Lean 4.36.0** 形式化验证（**`96/96`** 零 `sorry` 定理 + **`21/21`** 原始类型 `StatementAudit.lean`）、**`10^20` 三轮跨架构闭环**（本机 CPU + 云端 NVIDIA L4 硬件 ECC）、**正交双轮 `[2, 10^21]` 云端 NVIDIA L4 硬件 ECC 验证**（`G_10(47, 71)` 与 `G_10(31, 47)` 跳过平方数逐位全等为 **`3,072,347,109`**，合计 **`3,102,595/3,102,595`** 条见证、**`1,422,570/1,422,570`** 条覆盖 `G_8 → G_10` 全部 `1,101` 个约数 `d <= 5×10^7` 的合数证书、**`69,860/69,860`** 条素模滤网证书 `q <= 16,000` 全过 Lean 4 终审，另经 **Stage 25D** `40` 段零代码共享纯 Python/`gmpy2` 微区间抽检零漏筛）、**六尺度（`10^10–10^21`）泰坦不变性**、**Coppersmith/LLL 与 Dyachenko 仿射格对比**、**`5.5M` 对 Kneser 稳定子普查**、**Dahan 双分支免分解搜索深度 `J_min`（`10^3 → 10^21`）** 以及 **Bradford 精确 `S_1/S_2` 拓展至 `10^9`**。
+**`v2.0.1`** 版本集成了 **Lean 4.36.0** 形式化验证（**`96/96`** 零 `sorry` 定理 + **`21/21`** 原始类型 `StatementAudit.lean`）、**`10^20` 三轮跨架构闭环**（本机 CPU + 云端 NVIDIA L4 硬件 ECC）、**正交双轮 `[2, 10^21]` 云端 NVIDIA L4 硬件 ECC 验证**（`G_10(47, 71)` 与 `G_10(31, 47)` 跳过平方数逐位全等为 **`3,072,347,109`**，合计 **`3,102,595/3,102,595`** 条见证、**`1,422,570/1,422,570`** 条覆盖 `G_8 → G_10` 全部 `1,101` 个约数 `d <= 5×10^7` 的合数证书、**`69,860/69,860`** 条素模滤网证书 `q <= 16,000` 全过 Lean 4 终审，另经 **Stage 25D** `40` 段零代码共享纯 Python/`gmpy2` 微区间抽检零漏筛）、**可追踪 V4 CUDA 引擎源码**（`src/cuda/stage24_l4_cuda_v4.cu`）、**六尺度（`10^10–10^21`）泰坦不变性**、**精确平移 Coppersmith/LLL 与 Dyachenko 仿射格对比**、**`5.5M` 对 Kneser 稳定子普查**、**Dahan 双分支免分解搜索深度 `J_min`（`10^3 → 10^21`）** 以及 **Bradford 精确 `S_1/S_2` 拓展至 `10^9`**。
 
-### 核心里程碑（`v2.0.0`，Stages 1–29）
+### 核心里程碑（`v2.0.1`，Stages 1–28）
 
 | 模块 | 核心结果 | 证据状态 |
 | :--- | :--- | :--- |
