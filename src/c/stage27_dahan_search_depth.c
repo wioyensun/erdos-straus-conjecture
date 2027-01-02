@@ -10,7 +10,7 @@
  * Exact 128-bit arithmetic:
  *   - 2-limb 42-bit overflow-free mulmod128 for all moduli m < 2^84 (~1.93e25),
  *     with native 64-bit fast path for m < 2^64 and generic binary fallback for m >= 2^84.
- *   - 12-base deterministic Miller-Rabin (proven exact for all n < 3.186e23, Sorenson-Webster 2015).
+ *   - 12-base deterministic Miller-Rabin (proven exact for all n < 3.186e23, Sorenson-Webster 2017).
  *   - Trial division + batched Pollard-Brent factorization with exact product check.
  *   - Exact residue subset-product DP over (Z / 4ua Z)* testing Type II and Type I simultaneously.
  *
@@ -262,7 +262,7 @@ static int is_prime64(uint64_t n) {
     return 1;
 }
 
-/* Deterministic for all n < 3.186e23 (Sorenson & Webster 2015) */
+/* Deterministic for all n < 3.186e23 (Sorenson & Webster 2017) */
 static int is_prime128(u128 n) {
     if ((n >> 64) == 0) return is_prime64((uint64_t)n);
     static const uint32_t bs[12] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};

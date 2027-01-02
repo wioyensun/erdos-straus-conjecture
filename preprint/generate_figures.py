@@ -7,6 +7,7 @@ approximations) and saves tight-bounded vector PDFs into ./figures/.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import matplotlib
@@ -45,6 +46,21 @@ C_SLATE = "#475569"
 C_LIGHT = "#CBD5E1"
 
 
+def _x_exact(r: dict) -> float:
+    p_val = int(r["p"])
+    c_val = int(r["c"])
+    d_val = int(r["d"])
+    M = int(r["M"])
+    a = int(r["a"])
+    b = int(r["b"])
+    N = 4 * d_val * (c_val ** 2) * p_val + 1
+    v = M * b - 1
+    lnN = math.log(N)
+    beta = math.log(v) / lnN
+    a_exact = ((M - math.exp(-(beta ** 2) * lnN)) ** (1.0 / beta) + 1.0) / M
+    return a / a_exact
+
+
 def make_fig1_coppersmith(lab: Path, out: Path) -> None:
     d = json.loads((lab / "stage4_lll_phase.json").read_text(encoding="utf-8"))
     p1 = d["part1_rows"]
@@ -63,29 +79,29 @@ def make_fig1_coppersmith(lab: Path, out: Path) -> None:
     p2_out = [r for r in p2 if not r["in_bound"]]
 
     ax.scatter(
-        [r["a_ratio"] for r in p1_rec], [r["rho"] for r in p1_rec],
+        [_x_exact(r) for r in p1_rec], [r["rho"] for r in p1_rec],
         marker="o", s=46, color=C_BLUE, edgecolor="white", linewidth=0.5,
         zorder=4, label=r"$a = 1$, recovered ($11/12$)",
     )
     if p1_fail:
         ax.scatter(
-            [r["a_ratio"] for r in p1_fail], [r["rho"] for r in p1_fail],
+            [_x_exact(r) for r in p1_fail], [r["rho"] for r in p1_fail],
             marker="o", s=50, facecolors="none", edgecolor=C_RED, linewidth=1.4,
             zorder=4, label=r"$a = 1$, missed ($1/12$)",
         )
     ax.scatter(
-        [r["a_ratio"] for r in p2_in_rec], [r["rho"] for r in p2_in_rec],
+        [_x_exact(r) for r in p2_in_rec], [r["rho"] for r in p2_in_rec],
         marker="^", s=50, color=C_TEAL, edgecolor="white", linewidth=0.5,
         zorder=4, label=r"$a > 1$, $\rho < 1$, recovered ($9/10$)",
     )
     if p2_in_miss:
         ax.scatter(
-            [r["a_ratio"] for r in p2_in_miss], [r["rho"] for r in p2_in_miss],
+            [_x_exact(r) for r in p2_in_miss], [r["rho"] for r in p2_in_miss],
             marker="^", s=52, facecolors="none", edgecolor=C_TEAL, linewidth=1.35,
             zorder=4, label=r"$a > 1$, $\rho < 1$, missed ($1/10$)",
         )
     ax.scatter(
-        [r["a_ratio"] for r in p2_out], [r["rho"] for r in p2_out],
+        [_x_exact(r) for r in p2_out], [r["rho"] for r in p2_out],
         marker="x", s=46, color=C_RED, linewidth=1.4,
         zorder=4, label=r"$a > 1$, $\rho \geq 1$, failed ($0/10$)",
     )
@@ -93,28 +109,51 @@ def make_fig1_coppersmith(lab: Path, out: Path) -> None:
     ax.axhline(1.0, color=C_RED, linestyle="--", linewidth=1.0, zorder=2)
     ax.axvline(1.0, color=C_SLATE, linestyle="-.", linewidth=0.9, zorder=2)
 
-    all_x = [r["a_ratio"] for r in p1 + p2]
+    all_x = [_x_exact(r) for r in p1 + p2]
     all_y = [r["rho"] for r in p1 + p2]
     ax.set_xscale("log")
     ax.set_xlim(min(all_x) * 0.78, max(all_x) * 1.25)
-    ax.set_ylim(min(all_y) - 0.015, max(all_y) + 0.018)
+    ax.set_ylim(min(all_y) - 0.015, max(all_y) + 0.021)
 
     # Shaded theoretically solvable region
     ax.axhspan(min(all_y) - 0.015, 1.0, color="#EFF6FF", alpha=0.55, zorder=0)
     ax.text(min(all_x) * 0.85, 1.003, r"$\rho = 1$ theoretical phase cliff",
             color=C_RED, fontsize=8.0, va="bottom")
 
+    # Annotate the two tight overplotted failed clusters (4 + 6 = 10 instances)
+    c7 = [r for r in p2_out if int(r["p_digits"]) <= 9]
+    c10 = [r for r in p2_out if int(r["p_digits"]) > 9]
+    assert len(c7) + len(c10) == len(p2_out) == 10
+    xm7 = sum(_x_exact(r) for r in c7) / len(c7)
+    ym7 = sum(r["rho"] for r in c7) / len(c7)
+    xm10 = sum(_x_exact(r) for r in c10) / len(c10)
+    ym10 = sum(r["rho"] for r in c10) / len(c10)
+    ax.annotate(
+        rf"$n={len(c7)}$ ($10^7$)",
+        xy=(xm7, ym7),
+        xytext=(1.08, 1.026),
+        fontsize=7.4, color=C_RED, va="center",
+        arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.75),
+    )
+    ax.annotate(
+        rf"$n={len(c10)}$ ($10^{{10}}$)",
+        xy=(xm10, ym10),
+        xytext=(1.13, 1.011),
+        fontsize=7.4, color=C_RED, va="center",
+        arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.75),
+    )
+
     # Highlight knife-edge recovery closest to rho = 1
     knife = max(p2_in_rec, key=lambda r: r["rho"])
     ax.annotate(
         rf"$\rho = {knife['rho']:.3f}$" + "\n(recovered)",
-        xy=(knife["a_ratio"], knife["rho"]),
-        xytext=(1.08, 0.986),
+        xy=(_x_exact(knife), knife["rho"]),
+        xytext=(1.05, 0.986),
         fontsize=7.6, color=C_TEAL, va="center",
         arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.8),
     )
 
-    ax.set_xlabel(r"Normalized multiplier $a / a_{\mathrm{thresh}}$, where $a_{\mathrm{thresh}} = M^{(1-\beta)/\beta}$")
+    ax.set_xlabel(r"Exact shifted ratio $a / a_{\mathrm{exact}}$, where $a_{\mathrm{exact}} = ((M - N^{-\beta^2})^{1/\beta} + 1)/M$")
     ax.set_ylabel(r"Coppersmith exponent ratio $\rho = \frac{\ln b}{\beta^2 \ln N}$")
     ax.set_title(r"Anti-Collapse Window: Sharp $\rho = 1$ Transition Cliff (FLINT LLL, $n = 32$)")
     ax.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, edgecolor=C_LIGHT)
@@ -146,7 +185,7 @@ def make_fig2_qr_density(lab: Path, out: Path) -> None:
             label=r"Pred. $C_q^{\mathrm{M24}} / \sqrt{\ln M_q}$", zorder=3)
     ax1.set_xticks(x_pos)
     ax1.set_xticklabels([str(q) for q in qs])
-    ax1.set_xlabel(r"Modulus $q \equiv 3 (\mathrm{mod}\ 4)$")
+    ax1.set_xlabel(r"Modulus $q \equiv 3\,(\mathrm{mod}\ 4)$")
     ax1.set_ylabel(r"Type I pure-$\mathrm{QR}_q$ fraction")
     ax1.set_ylim(0, 0.50)
     ax1.set_title(r"(a) Zero-Parameter Fit at $10^{14}$ ($40\mathrm{k}$ primes)")
@@ -220,7 +259,7 @@ def make_fig3_two_track(lab: Path, out: Path) -> None:
             label=r"Pred. add. avoid.", zorder=3)
     ax1.set_xticks(x_pos)
     ax1.set_xticklabels([str(q) for q in qs])
-    ax1.set_xlabel(r"Modulus $q \equiv 3 (\mathrm{mod}\ 4)$")
+    ax1.set_xlabel(r"Modulus $q \equiv 3\,(\mathrm{mod}\ 4)$")
     ax1.set_ylabel("Type I failure probability")
     ax1.set_ylim(0, 0.96)
     ax1.set_title(r"(a) Two-Track Total Failure ($X=10^{11}$)")
@@ -234,11 +273,11 @@ def make_fig3_two_track(lab: Path, out: Path) -> None:
              label="Two-track model", zorder=4)
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels([str(q) for q in qs])
-    ax2.set_xlabel(r"Modulus $q \equiv 3 (\mathrm{mod}\ 4)$")
+    ax2.set_xlabel(r"Modulus $q \equiv 3\,(\mathrm{mod}\ 4)$")
     ax2.set_ylabel(r"Pure-$\mathrm{QR}_q$ share of failures (\%)")
     ax2.set_ylim(25, 108)
     ax2.set_title(r"(b) Pure-$\mathrm{QR}_q$ Share Across Moduli")
-    ax2.annotate("Thm. #43:\n100.0% exact", xy=(0, 100.0), xytext=(0.65, 97.5),
+    ax2.annotate("Thm. 2.4 (Lean #43):\n100.0% exact", xy=(0, 100.0), xytext=(0.65, 97.5),
                  fontsize=7.2, color=C_BLUE, va="center",
                  arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.7))
     ax2.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, edgecolor=C_LIGHT)
@@ -277,7 +316,7 @@ def make_fig4_trivial_qr_and_crossover(lab: Path, out: Path) -> None:
     ax1.set_xticks(xp)
     ax1.set_xticklabels(labels_a)
     ax1.set_ylabel("Additive-avoidance rate (log scale)")
-    ax1.set_title(r"(a) Trivial-QR ($r \equiv 1 \mathrm{mod}\ q$) Fat-Tail Fix")
+    ax1.set_title(r"(a) Trivial-QR ($r \equiv 1\ \mathrm{mod}\ q$) Fat-Tail Fix")
     ax1.legend(loc="upper right", fontsize=6.6, frameon=True,
                facecolor="white", framealpha=0.93, edgecolor=C_LIGHT)
 

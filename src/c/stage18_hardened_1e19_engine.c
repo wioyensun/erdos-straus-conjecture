@@ -1,4 +1,4 @@
-/* Stage 15: 10^19-Ready G_9(47) Engine with Density-Ranked Stage A + 4-Way Fused Word-OR.
+/* Stage 18: Hardened 10^19 G_9(31)/G_9(47) Engine with Density-Ranked Stage A + 4-Way Fused Word-OR.
  *
  * Upgrades over Stage 14:
  *   1. Wheel-agnostic shard-slice loading (es_fseek64) + skips any prime q with G % q == 0.
@@ -12,7 +12,7 @@
  *      per-residue prep timing breakdown, and 2-chunk 50-residue fused parity self-test.
  *
  * Usage:
- *   stage15_g9_1e19_engine.exe --run <N_max> <wheel_file> <n_sieve> <q_pool> <q_cascade> <r_start> <r_end> <json_out>
+ *   stage18_hardened_1e19_engine.exe --run <N_max> <wheel_file> <n_sieve> <q_pool> <q_cascade> <r_start> <r_end> <json_out>
  */
 
 #include "es_compat.h"

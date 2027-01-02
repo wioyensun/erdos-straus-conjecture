@@ -1,0 +1,9 @@
+# Enforce deterministic UTF-8 LF line endings across Windows, Linux, macOS, and git archive
+* text=auto eol=lf
+*.bin binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.gz binary
+*.zip binary
+*.exe binary
