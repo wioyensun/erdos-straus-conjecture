@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, Lean 4 formalization, witness datasets, or preprints in your research, please cite it using the metadata below."
 type: software
 title: "Verified Computation to 10^21, Lean 4 Formalization, Lattice Phase Transitions, and Two-Track Quadratic-Residue Obstructions for the Erdős–Straus Conjecture"
-version: "2.0.1"
-date-released: "2026-12-31"
+version: "2.0.2"
+date-released: "2027-01-02"
 doi: "10.5281/zenodo.25713257"
 identifiers:
   - type: doi

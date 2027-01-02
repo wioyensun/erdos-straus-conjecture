@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{placeins}
 \usepackage{xcolor}
@@ -18,7 +19,7 @@
             urlcolor=NavyBlue,
             pdftitle={埃尔德什-施特劳斯猜想的 10\textasciicircum 21 可审计验证、Lean 4 形式化、格相变与双轨二次剩余障碍分析},
             pdfauthor={严伟 (Wei Yan)},
-            pdfsubject={预印本 v2.0.1 (2026年12月), DOI: 10.5281/zenodo.25713257},
+            pdfsubject={预印本 v2.0.2 (2027年1月), DOI: 10.5281/zenodo.25713257},
             pdfkeywords={埃尔德什-施特劳斯猜想, 模筛法, Lean 4 形式化验证, Coppersmith 方法, 二次剩余, Landau-Ramanujan 密度}]{hyperref}
 
 \definecolor{NavyBlue}{HTML}{003366}
@@ -94,7 +95,7 @@ Lean~4 形式化、格相变与双轨二次剩余障碍分析}}
 \small\url{https://github.com/wioyensun/erdos-straus-conjecture} $\;\cdot\;$
 DOI: \href{https://doi.org/10.5281/zenodo.25713257}{\texttt{10.5281/zenodo.25713257}}}
 
-\date{2026年12月（简体中文版，预印本 v2.0.1）}
+\date{2027年1月（简体中文版，预印本 v2.0.2）}
 
 \begin{document}
 \emergencystretch=1.5em
@@ -123,7 +124,7 @@ DOI: \href{https://doi.org/10.5281/zenodo.25713257}{\texttt{10.5281/zenodo.25713
     && (x,y,z) = (dab,\, pdca,\, pdcb). \label{eq:t2}
 \end{align}
 
-计算验证边界历史上由 Swett~\cite{swett1999} 推进至 $10^{14}$，Salez~\cite{salez2014} 提出完整的七条模方程并推进至 $10^{17}$，Mihnea 与 Dumitru~\cite{mihnea2025} 基于第 $8$ 级进度轮 $G_8$ 推进至 $10^{18}$。在解析数论方面，Vaughan~\cite{vaughan1970} 证明例外集上界 $N\exp(-c(\ln N)^{2/3})$（Pomerance 与 Weingartner~\cite{pomerance2025} 定理~1.3 将其在 $4 \le K \le (\ln N)^2$ 上一致化为 $N\exp(-C(\ln N)^{2/3}/\varphi(K)^{1/3})$，其定理~1.1 另证对任意 $\varepsilon > 0$ 及充分大的 $K$ 均存在例外 $n > \exp(K^{1/3-\varepsilon})$），Elsholtz 与 Tao~\cite{elsholtz2013} 给出解计数函数 $f(p)$ 的 $(\ln p)^3$ 阶界；2026 年末两项合数见证筛预印本报告突破 $2/3$ 指数：Dahan~\cite{dahan2026,dahan2026b} 推进至 $5/7$，Trybushnyi~\cite{trybushnyi2026} 在 $4 \le K \le (\ln N)^3/B$ 上一致推进至 $3/4$（全显式常数并附 Lean~4 证明）；本文全程将~\cite{dahan2026,dahan2026b,trybushnyi2026} 作为尚未完成同行评审的近期预印本引用，绝不当作无条件公理，仅对我们在 Lean~4 中独立形式化的代数引理予以采信。
+计算验证边界历史上由 Swett~\cite{swett1999} 推进至 $10^{14}$，Salez~\cite{salez2014} 提出完整的七条模方程并推进至 $10^{17}$，Spiridon 与 Dumitru~\cite{mihnea2025} 基于第 $8$ 级进度轮 $G_8$ 推进至 $10^{18}$。在解析数论方面，Vaughan~\cite{vaughan1970} 证明例外集上界 $N\exp(-c(\ln N)^{2/3})$（Pomerance 与 Weingartner~\cite{pomerance2025} 定理~1.3 将其在 $4 \le K \le (\ln N)^2$ 上一致化为 $N\exp(-C(\ln N)^{2/3}/\varphi(K)^{1/3})$，其定理~1.1 另证对任意 $\varepsilon > 0$ 及充分大的 $K$ 均存在例外 $n > \exp(K^{1/3-\varepsilon})$），Elsholtz 与 Tao~\cite{elsholtz2013} 给出解计数函数 $f(p)$ 的 $(\ln p)^3$ 阶界；2026 年末两项合数见证筛预印本报告突破 $2/3$ 指数：Dahan~\cite{dahan2026,dahan2026b} 推进至 $5/7$，Trybushnyi~\cite{trybushnyi2026} 在 $4 \le K \le (\ln N)^3/B$ 上一致推进至 $3/4$（全显式常数并附 Lean~4 证明）；本文全程将~\cite{dahan2026,dahan2026b,trybushnyi2026} 作为尚未完成同行评审的近期预印本引用，绝不当作无条件公理，仅对我们在 Lean~4 中独立形式化的代数引理予以采信。
 
 一条统一主线贯穿本文四项支柱：同一平移约数整除问题 $ab \mid M$ 且 $e \mid (a+b)$ 同时支配 (i)~无条件 Lean~4 健全性与阻碍引理，(ii)~直至 $10^{21}$ 的穷尽模过滤，(iii)~精确平移 Coppersmith 格边界 $\rho = 1$，以及 (iv)~极端幸存素数的微观二次剩余与 CRT 跨模封锁解剖。表~\ref{tab:overview} 总结了各支柱的关键结论及其严格的认识论/证据状态。
 
@@ -133,7 +134,7 @@ DOI: \href{https://doi.org/10.5281/zenodo.25713257}{\texttt{10.5281/zenodo.25713
 \label{tab:overview}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lp{7.4cm}l@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{7.4cm}l@{}}
 \toprule
 \textbf{研究支柱} & \textbf{核心结果} & \textbf{证据状态} \\
 \midrule
@@ -160,7 +161,7 @@ QR 与双轨模型 & 零参数 $C_q^{\mathrm{M24}}/\sqrt{\ln M_q}$（$10^{14}$ �
 \label{tab:lean}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}cp{3.4cm}p{9.3cm}c@{}}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{9.3cm}c@{}}
 \toprule
 \textbf{族} & \textbf{主题} & \textbf{代表定理名称} & \textbf{数量} \\
 \midrule
@@ -176,7 +177,6 @@ QR 与双轨模型 & 零参数 $C_q^{\mathrm{M24}}/\sqrt{\ln M_q}$（$10^{14}$ �
 10 & Mordell-24、Salez-7、$q=7$ & \texttt{es\_reduces\_to\_primes}, \texttt{es\_not\_1mod24}, \texttt{erdos\_straus\_reduces\_to\_primes\_1mod24}, \texttt{salez\_eq\{1a,1b,2a\}\_sound}, \texttt{q7\_zero\_additive\_avoidance} & 7 \\
 11 & $\langle 2,3\rangle$ 与 $q{\equiv}7$~(8) 零加法 & \texttt{two\_pow\_qnr\_coverage}, \texttt{two\_three\_subgroup\_coverage}, \texttt{two\_gen\_qr\_zero\_additive\_\allowbreak avoidance}, \texttt{q23\_2pow5\_zero\_additive\_\allowbreak avoidance} & 4 \\
 12 & Dahan~(2026)~\cite{dahan2026} 双参数判据 & \texttt{es\_prime\_iff\_typeI\_or\_typeII}, \texttt{dahan\_involution\_\{involutive,\allowbreak no\_fixed\_point,\allowbreak half\_card\}}, \texttt{dahan\_lemma42\_prime\_residues\_le\_half}, \texttt{dahan\_lemma310\_coprime\_reduction}, \texttt{dahan\_lemma312\_sieve\_disjoint}, \texttt{dahan\_thm\{39\_typeII,\allowbreak 314\_typeI\}\_iff} & 9 \\
-\midrule
 13 & Kneser 稳定子与~\cite{dahan2026b} & \texttt{two\_three\_gen\_qr\_zero\_additive\_avoidance}, \texttt{q23\_12dvd\_zero\_\allowbreak additive\_avoidance}, \texttt{kneser\_stabilizer\_coset\_bounds}, \texttt{avoid\_\allowbreak involution\_maximal\_2primary}, \texttt{twisted\_jacobi\_crt\_obstruction}, \texttt{dahan\_\{thm21,lemma62,prop63,lemma64,prop71\}} & 12 \\
 14 & 有限覆盖与 ED2 & \texttt{not\_es\_one}, \texttt{salez7\_all\_rules\_miss\_one}, \texttt{bradford\_2026\_\allowbreak modulus\_gt\_e\_succ}, \texttt{finite\_modular\_es\_\allowbreak covering\_impossible\_primes}, \texttt{finite\_non\_one\_\allowbreak covering\_impossible\_mordell24}, \texttt{dyachenko\_ed2\_\{sound,\allowbreak iff\_typeII\_factorization\}} & 9 \\
 15 & $128$ 位 GPU/C 算术 & \texttt{addmod128\_exact}, \texttt{mulmod128\_\{two\_limb\_gen,lt\_2p68\_exact,\allowbreak lt\_2p84\_exact,sym42\_lt\_2p84\_exact\}}, \texttt{mod128\_barrett\_split\_exact}, \texttt{is\_square128\_qr\_masks\_sound}, \texttt{is\_square\_bracket\_iff} & 8 \\
@@ -234,17 +234,17 @@ QR 与双轨模型 & 零参数 $C_q^{\mathrm{M24}}/\sqrt{\ln M_q}$（$10^{14}$ �
 
 \section{\texorpdfstring{$10^{21}$}{10\textasciicircum 21} 可审计验证}
 
-\subsection{异构 \texorpdfstring{$G_9$}{G\_9} 进度轮与四路融合 Word-OR 架构}
+\subsection{异构\hspace{0.25em}\texorpdfstring{$G_9$}{G\_9}\hspace{0.25em}进度轮与四路融合 Word-OR 架构}
 
-Salez~\cite{salez2014} 引入了完整的 $7$ 方程模筛集合 $S_m$，并构建 CRT 进度轮 $G_7 = 892{,}371{,}480$（$|R_7| = 147{,}348$，平均步长 $g_7 = 6{,}056.2$）。Mihnea 与 Dumitru~\cite{mihnea2025} 将其推进至 $G_8(29) = 25{,}878{,}772{,}920$（$|R_8| = 2{,}101{,}514$，平均步长 $12{,}314$）。我们在原生 $64/128$ 位 C 中实现 $O(\log^2 F)$ 的 Tonelli--Shanks/Hensel/CRT 模平方根（\texttt{build\_g9\_wheel.c}），先复核了 $G_8(29)$（$|R_8| = 2{,}101{,}609$，较~\cite{mihnea2025} 多 $95$ 类，平均步长 $12{,}313.79$，优于 $G_8(31)$ 的 $12{,}258.33$），继而引入 $d \le 5 \times 10^7$ 的合数约数过滤与 $128$ 位 Barrett 约简（Lean~\#33 证其精确性），构建了\emph{两套异构的第 $9$ 级进度轮}：
+Salez~\cite{salez2014} 引入了完整的 $7$ 方程模筛集合 $S_m$，并构建 CRT 进度轮 $G_7 = 892{,}371{,}480$（$|R_7| = 147{,}348$，平均步长 $g_7 = 6{,}056.2$）。Spiridon 与 Dumitru~\cite{mihnea2025} 将其推进至 $G_8(29) = 25{,}878{,}772{,}920$（$|R_8| = 2{,}101{,}514$，平均步长 $12{,}314$）。我们在原生 $64/128$ 位 C 中实现 $O(\log^2 F)$ 的 Tonelli--Shanks/Hensel/CRT 模平方根（\texttt{build\_g9\_wheel.c}），先复核了 $G_8(29)$（$|R_8| = 2{,}101{,}609$，因保守合数截断 $d \le 5 \times 10^6 \le 5 \times 10^7$ 而较~\cite{mihnea2025} 多保留 $95$ 类，平均步长 $12{,}313.79$，优于 $G_8(31)$ 的 $12{,}258.33$），继而引入 $d \le 5 \times 10^7$ 的合数约数过滤与 $128$ 位 Barrett 约简（Lean~\#33 证其精确性），构建了\emph{两套异构的第 $9$ 级进度轮}：
 \begin{itemize}
   \item \textbf{$G_9(47)$：} $G_9 = 1{,}216{,}302{,}327{,}240$，$|R_9(47)| = 50{,}390{,}158$（$403.1\,\mathrm{MB}$，$210$ 个合数约数清除 $22.66\%$），平均步长 $24{,}137.70$（较 $G_8$ 提升 $1.9602\times$），构建耗时 $19.14\,\mathrm{s}$。
   \item \textbf{$G_9(31)$：} $G_9 = 802{,}241{,}960{,}520$，$|R_9(31)| = 31{,}626{,}086$（$253.0\,\mathrm{MB}$，$214$ 个合数约数清除 $34.57\%$），平均步长 $25{,}366.46$（较 $G_8$ 提升 $2.0600\times$，比 $G_9(47)$ 再稀疏 $+5.09\%$），构建耗时 $14.91\,\mathrm{s}$。
 \end{itemize}
 
-对每条剩余类等差数列，搜索引擎依次执行：(i)~\textbf{阶段 A}：按清除密度排序的四路融合 Word-OR 位图筛，取 $q \le 800$ 内密度最高的 $n_{\mathrm{sieve}} = 56$ 个素数（移位不变性见 Lean~\#31）；(ii)~\textbf{阶段 B}：精确完全平方数跳过 \texttt{is\_square64()}（合法性见 Lean~\#30）与 $q \le 8{,}000$ 级联筛（分区无关性见零公理定理 Lean~\#32）；(iii)~\textbf{阶段 C}：CPU 端采用 $12$ 基 Miller--Rabin 素性检测（$2,\dots,37$；据 Sorenson 与 Webster~\cite{sorenson2017} 在 $3.186 \times 10^{23}$ 内确定性无误；CUDA V4 引擎采用 $13$ 基 $2,\dots,41$，在 $3.317 \times 10^{24}$ 内确定性无误），随后执行 Type~I/II 精确求解并在加固版 Stage~18 引擎中强制进行运行时 \texttt{\_\_uint128\_t} 等式校验 $4xyz = p(xy+xz+yz)$。
+对每条剩余类等差数列，搜索引擎依次执行：(i)~\textbf{阶段 A}：按清除密度排序的四路融合 Word-OR 位图筛，取 $q \le 800$ 内密度最高的 $n_{\mathrm{sieve}} = 56$ 个素数（移位不变性见 Lean~\#31）；(ii)~\textbf{阶段 B}：精确完全平方数跳过 \texttt{is\_square64()}（合法性见 Lean~\#30）与 $q \le 8{,}000$ 级联筛（分区无关性见零公理定理 Lean~\#32）；(iii)~\textbf{阶段 C}：CPU 端采用 $12$ 基 Miller--Rabin 素性检测（$2,\dots,37$；据 Sorenson 与 Webster~\cite{sorenson2017} 在 $3.186 \times 10^{23}$ 内确定性无误；CUDA V4 引擎采用 $13$ 基 $2,\dots,41$，在 $3.317 \times 10^{24}$ 内确定性无误），随后执行 Type~I/II 精确求解，在加固版 Stage~18 与 V4 CUDA 引擎中强制进行带除法守卫的运行时 \texttt{\_\_uint128\_t} 参数化恒等式校验（$a + b = ce$ 及 $4abd = pe + 1$ 或 $p + e$，上界 $< 2^{86}$），并在落盘后由 \texttt{es\_verified\_checker} 以任意精度校验清分母展开式 $4xyz = p(xy+xz+yz)$。
 
-\subsection{全量 \texorpdfstring{$10^{18}$--$10^{21}$}{10\textasciicircum 18--10\textasciicircum 21} 验证结果}
+\subsection{全量\hspace{0.25em}\texorpdfstring{$10^{18}$--$10^{21}$}{10\textasciicircum 18--10\textasciicircum 21}\hspace{0.25em}验证结果}
 
 表~\ref{tab:campaigns} 对比了双轮 $10^{19}$ 验证（表内列 $G_9(31)$；Stage~15 $G_9(47)$ 用时 $3.27\,\mathrm{h}$、求解 $618{,}604$ 素数、平方数同为 $298{,}983{,}494$；Stage~14 $G_8(29)$ 于 $10^{18}$ 用时 $44.2\,\mathrm{min}$、平方数 $91{,}542{,}174$）、三轮跨架构 $10^{20}$ 验证（本机 CPU Stage~21/23 与云端 NVIDIA~L4 硬件 ECC Stage~24），以及两套正交全量 $[2, 10^{21}]$ 云端 NVIDIA~L4 硬件 ECC 验证（Stage~25，V4 CUDA 引擎）。
 
@@ -317,7 +317,7 @@ Salez~\cite{salez2014} 引入了完整的 $7$ 方程模筛集合 $S_m$，并构�
 \end{itemize}
 注：Miller--Rabin 具有严格的单边误差（对真素数零假阴性），因此其确定性阈值仅影响计算效率而不影响反例健全性。
 
-\subsection{正交双轮流式 \texorpdfstring{$G_{10}$}{G\_10} \texorpdfstring{$10^{20}$}{10\textasciicircum 20} 验证与五尺度解剖}
+\subsection{正交双轮流式\hspace{0.25em}\texorpdfstring{$G_{10}$}{G\_10}\hspace{0.25em}\texorpdfstring{$10^{20}$}{10\textasciicircum 20}\hspace{0.25em}验证与五尺度解剖}
 
 由于 $10^{20}$ 超出 $2^{64}-1$ 达 $5.42\times$，且平铺第 $10$ 级轮将占 $6\text{--}15\,\mathrm{GB}$，Stage~21 与 Stage~23 分别流式读取 \texttt{wheel\_G9\_31.bin} 与 \texttt{wheel\_G9\_47.bin} 切片，以 $m_{10}=47$（$G_{10}(31,47)=37{,}705{,}372{,}144{,}440$，$155$ 个合数约数 $d \le 10^6$，步长 $50{,}013.55$）和 $m_{10}=71$（$G_{10}(47,71)=86{,}357{,}465{,}234{,}040$，$134$ 个合数约数 $d \le 10^6$，步长 $45{,}030.28$）提升。Stage~21 借助预计算的 $2^{64} \bmod q$ 将阶段 A/B 保持在纯 $64$ 位（$n_{\mathrm{sieve}}=56$）；Stage~23 进一步引入无除法 Barrett \texttt{mod128\_barrett} 与热循环 \texttt{fast\_mod}$(r_0 + k g_{\mathrm{mod}}, q)$（$n_{\mathrm{sieve}}=64$，$\mathit{first\_n}=8$，将级联占比由 $62.9\%$ 压至 $44.2\%$）并支持运行时线程限流（$165$ 片 $16$ 线程、$15$ 片 $12$ 线程、$20$ 片 $10$ 线程）。在两轮各 $200/200$ 无缝分片上：
 \begin{itemize}
@@ -328,7 +328,7 @@ Salez~\cite{salez2014} 引入了完整的 $7$ 方程模筛集合 $S_m$，并构�
 
 对 Top~$9$ 无界联合幸存素数（$\min e \ge 55$；Stage~21B）的独立复核与 C 引擎 $9/9$ 逐位一致，全部规避 $301/301$ 个 Salez-7 过滤器（$q \le 2{,}000$）。$10^{20}$ 全局冠军为 $p = 93{,}111{,}194{,}519{,}588{,}931{,}841$（$\min e = 71$，Type~II，$e_{\mathrm{I}}=79$，连续规避 $e = 3,7,\dots,67$ 共 $17$ 项，含 $10$ 素数与 $7$ 合数；素数 $e$ 失效中 TI 有 $9/10$、TII 有 $7/10$ 属纯 $\QR_q$，合数 $e$ 失效中 $11/14$ 属 CRT 跨模封锁）。横跨五个尺度——$10^{10}\text{--}10^{14}$（纯 QR $88.2\%/81.7\%$，CRT $58.5\%$）、$10^{15}$（$80.0\%/83.3\%$，$59.5\%$）、$10^{18}$ \#1（$100.0\%/75.0\%$，$75.0\%$）、$10^{19}$ Top~$5$（$92.6\%/92.6\%$，$68.2\%$）与 $10^{20}$ Top~$9$（$83.8\%/81.1\%$，$62.5\% = 65/104$）——障碍解剖结构在十个数量级内保持稳定不变。
 
-\subsection{L4 ECC 跨架构 \texorpdfstring{$10^{20}$}{10\textasciicircum 20} 对账、全量 \texorpdfstring{$[2, 10^{21}]$}{[2, 10\textasciicircum 21]}、素模证书与六尺度不变性}\label{sec:l4_1e21}
+\subsection{L4 ECC 跨架构\hspace{0.25em}\texorpdfstring{$10^{20}$}{10\textasciicircum 20}\hspace{0.25em}对账、全量\hspace{0.25em}\texorpdfstring{$[2, 10^{21}]$}{[2, 10\textasciicircum 21]}、素模证书与六尺度不变性}\label{sec:l4_1e21}
 
 \textbf{三轮 $10^{20}$ 跨架构对账（Stage~24）：} 在云端 NVIDIA~L4（Ada Lovelace SM~8.9，$24\,\mathrm{GB}$ 硬件 ECC 开启，$50/50$ 分片，耗时 $4.0484\,\mathrm{h}$，吞吐 $6.861 \times 10^{15}$ ints/s，较本机 CPU Stage~21/23 分别提速 $5.226\times / 5.082\times$）重跑全量 $[2, 10^{20}]$，与本机 CPU Stage~23（$G_{10}(47,71)$）在全部 $14/14$ 项聚合计数（\texttt{raw\_cands} $= 1{,}553{,}871{,}959{,}278$、\texttt{squares\_skipped} $= 932{,}912{,}177$、\texttt{after\_cascade} $= 11{,}871{,}770$、\texttt{primes\_solved} $= 4{,}225{,}043$、\texttt{type\_I} $= 1{,}718{,}847$、\texttt{type\_II} $= 2{,}506{,}196$、\texttt{unresolved} $= 0$）及全部 $20/20$ 条 Top~20 见证上逐位全等；两轮正交轮 Top~20 并集的 $22$ 个互异素数全部通过本机 Lean~4 原生校验（$6\,\mathrm{ms}$，凭证 \texttt{stage24\_1e20\_three\_way\_reconciliation.json}）。
 
@@ -344,7 +344,7 @@ Salez~\cite{salez2014} 引入了完整的 $7$ 方程模筛集合 $S_m$，并构�
 \textbf{六尺度不变性（$10^{10}\text{--}10^{21}$；Stage~25B）：} 独立任意精度 \texttt{python-flint} 无界联合 $(e_{\mathrm{I}}, e_{\mathrm{II}})$ 解剖证实双轮并集 $10^{21}$ 前 $10$ 强幸存素数与 CUDA 引擎 $10/10$ 精确一致且全部规避 $301/301$ 个 Salez-7 过滤器（$q \le 2{,}000$）；素数 $e$ 失效（$80$ 次）中纯 QR 占 $92.5\%$（TI）/ $87.5\%$（TII），合数 $e$ 失效（$45$ 个值、双轨 $90$ 次）中 CRT 跨模封锁占 $65.6\%$（$59/90$），延续了横跨十一个数量级的结构不变性。
 
 \begin{remark}[诚实的信任计算基边界（TCB）]
-自 Stage~20--25D 起，全量见证核验（$10^{19}$：$522{,}782$ 条，$10^{20}$：$8{,}050{,}627$ 条，$10^{21}$ 双轮合计：$3{,}102{,}595$ 条）、全部五轮合数约数证书（$1{,}101$ 个约数 $d \le 5 \times 10^7$，$1{,}422{,}570/1{,}422{,}570$ 条）与阶段 A/B 素模滤网证书（$q \le 16{,}000$，$69{,}860/69{,}860$ 条）均已在带 $0 < d \wedge \mathit{rem} < d$ 守卫的 Lean~4.36.0 纯 \texttt{Init} 原生代码内闭合；Stage~24/25 全部分片开启硬件 ECC，$10^{20}$ 已闭合 x86-64 GCC 与 CUDA PTX 跨架构等价性，$10^{21}$ 已闭合正交双轮逐位对账与 $40$ 段零代码共享微区间抽检。形式化提取之外仍余下的边界为：(1)~前端 C/CUDA 筛循环与进度轮提升的全局完备性证明（未从 Lean~4 直接提取）；以及 (2)~\texttt{Main.lean} 薄层字符串解析 I/O 包装（忽略证书 TSV 中遗留的第四列 $t$（0 起始第 3 列）并仅检查输入非空，精确的 $200$ 分片完备性由活动对账与 Stage~25D 保障）。
+自 Stage~20--25D 起，全量见证核验（$10^{19}$：$522{,}782$ 条，$10^{20}$：$8{,}050{,}627$ 条，$10^{21}$ 双轮合计：$3{,}102{,}595$ 条）、全部五轮合数约数证书（$1{,}101$ 个约数 $d \le 5 \times 10^7$，$1{,}422{,}570/1{,}422{,}570$ 条）与阶段 A/B 素模滤网证书（$q \le 16{,}000$，$69{,}860/69{,}860$ 条）均已在带 $0 < d \wedge \mathit{rem} < d$ 守卫的 Lean~4.36.0 纯 \texttt{Init} 原生代码内闭合；Stage~24/25 全部分片开启硬件 ECC，$10^{20}$ 已闭合 x86-64 GCC 与 CUDA PTX 跨架构等价性，$10^{21}$ 已闭合正交双轮逐位对账与 $40$ 段零代码共享微区间抽检。形式化提取之外仍余下的边界为：(1)~前端 C/CUDA 筛循环与进度轮提升的全局完备性证明（未从 Lean~4 直接提取）；以及 (2)~\texttt{Main.lean} 薄层字符串解析 I/O 包装（忽略证书 TSV 中遗留的第四列 $t$（0 起始第 3 列）并仅检查输入非空，精确的 $200$ 分片完备性由活动对账与 Stage~25D 保障）。另须说明：$p \le q_{\mathrm{cascade}}$（$10^{21}$ 时为 $16{,}000$）的小素数由引擎启动守卫（及 \texttt{verify\_1e19\_sample.py}）完备核验；而对 $n > q_{\mathrm{cascade}} \ge q$，零余数类 $n \equiv 0 \pmod q$ 均为 $q$ 的真倍数，由合数归约（定理~\ref{thm:m24}，Lean~\#37）无条件覆盖，故无需列入非零 \texttt{checkCert} 证书行。
 \end{remark}
 
 \section{Coppersmith/LLL 平凡坍缩与 \texorpdfstring{$\rho=1$}{rho=1} 相变悬崖}
@@ -371,7 +371,7 @@ Salez~\cite{salez2014} 引入了完整的 $7$ 方程模筛集合 $S_m$，并构�
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.84\textwidth]{figures/fig1_coppersmith_phase.pdf}
-  \caption{$32$ 个 Type~II 实例（$12$ 个 $a=1$，$20$ 个 $a>1$）的 Coppersmith/LLL 反坍缩相变图。恢复率在 $\rho = 1$（$a / a_{\mathrm{thresh}} = 1$）处骤降为零。}
+  \caption{$32$ 个 Type~II 实例（$12$ 个 $a=1$，$20$ 个 $a>1$；$10$ 个 $\rho \ge 1$ 失败实例聚集为 $10^7$ 附近 $n=4$ 与 $10^{10}$ 附近 $n=6$ 两簇）的 Coppersmith/LLL 反坍缩相变图。恢复率在精确平移边界 $\rho = 1$（$a / a_{\mathrm{exact}} = 1$）处骤降为零。}
   \label{fig:coppersmith}
 \end{figure}
 
@@ -442,7 +442,7 @@ Dyachenko~\cite{dyachenko2025} 提出针对 $p \equiv 1 \pmod 4$ 素数的 ED2 �
 \begin{enumerate}
   \item \textbf{$\ell_{\min}(q)$ 以下的确定性小素数锁死：} 由定理~\ref{thm:conspiracy}，全部 $7$ 个 $q \not\equiv 19 \pmod{24}$ 模数均强制 $s \ge 1$，故在 $(2u, s) = (2, 0)$ 态下均为 $0/0$。对其余三个模数（$q \in \{19, 43, 67\}$），记 $\ell_{\min}(q)$ 为同余于 $-1$ 或 $-4^{-1} \pmod q$ 的最小素数。只要 $M_q = \ell_1 \ell_2$（$\ell_1 < \ell_2$，均为 $\QNR_q$）满足 $\ell_1 < \ell_{\min}(q)$，任何因子均无法触及 $-1 \pmod q$——因 $\ell_1 \ell_2 \equiv 4^{-1} \pmod q$ 迫使 $\ell_2 \equiv -1 \iff \ell_1 \equiv -4^{-1}$（而 $\ell_1 + \ell_2 \equiv 0$ 违背 $\leg{-1}{q} = -1$，且 $q \ne 5$ 时 $1 + 4^{-1} \not\equiv 0$）——从而强制 $100.000\%$ 必然失效；越过 $\ell_{\min}(q)$ 后，失效率迅速对齐精确均匀律 $1 - 4/(q-1)$（表~\ref{tab:semi}；$q=19$ 处 $z=-3.03$ 源于 $\ell_1 = 37, 71$ 紧贴阈值下界所带来的较高 $1/\ell_1$ 权重）。
   \item \textbf{平凡 QR（$r \equiv 1 \pmod q$）坍缩解释高 $\lambda$ 厚尾：} 朴素泊松预测 $\exp(-2N_{\mathrm{pairs}}/(q-1))$ 对高 $\lambda$ 失效率低估高达 $450\times$（例如 $q=11, (2,3)$：$46/5{,}013 = 0.0092$）。用 $N_{\mathrm{pairs,act}}$ 替代 $N_{\mathrm{pairs}}$ 后误差立刻收束至 $O(1)$ 量级（图~\ref{fig:crossover}(a)）；事实上，在 $q=11\,(2,2)/(2,3)$ 与 $q=23\,(2,3)$ 的全部 $1{,}081/1{,}081$（$100.0\%$）失效样本中均含有素因子 $r \equiv 1 \pmod q$。
-  \item \textbf{统一双轨精度与有限尺度交叉：} 将 $P_{\mathrm{QR}}^{\mathrm{pred}}$ 与活跃 QR 加法规避预测合并，在 $10^{11}$ 处全部十个模数的总失效率观测/预测比落在 $\mathbf{[0.9795, 1.0913]}$ 内，纯 QR 占比误差控制在 $0.0\text{--}3.9\%$（图~\ref{fig:twotrack}，表~\ref{tab:twotrack}）。在 $10^8 \to 10^{11}$ 上，$q=7$ 恒为 $0$，$q=23,47$ 已率先快于纯 QR 衰减（$0.806$ 对 $0.865$），其余七个模数因 $t = \ln\ln X \in [2.91, 3.23]$ 仍邻近活跃指数阈值 $\log_3(2(q-1))/(1 - 1/(q-1)) \in [3.03, 4.56]$、低重数 $(2u,s)$ 类及平凡素因子 $r \equiv 1 \pmod q$ 尚未被双指数截断压灭而处于温和的峰前过渡态（$0.877\text{--}0.969$ 对 $0.865\text{--}0.877$；图~\ref{fig:crossover}(b)）。
+  \item \textbf{统一双轨精度与有限尺度交叉：} 将 $P_{\mathrm{QR}}^{\mathrm{pred}}$ 与活跃 QR 加法规避预测合并，在 $10^{11}$ 处全部十个模数的总失效率观测/预测比落在 $\mathbf{[0.9795, 1.0913]}$ 内，纯 QR 占比误差控制在 $0.0\text{--}3.9\%$（图~\ref{fig:twotrack}，表~\ref{tab:twotrack}）。在 $10^8 \to 10^{11}$ 上，$q=7$ 恒为 $0$，$q=23,47$ 已率先快于纯 QR 衰减（$0.806$ 对 $0.865$），其余七个模数因 $t = \ln\ln X \in [2.91, 3.23]$ 仍邻近活跃指数阈值 $\log_3(2(q-1))/(1 - 1/(q-1)) \in [3.03, 4.56]$、低重数 $(2u,s)$ 类及平凡素因子 $r \equiv 1 \pmod q$ 尚未被双指数截断压灭而处于温和的峰前过渡态（$0.877\text{--}0.969$ 对 $0.865\text{--}0.877$；见表~\ref{tab:twotrack}，进一步推进至图~\ref{fig:crossover}(b) 的 $10^8 \to 10^{18}$ 后 $q=71$ 亦实现穿越）。
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -497,7 +497,7 @@ $71$ & $0.3318 / 0.3198$ & $0.1136 / 0.0883$ & $0.4454 / 0.4081$ ($1.091$) & $74
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.96\textwidth]{figures/fig4_trivial_qr_and_crossover.pdf}
-  \caption{(a)~剔除平凡素因子 $r \equiv 1 \pmod q$ 后，活跃 QR 数对计数消解了高 $\lambda$ 厚尾偏差。(b)~Stage~22 四尺度衰减比 $P(10^{18})/P(10^8)$（$16$ 核 C，$5{,}500{,}000$ 对）：全部三个 $q \equiv 7 \pmod 8$ 模数（$23, 47, 71$）已低于纯 QR 衰减，$q \in \{19,31,43,59,67\}$ 仍处于峰前过渡态。}
+  \caption{(a)~剔除平凡素因子 $r \equiv 1 \pmod q$ 后，活跃 QR 数对计数消解了高 $\lambda$ 厚尾偏差。(b)~Stage~22 全部九个活跃模数的四尺度衰减比 $P(10^{18})/P(10^8)$（$16$ 核 C，$5{,}500{,}000$ 对）：满足 $q \equiv 7 \pmod 8$ 且 $2$ 生成 $\QR_q$ 的全部三个模数（$23, 47, 71$）已低于纯 QR 衰减，而 $q \in \{11,19,31,43,59,67\}$ 仍高于累积纯 QR 衰减（其中 $q = 31 \equiv 7 \pmod 8$ 因 $|\langle 2\rangle| = 5 < 15$ 不满足生成元条件；$q = 11$ 仅在 $10^{14} \to 10^{18}$ 增量段实现交叉）。}
   \label{fig:crossover}
 \end{figure}
 
@@ -538,7 +538,7 @@ $71$ & $0.3318 / 0.3198$ & $0.1136 / 0.0883$ & $0.4454 / 0.4081$ ($1.091$) & $74
 
 \begin{table}[htbp]
 \centering
-\caption{核心验证交付物与截断 SHA-256 摘要（\texttt{v2.0.1}）。}
+\caption{核心验证交付物、标准 UTF-8 \texttt{LF} 字节数与截断 SHA-256 摘要（\texttt{v2.0.2}）。}
 \label{tab:manifest}
 \scriptsize
 \renewcommand{\arraystretch}{0.80}
@@ -548,31 +548,31 @@ $71$ & $0.3318 / 0.3198$ & $0.1136 / 0.0883$ & $0.4454 / 0.4081$ ($1.091$) & $74
 \midrule
 \texttt{lean4/erdos\_straus\_lemmas.lean} & $191{,}778$ & \texttt{6914bad3d7fe4d11} \\
 \texttt{lean4/StatementAudit.lean} & $11{,}150$ & \texttt{684fc7f4be12204d} \\
-\texttt{lean4/lean4\_receipt.json} & $14{,}157$ & \texttt{142f1ae53605eb1a} \\
+\texttt{lean4/lean4\_receipt.json} & $13{,}654$ & \texttt{1bd1f906c36fc958} \\
 \texttt{lean4/verified\_checker/.../Kernel.lean} & $33{,}726$ & \texttt{0c12a0e08f46a5ed} \\
 \texttt{lean4/verified\_checker/Main.lean} & $6{,}791$ & \texttt{49da27078e7c7faa} \\
-\texttt{lean4/verified\_checker\_receipt.json} & $2{,}409$ & \texttt{a24ac14d2dd86df1} \\
-\texttt{data/stage21\_1e20\_full\_summary.json} & $4{,}865$ & \texttt{ccab59f6846bcce4} \\
-\texttt{data/stage23\_1e20\_doublecheck\_summary.json} & $5{,}313$ & \texttt{bd92bee9a7a667d7} \\
-\texttt{data/stage23\_all\_wheels\_cert\_audit.json} & $1{,}639$ & \texttt{a9de5d7472438eaf} \\
-\texttt{data/stage24\_1e20\_three\_way\_reconciliation.json} & $12{,}771$ & \texttt{9d1cab27d20e1e57} \\
-\texttt{data/stage25\_1e21\_full\_summary.json} & $16{,}273$ & \texttt{04bffa2fade7c38c} \\
-\texttt{data/stage25\_1e21\_lean\_audit.json} & $71{,}575$ & \texttt{7d4cdb526a19accd} \\
-\texttt{data/stage25\_1e21\_doublecheck\_g10\_31\_47\_summary.json} & $17{,}160$ & \texttt{b4ab2a0f43f6d564} \\
-\texttt{data/stage25\_1e21\_two\_wheel\_reconciliation.json} & $7{,}157$ & \texttt{d940fe63dee53733} \\
-\texttt{data/stage25b\_1e21\_six\_scale\_titans\_anatomy.json} & $19{,}302$ & \texttt{3b86ded4d904dac0} \\
-\texttt{data/stage25\_all\_wheels\_50m\_cert\_audit.json} & $1{,}222$ & \texttt{f71187b7216fd27a} \\
+\texttt{lean4/verified\_checker\_receipt.json} & $2{,}323$ & \texttt{40b85d296b88018b} \\
+\texttt{data/stage21\_1e20\_full\_summary.json} & $4{,}636$ & \texttt{0dc3cce5058b6397} \\
+\texttt{data/stage23\_1e20\_doublecheck\_summary.json} & $5{,}071$ & \texttt{d9848dcc37647a17} \\
+\texttt{data/stage23\_all\_wheels\_cert\_audit.json} & $1{,}562$ & \texttt{93d3db8a372418e3} \\
+\texttt{data/stage24\_1e20\_three\_way\_reconciliation.json} & $12{,}342$ & \texttt{594b897f8039f9ac} \\
+\texttt{data/stage25\_1e21\_full\_summary.json} & $15{,}512$ & \texttt{e792a979baa48302} \\
+\texttt{data/stage25\_1e21\_lean\_audit.json} & $69{,}129$ & \texttt{f0e0d0a678946403} \\
+\texttt{data/stage25\_1e21\_doublecheck\_g10\_31\_47\_summary.json} & $16{,}370$ & \texttt{ca7ce84a3f399f09} \\
+\texttt{data/stage25\_1e21\_two\_wheel\_reconciliation.json} & $6{,}934$ & \texttt{8b36b6e54c592857} \\
+\texttt{data/stage25b\_1e21\_six\_scale\_titans\_anatomy.json} & $18{,}466$ & \texttt{5f6f0efe9852658d} \\
+\texttt{data/stage25\_all\_wheels\_50m\_cert\_audit.json} & $1{,}173$ & \texttt{35d42b6cae722300} \\
 \texttt{data/stage25\_prime\_filters\_16000\_cert\_audit.json} & $1{,}230$ & \texttt{b0fca7a9b9bd66e1} \\
-\texttt{data/stage25d\_independent\_microslice\_audit.json} & $47{,}820$ & \texttt{63bb9937aaad9165} \\
-\texttt{data/stage26\_kneser\_stabilizer\_5m5.json} & $30{,}960$ & \texttt{da4bc3b0b797c54e} \\
-\texttt{data/stage26\_kneser\_crt\_titans\_model.json} & $32{,}728$ & \texttt{e3269e689e9bc863} \\
-\texttt{data/stage27\_dahan\_depth\_slices.json} & $19{,}530$ & \texttt{6603d289b748261f} \\
-\texttt{data/stage27\_dahan\_titans\_and\_scaling.json} & $222{,}548$ & \texttt{c6bb98ebd03fe733} \\
-\texttt{data/stage28\_bradford\_1e9\_analysis.json} & $11{,}666$ & \texttt{2bcc2756df28b47f} \\
-\texttt{preprint/verify\_1e19\_sample.py} & $15{,}040$ & \texttt{27613a643e0fcaeb} \\
+\texttt{data/stage25d\_independent\_microslice\_audit.json} & $46{,}194$ & \texttt{aba6101c3daed62d} \\
+\texttt{data/stage26\_kneser\_stabilizer\_5m5.json} & $30{,}521$ & \texttt{82fdfdc5b5c2cc3f} \\
+\texttt{data/stage26\_kneser\_crt\_titans\_model.json} & $31{,}560$ & \texttt{7281cc5a2430ac88} \\
+\texttt{data/stage27\_dahan\_depth\_slices.json} & $19{,}146$ & \texttt{452e9dc23368e849} \\
+\texttt{data/stage27\_dahan\_titans\_and\_scaling.json} & $214{,}696$ & \texttt{85ab8a6f21f3319d} \\
+\texttt{data/stage28\_bradford\_1e9\_analysis.json} & $11{,}121$ & \texttt{dbbd13f6cec443ba} \\
+\texttt{preprint/verify\_1e19\_sample.py} & $14{,}691$ & \texttt{d70044f446b1989d} \\
 \texttt{src/c/audit\_composite\_kills.c} & $24{,}364$ & \texttt{2291357e299cb689} \\
 \texttt{src/c/stage26\_kneser\_stabilizer.c} & $28{,}387$ & \texttt{eb19ed9359a92384} \\
-\texttt{src/c/stage27\_dahan\_search\_depth.c} & $40{,}011$ & \texttt{9795eb8bd3c72e72} \\
+\texttt{src/c/stage27\_dahan\_search\_depth.c} & $40{,}011$ & \texttt{6033c6cd3cb81eda} \\
 \texttt{src/c/stage28\_bradford\_1e9.c} & $37{,}642$ & \texttt{420eddfdf71d7abc} \\
 \texttt{src/cuda/stage24\_l4\_cuda\_v4.cu} & $95{,}050$ & \texttt{8fa9b96e18e069d0} \\
 \bottomrule
@@ -585,7 +585,7 @@ $71$ & $0.3318 / 0.3198$ & $0.1136 / 0.0883$ & $0.4454 / 0.4081$ ($1.091$) & $74
 
 \clearpage
 \appendix
-\section{轻量级独立 \texorpdfstring{$10^{19}$--$10^{21}$}{10\textasciicircum 19--10\textasciicircum 21} 抽样复现脚本}
+\section{轻量级独立\hspace{0.25em}\texorpdfstring{$10^{19}$--$10^{21}$}{10\textasciicircum 19--10\textasciicircum 21}\hspace{0.25em}抽样复现脚本}
 \label{app:verifier}
 
 为使读者无需编译 C/CUDA 代码或安装任何第三方库（\texttt{gmpy2}/\texttt{python-flint}）即可抽样验证 $10^{19}$--$10^{21}$ 结果，本包内置了仅依赖 Python~3 标准库的 \texttt{verify\_1e19\_sample.py}（为兼容历史 DOI 清单保留原文件名），执行四项独立核查：(i)~以精确任意精度等式 $4xyz = p(xy+xz+yz)$ 重建并验证 $10^{19}$ $G_9(47)$ 全局 Top~20 幸存素数见证；(ii)~验证表~\ref{tab:top5} 的 Top~3 无界 Type~I 覆盖解；(iii)~验证内置的 $10^{20}$ 无界 Top~10 及 $10^{21}$ 双轮并集（$G_{10}(47,71) \cup G_{10}(31,47)$）Top~10 记录元组；(iv)~在 $[5\times 10^{18}, 10^{19}]$、$[5\times 10^{19}, 10^{20}]$ 与 $[5\times 10^{20}, 10^{21}]$ 上分别抽取 $200$、$50$、$20$ 个 Mordell-24 素数（含末尾 $10^6$ 高区段尾样），利用 Brent 版 Pollard-rho 分解与 $(\Z/e\Z)^\times$ 精确互素比动态规划从零求解。该标准库抽样脚本与第~\ref{sec:l4_1e21} 节中的 Lean~4 \texttt{es\_verified\_checker} 全量审计及独立 \texttt{stage25d} 微区间审计彼此区分。
